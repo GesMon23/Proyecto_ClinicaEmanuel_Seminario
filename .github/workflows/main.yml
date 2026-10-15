@@ -54,11 +54,56 @@ jobs:
       - run: npm run migrar
       - run: npm test
 
+  # Flujos principales en un navegador real (e2e/): login, pacientes, turnos con la TV, laboratorios y reportes
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: db_clinica_e2e
+          POSTGRES_USER: clinica
+          POSTGRES_PASSWORD: clinica_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U clinica -d db_clinica_e2e"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: clinica
+      PGPASSWORD: clinica_ci
+      E2E_PGDATABASE: db_clinica_e2e
+      JWT_SECRET: secreto_de_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - run: npm ci
+        working-directory: backend
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      # Si algo falla: capturas, video y traza de cada prueba (npx playwright show-trace <zip>)
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: resultados-e2e
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
   # Solo en main: publica las imágenes en GitHub Container Registry, etiquetadas con el SHA del commit.
   # Preproducción y producción despliegan esas mismas imágenes (ETIQUETA=<sha> en su .env).
   imagenes:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [frontend, backend]
+    needs: [frontend, backend, e2e]
     runs-on: ubuntu-latest
     permissions:
       contents: read
