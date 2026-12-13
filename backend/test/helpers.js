@@ -48,6 +48,29 @@ async function paciente(c, { jornada = 1, inicio = null, fin = null } = {}) {
   return noaf;
 }
 
+// Empleado y usuario activos de prueba, con los roles indicados (por nombre). Así las pruebas no dependen de que
+// la base ya tenga usuarios: en el CI la base sale solo de las migraciones y no tiene ninguno.
+async function usuario(c, roles = []) {
+  const sufijo = Math.floor(Math.random() * 1e9);
+  const { rows: [e] } = await c.query(
+    `INSERT INTO tbl_empleados (dpi, primer_nombre, primer_apellido, estado)
+     VALUES ($1, 'PRUEBA', 'USUARIO', true) RETURNING id_empleado`,
+    [String(9e12 + sufijo)]
+  );
+  const { rows: [u] } = await c.query(
+    `INSERT INTO tbl_usuarios (nombre_usuario, contrasenia, id_empleado, estado)
+     VALUES ($1, 'x', $2, true) RETURNING id_usuario`,
+    [`zt_usuario_${sufijo}`, e.id_empleado]
+  );
+  if (roles.length) {
+    await c.query(
+      'INSERT INTO tbl_usuario_rol (id_usuario, id_rol) SELECT $1, id_rol FROM tbl_roles WHERE nombre = ANY($2)',
+      [u.id_usuario, roles]
+    );
+  }
+  return Number(u.id_usuario);
+}
+
 async function clinicaHemodialisis(c) {
   const r = await c.query(
     `SELECT descripcion FROM tbl_clinica
@@ -86,4 +109,4 @@ async function fechasDeTurnos(c, noaf, estado) {
   return r.rows;
 }
 
-module.exports = { assert, pool, tx, cursor, rechaza, paciente, clinicaHemodialisis, crearTurno, estadoDe, hoy, fechasDeTurnos };
+module.exports = { assert, pool, tx, cursor, rechaza, paciente, usuario, clinicaHemodialisis, crearTurno, estadoDe, hoy, fechasDeTurnos };
