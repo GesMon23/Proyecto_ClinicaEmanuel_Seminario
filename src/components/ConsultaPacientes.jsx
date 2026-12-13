@@ -15,10 +15,10 @@ import {
     DatosPersonales, Faltistas, Formularios, Historial, Laboratorios, Nutricion, Psicologia, Referencias, Turnos,
 } from './consultaPacientes/pestanas';
 
-const CLASE_INPUT = `text-base md:text-lg px-4 py-2 w-56 rounded-lg border border-slate-300 bg-white text-slate-900 shadow-sm placeholder-slate-400
+const CLASE_INPUT = `text-base md:text-lg px-4 py-2 w-56 rounded-lg border border-borde-campo bg-white text-titulo shadow-sm placeholder-slate-400
     focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent
     dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400 transition`;
-const CLASE_ACCION = 'bg-green-700 hover:bg-green-800 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-base font-semibold py-2 px-5 rounded transition-colors dark:bg-green-600 dark:hover:bg-green-700 dark:disabled:bg-gray-600';
+const CLASE_ACCION = 'bg-green-700 hover:bg-green-800 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-base font-semibold py-2 px-5 rounded-lg transition-colors dark:bg-green-600 dark:hover:bg-green-700 dark:disabled:bg-gray-600';
 const CLASE_BADGE = 'inline-flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg bg-white/80 dark:bg-slate-900/50 border border-green-200 dark:border-slate-700 text-green-700 dark:text-white';
 
 // Listas de cada pestaña; se cargan por separado y una que falle no impide mostrar las demás
@@ -198,7 +198,7 @@ const ConsultaPacientes = () => {
     ];
 
     return (
-        <Container fluid className="bg-white dark:bg-slate-900 min-h-screen">
+        <Container fluid className="min-h-screen">
             <CustomModal
                 show={modal.show}
                 onClose={() => setModal((m) => ({ ...m, show: false }))}
@@ -208,8 +208,9 @@ const ConsultaPacientes = () => {
             />
             <Row>
                 <Col md="12">
-                    <Card className="bg-white dark:bg-slate-800">
-                        <Card.Body className="dark:bg-slate-800 dark:text-gray-200">
+                    {/* Tarjeta como las demás vistas (DESIGN.md): sin borde gris de Bootstrap, esquinas de 16 px y sombra casi nula */}
+                    <Card className="!rounded-2xl !border-borde bg-white shadow-tarjeta dark:!border-slate-700 dark:bg-slate-800">
+                        <Card.Body className="rounded-2xl p-4 md:p-6 dark:bg-slate-800 dark:text-gray-200">
                             <div className="dark:bg-slate-800 dark:text-gray-200">
                                 <div className="flex flex-col items-center">
                                     <div className="w-full text-center mb-6">
@@ -217,9 +218,9 @@ const ConsultaPacientes = () => {
                                             <img
                                                 src={logoClinica}
                                                 alt="Logo de la clínica"
-                                                className="h-[180px] max-w-[320px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                                                className="h-[180px] max-w-[320px] object-contain rounded-2xl p-2 dark:bg-white"
                                             />
-                                            <h1 className="text-3xl font-bold text-green-800 dark:text-white">Consulta de Pacientes</h1>
+                                            <h1 className="text-3xl font-semibold text-titulo dark:text-white">Consulta de Pacientes</h1>
                                         </div>
                                     </div>
 
@@ -274,13 +275,13 @@ const ConsultaPacientes = () => {
                                     </form>
                                 </div>
                             </div>
-                            <hr className="w-full border-gray-300 dark:border-gray-600 mb-6" />
+                            <hr className="w-full border-borde-campo dark:border-gray-600 mb-6" />
 
                             {paciente && (
                                 <section className="w-full my-10">
-                                    <div className="w-full rounded-2xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-white to-green-50/60 dark:from-slate-800 dark:to-slate-800/60 shadow-lg p-6 md:p-8">
+                                    <div className="w-full rounded-2xl border border-borde dark:border-gray-700 bg-gradient-to-br from-white to-green-50/60 dark:from-slate-800 dark:to-slate-800/60 shadow-flotante p-6 md:p-8">
                                         <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-                                            <div className="w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border-4 border-green-700/70 shadow-xl flex items-center justify-center flex-shrink-0">
+                                            <div className="w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border-4 border-green-700/70 shadow-flotante flex items-center justify-center flex-shrink-0">
                                                 {fotoCargando ? (
                                                     <Cargando variante="linea" texto="Cargando foto..." />
                                                 ) : (

@@ -16,7 +16,7 @@ export default function Cargando({ texto = 'Cargando datos...', variante = 'bloq
   return (
     <div role="status" aria-live="polite" className={cn(v.caja, className)}>
       <RefreshCw className={cn(v.icono, 'text-green-600 motion-safe:animate-spin dark:text-green-400')} aria-hidden="true" />
-      <span className={cn(v.texto, 'font-medium text-slate-600 dark:text-slate-300')}>{texto}</span>
+      <span className={cn(v.texto, 'font-medium text-texto dark:text-slate-300')}>{texto}</span>
     </div>
   );
 }

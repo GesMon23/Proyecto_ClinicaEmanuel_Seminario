@@ -44,8 +44,337 @@
     --viz-resaltado: rgba(255, 255, 255, 0.06);
   }
 
+  /* Bootstrap (react-bootstrap) se carga antes que este archivo: se le pasan la fuente y los colores
+     de DESIGN.md por sus variables para que sus componentes combinen con los de Tailwind */
+  :root {
+    --bs-body-font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --bs-body-color: #3D4465;
+    --bs-primary: #548C2F;
+    --bs-primary-rgb: 84, 140, 47;
+    --bs-success: #209F84;
+    --bs-success-rgb: 32, 159, 132;
+    --bs-info: #2781D5;
+    --bs-info-rgb: 39, 129, 213;
+    --bs-warning: #FF5C00;
+    --bs-warning-rgb: 255, 92, 0;
+    --bs-danger: #F72B50;
+    --bs-danger-rgb: 247, 43, 80;
+    --bs-link-color: #467526;
+    --bs-link-color-rgb: 70, 117, 38;
+    --bs-link-hover-color: #3A5F21;
+    --bs-link-hover-color-rgb: 58, 95, 33;
+    --bs-border-color: #EEEEEE;
+    --bs-border-radius: 0.5rem;
+    --bs-focus-ring-color: rgba(84, 140, 47, 0.25);
+  }
+
   body {
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     scrollbar-color: #cbd5e1 transparent;
+  }
+
+  /* Botones y campos de react-bootstrap con la paleta de la clínica */
+  .btn-primary {
+    --bs-btn-bg: #467526;
+    --bs-btn-border-color: #467526;
+    --bs-btn-hover-bg: #3A5F21;
+    --bs-btn-hover-border-color: #3A5F21;
+    --bs-btn-active-bg: #2F4D1C;
+    --bs-btn-active-border-color: #2F4D1C;
+    --bs-btn-disabled-bg: #85B163;
+    --bs-btn-disabled-border-color: #85B163;
+    --bs-btn-focus-shadow-rgb: 84, 140, 47;
+  }
+
+  .btn-success {
+    --bs-btn-bg: #16705C;
+    --bs-btn-border-color: #16705C;
+    --bs-btn-hover-bg: #125C4B;
+    --bs-btn-hover-border-color: #125C4B;
+    --bs-btn-active-bg: #0E4A3C;
+    --bs-btn-active-border-color: #0E4A3C;
+  }
+
+  .btn-danger {
+    --bs-btn-bg: #D81E42;
+    --bs-btn-border-color: #D81E42;
+    --bs-btn-hover-bg: #B5163A;
+    --bs-btn-hover-border-color: #B5163A;
+    --bs-btn-active-bg: #911431;
+    --bs-btn-active-border-color: #911431;
+  }
+
+  .form-control:focus,
+  .form-select:focus,
+  .form-check-input:focus {
+    border-color: #6AAE45;
+    box-shadow: 0 0 0 0.25rem rgba(84, 140, 47, 0.2);
+  }
+
+  .form-control,
+  .form-select {
+    border-color: #D7DAE3;
+  }
+
+  .form-check-input:checked {
+    background-color: #548C2F;
+    border-color: #548C2F;
+  }
+
+  /* Casillas y radios (DESIGN.md: ≈18 px, radio 3 px; marcada en primario con ✓ blanco). Las de react-bootstrap
+     (.form-check-input) ya tienen su propio estilo y no se tocan */
+  input[type="checkbox"]:not(.form-check-input),
+  input[type="radio"]:not(.form-check-input) {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    border: 1.5px solid #D7DAE3;
+    border-radius: 3px;
+    background-color: #ffffff;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 75%;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    vertical-align: middle;
+  }
+
+  input[type="radio"]:not(.form-check-input) {
+    border-radius: 9999px;
+  }
+
+  input[type="checkbox"]:not(.form-check-input):hover:not(:disabled),
+  input[type="radio"]:not(.form-check-input):hover:not(:disabled) {
+    border-color: #6AAE45;
+  }
+
+  input[type="checkbox"]:not(.form-check-input):checked {
+    border-color: #548C2F;
+    background-color: #548C2F;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E");
+  }
+
+  input[type="checkbox"]:not(.form-check-input):indeterminate {
+    border-color: #548C2F;
+    background-color: #548C2F;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-width='2.5' stroke-linecap='round' d='M4 8h8'/%3E%3C/svg%3E");
+  }
+
+  input[type="radio"]:not(.form-check-input):checked {
+    border-color: #548C2F;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='4.5' fill='%23548C2F'/%3E%3C/svg%3E");
+    background-size: 100%;
+  }
+
+  input[type="checkbox"]:not(.form-check-input):focus-visible,
+  input[type="radio"]:not(.form-check-input):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(84, 140, 47, 0.3);
+  }
+
+  input[type="checkbox"]:not(.form-check-input):disabled,
+  input[type="radio"]:not(.form-check-input):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .dark input[type="checkbox"]:not(.form-check-input),
+  .dark input[type="radio"]:not(.form-check-input) {
+    border-color: #475569;
+    background-color: #1e293b;
+  }
+
+  .dark input[type="checkbox"]:not(.form-check-input):checked,
+  .dark input[type="checkbox"]:not(.form-check-input):indeterminate {
+    border-color: #6AAE45;
+    background-color: #548C2F;
+  }
+
+  .dark input[type="radio"]:not(.form-check-input):checked {
+    border-color: #6AAE45;
+    background-color: #1e293b;
+  }
+
+  /* Selects (DESIGN.md, Select2): mismo campo que los demás, con un triángulo chico oscuro a la derecha.
+     La lista que se abre la dibuja el navegador. Los de react-bootstrap (.form-select) ya traen su flecha */
+  select:not(.form-select):not([multiple]):not([size]) {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    padding-right: 2.5rem !important;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%233D4465' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 8px 5px;
+    cursor: pointer;
+  }
+
+  select:not(.form-select):disabled {
+    cursor: not-allowed;
+  }
+
+  .dark select:not(.form-select):not([multiple]):not([size]) {
+    background-color: #1e293b;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%23cbd5e1' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+  }
+
+  /* La opción elegida de la lista en primario (donde el navegador lo permite) */
+  select option:checked {
+    color: #467526;
+  }
+
+  /* Campos de texto: al menos 44 px de alto (táctil), como en DESIGN.md. El buscador de la cabecera queda fuera */
+  input:is([type="text"], [type="email"], [type="password"], [type="number"], [type="tel"], [type="search"], [type="url"]):not(#search) {
+    min-height: 44px;
+  }
+
+  /* Textos de ayuda dentro de los campos: chicos y en gris tenue */
+  input::placeholder,
+  textarea::placeholder {
+    color: #A0A0A0;
+    font-size: 0.875rem;
+    opacity: 1;
+  }
+
+  /* Campos de fecha y hora nativos: el ícono del calendario en primario y el panel que abre el navegador en el
+     tema de la página. El panel en sí lo dibuja el navegador y no admite más estilos */
+  :root {
+    accent-color: #548C2F;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"] {
+    min-height: 44px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    background-color: #EEF3E9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23467526' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23467526' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover,
+  input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    background-color: #E4EED9;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator,
+  .dark input[type="time"]::-webkit-calendar-picker-indicator {
+    background-color: rgba(84, 140, 47, 0.25);
+    filter: brightness(1.8);
+  }
+
+  input:disabled::-webkit-calendar-picker-indicator {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* FullCalendar (calendario de turnos): botones, encabezados y el día de hoy con la paleta */
+  .fc {
+    --fc-border-color: #EEEEEE;
+    --fc-button-bg-color: #ffffff;
+    --fc-button-border-color: #D7DAE3;
+    --fc-button-text-color: #467526;
+    --fc-button-hover-bg-color: #EEF3E9;
+    --fc-button-hover-border-color: #A9CB8E;
+    --fc-button-active-bg-color: #467526;
+    --fc-button-active-border-color: #467526;
+    --fc-today-bg-color: rgba(118, 0, 159, 0.06);
+    --fc-event-bg-color: #209F84;
+    --fc-event-border-color: #209F84;
+    --fc-page-bg-color: transparent;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .dark .fc {
+    --fc-border-color: #334155;
+    --fc-button-bg-color: #1e293b;
+    --fc-button-border-color: #475569;
+    --fc-button-text-color: #e2e8f0;
+    --fc-button-hover-bg-color: #334155;
+    --fc-button-hover-border-color: #64748b;
+    --fc-today-bg-color: rgba(155, 89, 182, 0.15);
+  }
+
+  .fc .fc-button {
+    min-height: 40px;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: none !important;
+    text-transform: capitalize;
+  }
+
+  .fc .fc-button-primary:not(:disabled):active,
+  .fc .fc-button-primary:not(:disabled).fc-button-active {
+    color: #ffffff;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  .fc .fc-col-header-cell-cushion {
+    padding: 8px 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3D4465;
+    text-decoration: none;
+    text-transform: capitalize;
+  }
+
+  .dark .fc .fc-col-header-cell-cushion {
+    color: #e2e8f0;
+  }
+
+  .fc .fc-daygrid-day-number {
+    margin: 4px;
+    min-width: 30px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  /* Hoy: cuadro sólido en acento (morado), como el día elegido del selector de la referencia */
+  .fc .fc-day-today .fc-daygrid-day-number {
+    background-color: #76009F;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+
+  /* Tarjetas de react-bootstrap: esquinas de 16px y sombra casi invisible, como .card */
+  .card {
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: calc(1rem - 1px);
+    --bs-card-border-color: #EEEEEE;
   }
 
   .dark body {
@@ -87,35 +416,43 @@
         @apply flex w-full flex-col gap-y-2;
     }
 
-    .sidebar-group-tittle{
-         @apply overflow-hidden text-ellipsis text-sm font-medium text-slate-600 dark:text-slate-400;
+    /* La primera línea divisoria (grupo "Opciones") sobra justo debajo del logo */
+    .sidebar-group:first-child > .sidebar-divisor {
+        @apply hidden;
     }
 
+    .sidebar-group-tittle{
+         @apply overflow-hidden text-ellipsis px-3 text-xs font-semibold uppercase tracking-wide text-texto-tenue dark:text-slate-400;
+    }
+
+    /* Menú lateral (DESIGN.md): opciones de 50 px, texto e ícono en gris; la activa en sólido primario con
+       sombra verde. Contraído, cada opción es un cuadro de 54 px solo con el ícono */
     .sidebar-item {
-        @apply flex h-[40px] w-full flex-shrink-0 items-center gap-x-3 rounded-lg p-3 text-base font-medium text-slate-900 transition-colors hover:bg-green-100 dark:text-slate-50 dark:hover:bg-green-950;
+        @apply flex h-[50px] w-full flex-shrink-0 items-center gap-x-3 rounded-md px-4 text-base font-normal text-texto transition-colors hover:text-green-600 dark:text-slate-300 dark:hover:text-green-400;
         &.active {
-            @apply bg-green-700 text-slate-50 dark:bg-green-800;
+            @apply bg-green-600 font-medium text-white shadow-activo hover:text-white dark:bg-green-700 dark:shadow-none;
         }
     }
 
     .title {
-        @apply text-3xl font-semibold text-slate-900 transition-colors dark:text-slate-50;
+        @apply text-3xl font-semibold text-titulo transition-colors dark:text-slate-50;
     }
 
+    /* Botones de la cabecera: cuadros de 40 px en verde claro con el ícono blanco */
     .btn-ghost {
-        @apply flex h-10 flex-shrink-0 items-center justify-center gap-x-2 rounded-lg p-2 text-slate-50 transition-colors hover:bg-blue-50 hover:text-slate-500 dark:hover:bg-blue-950 dark:hover:text-slate-300 dark:text-slate-400;
+        @apply flex h-10 flex-shrink-0 items-center justify-center gap-x-2 rounded-md bg-green-500 p-2 text-white transition-colors hover:bg-white hover:text-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 dark:bg-slate-800 dark:text-slate-300 dark:ring-1 dark:ring-slate-700 dark:hover:bg-green-700 dark:hover:text-white dark:hover:ring-green-700 dark:focus-visible:ring-green-500;
     }
 
     .link {
-        @apply text-base font-medium text-slate-900 transition-colors hover:underline dark:text-slate-50;
+        @apply text-base font-medium text-green-700 transition-colors hover:underline dark:text-green-400;
     }
 
     .input {
-        @apply hidden h-10 flex-shrink-0 items-center gap-x-2 rounded-lg border border-slate-300 px-2 text-base text-slate-900 transition-colors has-[input:focus]:border-blue-500 md:flex md:w-auto lg:w-80 dark:border-slate-700 dark:text-slate-50 dark:focus:border-blue-600;
+        @apply hidden h-10 flex-shrink-0 items-center gap-x-2 rounded-lg border border-white/20 bg-white/10 px-3 text-base text-white transition-colors has-[input:focus]:border-white has-[input:focus]:bg-white/20 md:flex md:w-auto lg:w-80 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-50 dark:has-[input:focus]:border-green-500 dark:has-[input:focus]:bg-slate-800;
     }
 
     .card {
-        @apply flex flex-col gap-y-4 rounded-lg border border-slate-300 bg-white p-4 transition-colors dark:border-slate-700 dark:bg-slate-900;
+        @apply flex flex-col gap-y-4 rounded-2xl border border-borde bg-white p-5 shadow-tarjeta transition-colors dark:border-slate-800 dark:bg-slate-900;
     }
 
     .card-header {
@@ -123,7 +460,7 @@
     }
 
     .card-title {
-        @apply font-medium text-slate-900 transition-colors dark:text-slate-50;
+        @apply font-semibold text-titulo transition-colors dark:text-slate-50;
     }
 
     .card-body {
@@ -131,15 +468,15 @@
     }
 
     .table {
-        @apply h-full w-full text-slate-900 dark:text-slate-50;
+        @apply h-full w-full text-texto dark:text-slate-200;
     }
 
     .table-header {
-        @apply sticky top-0 bg-slate-200 transition-[background] dark:bg-slate-800;
+        @apply sticky top-0 bg-white text-titulo transition-[background] dark:bg-slate-800 dark:text-slate-50;
     }
 
     .table-row {
-        @apply border-b border-slate-300 transition-colors last:border-none dark:border-slate-700;
+        @apply border-b border-borde transition-colors last:border-none hover:bg-fila-alterna dark:border-slate-700 dark:hover:bg-slate-800/60;
     }
 
     .table-head {
@@ -161,6 +498,22 @@
 
 .recharts-tooltip-item {
     @apply text-base font-medium !text-blue-500 dark:!text-blue-600;
+}
+
+/* Sidebar: al extenderse, los textos aparecen con un desvanecido corto mientras el menú se ensancha */
+@keyframes sidebar-aparecer {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.sidebar-aparecer {
+    animation: sidebar-aparecer 0.25s ease-out 0.08s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-aparecer {
+        animation: none;
+    }
 }
 
 /* Barra de actividad (BarraActividad.jsx): un tramo verde que recorre la parte superior */

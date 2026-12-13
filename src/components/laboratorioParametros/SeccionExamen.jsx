@@ -29,7 +29,7 @@ export default function SeccionExamen({ lab }) {
         </div>
 
         {agregando ? (
-          <div className="mt-4 rounded-lg border border-dashed border-slate-300 p-4 dark:border-slate-600">
+          <div className="mt-4 rounded-lg border border-dashed border-borde-campo p-4 dark:border-slate-600">
             <label htmlFor="lab-nuevo-parametro" className={ETIQUETA}>Nuevo parámetro de laboratorio</label>
             <div className="mt-1 flex flex-col sm:flex-row gap-3">
               <input
@@ -47,7 +47,7 @@ export default function SeccionExamen({ lab }) {
           <button
             type="button"
             onClick={() => setAgregando(true)}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-green-700 px-4 py-2 font-semibold text-green-800 hover:bg-green-50 dark:border-green-500 dark:text-green-300 dark:hover:bg-slate-800"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-green-700 px-4 py-2 font-semibold text-green-800 hover:bg-primario-suave dark:border-green-500 dark:text-green-300 dark:hover:bg-slate-800"
           >
             <Plus className="h-4 w-4" aria-hidden="true" /> Agregar parámetro
           </button>

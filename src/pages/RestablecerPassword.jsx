@@ -19,8 +19,8 @@ const REQUISITOS = [
 
 function Marco({ children }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10 dark:bg-slate-950" data-no-uppercase>
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+    <div className="flex min-h-screen items-center justify-center bg-primario-suave px-4 py-10 dark:bg-slate-950" data-no-uppercase>
+      <div className="w-full max-w-md rounded-2xl border border-borde bg-white p-8 shadow-flotante dark:border-slate-700 dark:bg-slate-900">
         <img src={logoClinica} alt="Clínica Renal Emanuel" className="mx-auto mb-4 h-24 object-contain" />
         {children}
       </div>
@@ -70,14 +70,14 @@ export default function RestablecerPassword() {
   const irAlLogin = () => navigate('/');
 
   if (estado === 'validando') {
-    return <Marco><p className="text-center text-slate-600 dark:text-slate-300">Validando el enlace…</p></Marco>;
+    return <Marco><p className="text-center text-texto dark:text-slate-300">Validando el enlace…</p></Marco>;
   }
 
   if (estado === 'invalido') {
     return (
       <Marco>
-        <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-50">Enlace no válido</h1>
-        <p role="alert" className="mb-5 text-slate-600 dark:text-slate-300">
+        <h1 className="mb-2 text-xl font-semibold text-titulo dark:text-slate-50">Enlace no válido</h1>
+        <p role="alert" className="mb-5 text-texto dark:text-slate-300">
           {error || 'El enlace no es válido, ya se usó o venció. Solicita uno nuevo desde “¿Olvidaste tu contraseña?” en el inicio de sesión.'}
         </p>
         <button type="button" onClick={irAlLogin} className={`${BOTON_PRINCIPAL} w-full`}>Ir al inicio de sesión</button>
@@ -88,8 +88,8 @@ export default function RestablecerPassword() {
   if (estado === 'hecho') {
     return (
       <Marco>
-        <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-50">Contraseña actualizada</h1>
-        <p role="status" className="mb-5 text-slate-600 dark:text-slate-300">
+        <h1 className="mb-2 text-xl font-semibold text-titulo dark:text-slate-50">Contraseña actualizada</h1>
+        <p role="status" className="mb-5 text-texto dark:text-slate-300">
           Ya puedes iniciar sesión con tu nueva contraseña. Te enviamos un aviso a tu correo.
         </p>
         <button type="button" onClick={irAlLogin} className={`${BOTON_PRINCIPAL} w-full`}>Ir al inicio de sesión</button>
@@ -99,8 +99,8 @@ export default function RestablecerPassword() {
 
   return (
     <Marco>
-      <h1 className="mb-1 text-xl font-semibold text-slate-900 dark:text-slate-50">Crea tu nueva contraseña</h1>
-      <p className="mb-5 text-slate-600 dark:text-slate-300">Usuario: <strong className="text-slate-900 dark:text-slate-50">{usuario}</strong></p>
+      <h1 className="mb-1 text-xl font-semibold text-titulo dark:text-slate-50">Crea tu nueva contraseña</h1>
+      <p className="mb-5 text-texto dark:text-slate-300">Usuario: <strong className="text-titulo dark:text-slate-50">{usuario}</strong></p>
       <form onSubmit={guardar} noValidate>
         <input type="text" name="username" autoComplete="username" value={usuario} readOnly hidden />
         <label htmlFor="nueva" className={ETIQUETA}>Nueva contraseña</label>
@@ -108,7 +108,7 @@ export default function RestablecerPassword() {
 
         <ul className="mb-4 mt-3 space-y-1 text-sm" aria-label="Requisitos de la contraseña">
           {REQUISITOS.map(([texto], i) => (
-            <li key={texto} className={cumple[i] ? 'text-green-700 dark:text-green-400' : 'text-slate-500 dark:text-slate-400'}>
+            <li key={texto} className={cumple[i] ? 'text-exito-oscuro dark:text-green-400' : 'text-texto dark:text-slate-400'}>
               <span aria-hidden="true">{cumple[i] ? '✓' : '○'}</span> {texto}
               <span className="sr-only">{cumple[i] ? ' (cumplido)' : ' (pendiente)'}</span>
             </li>
@@ -122,7 +122,7 @@ export default function RestablecerPassword() {
         )}
 
         {error && (
-          <p role="alert" className="mt-4 rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">{error}</p>
+          <p role="alert" className="mt-4 rounded-lg border border-transparent bg-peligro-suave p-3 text-sm text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">{error}</p>
         )}
 
         <button type="submit" disabled={!valida || guardando} className={`${BOTON_PRINCIPAL} mt-6 w-full`}>

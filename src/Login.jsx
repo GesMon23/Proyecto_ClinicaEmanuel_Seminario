@@ -115,32 +115,32 @@ const LoginComponent = () => {
 
   return (
     <div className="bg-white dark:bg-gray-900" data-no-uppercase>
-      <div className="flex justify-center h-screen bg-gray-100 dark:bg-slate-900">
+      <div className="flex justify-center min-h-screen bg-white dark:bg-slate-900">
         <div
-          className="hidden bg-cover bg-black bg-opacity-50 lg:block lg:w-2/3"
+          className="hidden bg-cover bg-center bg-green-800 lg:block lg:w-[55%]"
           style={{
             backgroundImage:
               "url(" + Background + ")",
           }}
         >
-          <div className="flex items-center h-full px-20 bg-gray-900 bg-opacity-40">
+          <div className="flex items-end h-full px-16 pb-20 bg-gradient-to-t from-black/75 via-black/30 to-black/10">
             <div>
-              <h2 className="text-4xl font-bold text-white">Clínica Renal Emanuel</h2>
-              <p className="max-w-xl mt-3 text-gray-300">
+              <h2 className="text-4xl font-semibold tracking-tight text-white">Clínica Renal Emanuel</h2>
+              <p className="max-w-xl mt-3 text-lg text-primario-suave">
                 Expertos en salud renal, comprometidos contigo.
               </p>
             </div>
           </div>
         </div>
-        <div className="flex items-center w-full max-w-md px-6 mx-auto lg:w-2/6">
+        <div className="flex items-center w-full max-w-md px-6 py-10 mx-auto lg:w-2/6">
           <div className="flex-1">
             <div className="text-center">
-              <img src={logoClinica} alt="" className="logo-transparente text-4xl font-bold text-center text-gray-700 dark:text-white"></img>
+              <img src={logoClinica} alt="" className="logo-transparente mx-auto max-h-40 text-4xl font-bold text-center text-titulo dark:text-white"></img>
             </div>
             <div className="mt-8">
               <form onSubmit={handleSubmit}>
                 <div>
-                  <label htmlFor="usuario" className="block mb-2 text-sm text-gray-600 dark:text-gray-200">
+                  <label htmlFor="usuario" className="block mb-2 text-sm font-medium text-titulo dark:text-slate-200">
                     Usuario
                   </label>
                   <input
@@ -150,12 +150,12 @@ const LoginComponent = () => {
                     value={usuario}
                     onChange={(e) => setUsuario(e.target.value)}
                     maxLength={8}
-                    className="block w-full px-4 py-2 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    className="block w-full min-h-[48px] px-4 py-2 mt-2 text-base text-titulo placeholder-texto-tenue bg-white border border-borde-campo rounded-lg transition-colors dark:placeholder-gray-500 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 focus:border-green-500 dark:focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100 dark:focus:ring-green-900"
                   />
                 </div>
                 <div className="mt-6">
                   <div className="flex justify-between mb-2">
-                    <label htmlFor="password" className="text-sm text-gray-600 dark:text-gray-200">
+                    <label htmlFor="password" className="text-sm font-medium text-titulo dark:text-slate-200">
                       Contraseña
                     </label>
                   </div>
@@ -165,13 +165,13 @@ const LoginComponent = () => {
                     id="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="block w-full px-4 py-2 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    className="block w-full min-h-[48px] px-4 py-2 mt-2 text-base text-titulo placeholder-texto-tenue bg-white border border-borde-campo rounded-lg transition-colors dark:placeholder-gray-500 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 focus:border-green-500 dark:focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100 dark:focus:ring-green-900"
                   />
                 </div>
                 <div className="mt-6">
                   <button
                     type="submit"
-                    className="w-full px-4 py-2 tracking-wide text-white transition-colors duration-200 transform bg-green-800 rounded-md hover:bg-green-700 focus:outline-none focus:bg-green-600 focus:ring focus:ring-green-500 focus:ring-opacity-50"
+                    className="w-full min-h-[48px] px-4 py-2 text-base font-semibold tracking-wide text-white transition duration-200 bg-green-700 rounded-lg shadow-sm hover:bg-green-800 hover:shadow-activo focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-offset-slate-900"
                   >
                     Iniciar Sesión
                   </button>
@@ -180,13 +180,13 @@ const LoginComponent = () => {
                   <button
                     type="button"
                     onClick={() => abrirRecuperacion(true)}
-                    className="text-sm text-green-800 dark:text-green-400 hover:underline"
+                    className="min-h-[44px] px-2 text-sm font-medium text-green-700 dark:text-green-400 hover:underline"
                   >
                     ¿Olvidaste tu contraseña?
                   </button>
                 </div>
                 {mensaje && (
-                  <div className="mt-4 text-center text-red-600 font-bold">{mensaje}</div>
+                  <div className="mt-4 rounded-lg bg-peligro-suave p-3 text-center text-sm font-medium text-peligro-oscuro dark:bg-red-900/30 dark:text-red-300">{mensaje}</div>
                 )}
               </form>
             </div>
@@ -196,9 +196,9 @@ const LoginComponent = () => {
       {/* Modal Cambio de Contraseña */}
       {showChangePwd && createPortal((
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50" data-no-uppercase>
-          <div className="relative z-[10000] bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Cambiar contraseña</h3>
-            <p className="text-slate-600 dark:text-slate-300 mb-4">Debes cambiar tu contraseña genérica antes de continuar.</p>
+          <div className="relative z-[10000] bg-white dark:bg-slate-900 rounded-2xl shadow-flotante w-full max-w-md p-6">
+            <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Cambiar contraseña</h3>
+            <p className="text-texto dark:text-slate-300 mb-4">Debes cambiar tu contraseña genérica antes de continuar.</p>
             <label className={ETIQUETA}>Nueva contraseña</label>
             <input
               type="password"
@@ -214,7 +214,7 @@ const LoginComponent = () => {
               className={CAMPO}
             />
             {changeError && (
-              <div className="mt-2 p-2 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+              <div className="mt-3 p-3 rounded-lg border border-transparent bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                 {changeError}
               </div>
             )}
@@ -223,7 +223,7 @@ const LoginComponent = () => {
                 type="button"
                 disabled={changeLoading}
                 onClick={() => { setShowChangePwd(false); setNewPwd(''); setNewPwd2(''); }}
-                className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg border border-borde-campo dark:border-slate-700 font-medium text-texto dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800"
               >
                 Cancelar
               </button>
@@ -242,19 +242,19 @@ const LoginComponent = () => {
       {/* Modal Recuperación de Contraseña */}
       {showForgot && createPortal((
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50" data-no-uppercase>
-          <form onSubmit={pedirEnlace} className="relative z-[10000] bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Recuperar contraseña</h3>
-            <p className="text-slate-600 dark:text-slate-300 mb-4">
+          <form onSubmit={pedirEnlace} className="relative z-[10000] bg-white dark:bg-slate-900 rounded-2xl shadow-flotante w-full max-w-md p-6">
+            <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Recuperar contraseña</h3>
+            <p className="text-texto dark:text-slate-300 mb-4">
               Escribe tu usuario o tu correo electrónico. Te enviaremos un enlace para crear una nueva contraseña.
             </p>
 
             {fpMsg && (
-              <div role="status" className="mb-3 p-3 rounded border border-green-300 bg-green-50 text-green-700 dark:border-green-700 dark:bg-green-900/20 dark:text-green-300">
+              <div role="status" className="mb-3 p-3 rounded-lg border border-transparent bg-exito-suave text-exito-oscuro dark:border-green-700 dark:bg-green-900/20 dark:text-green-300">
                 {fpMsg}
               </div>
             )}
             {fpError && (
-              <div role="alert" className="mb-3 p-3 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+              <div role="alert" className="mb-3 p-3 rounded-lg border border-transparent bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                 {fpError}
               </div>
             )}
@@ -279,7 +279,7 @@ const LoginComponent = () => {
                 type="button"
                 disabled={fpLoading}
                 onClick={() => abrirRecuperacion(false)}
-                className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg border border-borde-campo dark:border-slate-700 font-medium text-texto dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800"
               >
                 {fpMsg ? 'Cerrar' : 'Cancelar'}
               </button>

@@ -1,11 +1,11 @@
 import React from 'react';
 
-const BASE = 'w-full rounded-md border border-gray-300 px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white';
-const SELECT = 'w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white';
-const DESHABILITADO = 'w-full rounded-md border px-4 py-2 shadow-sm focus:outline-none focus:ring-2 cursor-not-allowed bg-gray-200 text-gray-500';
+const BASE = 'w-full rounded-lg border border-borde-campo px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white';
+const SELECT = 'w-full rounded-lg border border-borde-campo bg-white px-4 py-2 text-titulo shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white';
+const DESHABILITADO = 'w-full rounded-lg border px-4 py-2 shadow-sm focus:outline-none focus:ring-2 cursor-not-allowed bg-gray-200 text-texto';
 
 export const Etiqueta = ({ htmlFor, requerido, children }) => (
-  <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-200">
+  <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-titulo dark:text-gray-200">
     {children} {requerido && <span className="text-red-600" aria-hidden="true">*</span>}
   </label>
 );

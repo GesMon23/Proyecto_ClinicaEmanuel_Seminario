@@ -31,7 +31,7 @@ export default function PanelPsicologia({ rango, sexo }) {
             <TarjetaGrafica titulo="Por sexo" tipo="anillo" orden={SEXOS} datos={datos.porSexo} />
           </RejillaGraficas>
 
-          <h3 className="mb-3 mt-6 text-lg font-semibold text-slate-900 dark:text-slate-50">Resultados KDQOL</h3>
+          <h3 className="mb-3 mt-6 text-lg font-semibold text-titulo dark:text-slate-50">Resultados KDQOL</h3>
           <RejillaGraficas>
             <TarjetaGrafica titulo="Evaluaciones por jornada" datos={datos.kdqol.porJornada} etiquetaValor="Evaluaciones" />
             <TarjetaGrafica titulo="Evaluaciones por sexo" tipo="anillo" orden={SEXOS} datos={datos.kdqol.porSexo} etiquetaValor="Evaluaciones" />

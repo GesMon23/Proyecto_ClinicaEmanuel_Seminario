@@ -1,13 +1,14 @@
 import { useTheme } from "@/hooks/use-theme";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/auth-context";
-import { ChevronsLeft, Moon, Search, Sun, User as UserIcon, Settings, SquareArrowOutUpRight, CircleHelp } from "lucide-react";
+import { ArrowRight, Menu, Moon, Search, Sun, User as UserIcon, Settings, SquareArrowOutUpRight, CircleHelp } from "lucide-react";
 import api from "@/config/api";
 import { navbarLinks } from "@/constants";
 import { tieneAlguno } from "@/constants/permisos";
 import { BOTON_PRINCIPAL } from "@/constants/botones";
 import PropTypes from "prop-types";
+import logoClinica from "@/assets/logo64.png";
 
 import { CAMPO, ETIQUETA } from "@/constants/formularios";
 export const Header = ({ collapsed, setCollapsed }) => {
@@ -28,6 +29,12 @@ export const Header = ({ collapsed, setCollapsed }) => {
     const [results, setResults] = useState([]);
     const [openSearch, setOpenSearch] = useState(false);
     const canSee = (link) => tieneAlguno(user, link.permisos);
+
+    // Título de la cabecera: el nombre de la opción del menú que está abierta
+    const { pathname } = useLocation();
+    const tituloSeccion = navbarLinks
+        .flatMap((g) => g.links)
+        .find((l) => pathname.startsWith(`/layout${l.path.startsWith('/') ? l.path : `/${l.path}`}`))?.label || "";
 
     const onSearchChange = (e) => {
         const term = (e.target.value || "").trimStart();
@@ -91,25 +98,32 @@ export const Header = ({ collapsed, setCollapsed }) => {
     })();
 
     return (
-        <header className="sticky top-0 z-10 flex h-[60px] items-center justify-between bg-green-800 px-4 shadow-md transition-colors dark:bg-slate-900">
-            <div className="flex items-center gap-x-3">
+        <header className="sticky top-0 z-10 flex h-[75px] items-center justify-between gap-x-2 border-b border-transparent bg-green-600 px-3 transition-colors sm:gap-x-3 sm:px-4 md:px-8 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex min-w-0 items-center gap-x-2 sm:gap-x-3">
+                {/* En el celular el menú se oculta completo: el ícono de la clínica queda siempre a la vista aquí */}
+                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-md bg-[#262626] md:hidden dark:bg-slate-950 dark:ring-1 dark:ring-slate-700">
+                    <img width="28" height="28" src={logoClinica} alt="Clínica Emanuel" className="h-7 w-7 object-contain" />
+                </span>
                 <button
                     className="btn-ghost size-10"
                     onClick={() => setCollapsed(!collapsed)}
                 >
-                    <ChevronsLeft className={collapsed && "rotate-180"} />
+                    {collapsed ? <ArrowRight size={22} /> : <Menu size={22} />}
                 </button>
-                <div className="input relative">
+                {tituloSeccion && (
+                    <span className="hidden whitespace-nowrap text-2xl font-medium text-white lg:block xl:text-[28px]">{tituloSeccion}</span>
+                )}
+                <div className="input relative ml-2">
                     <Search
                         size={20}
-                        className="text-white/80"
+                        className="text-white/80 dark:text-slate-400"
                     />
                     <input
                         type="text"
                         name="search"
                         id="search"
                         placeholder="Buscar opciones..."
-                        className="w-full bg-transparent text-white outline-0 placeholder:text-white/70"
+                        className="w-full appearance-none border-0 bg-transparent text-white shadow-none outline-0 placeholder:text-white/70 focus:outline-none focus:ring-0 dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-400"
                         value={query}
                         onChange={onSearchChange}
                         onFocus={() => { if (results.length) setOpenSearch(true); }}
@@ -121,28 +135,28 @@ export const Header = ({ collapsed, setCollapsed }) => {
                         }}
                     />
                     {openSearch && (
-                        <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-md border border-slate-200 bg-white text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                        <div className="absolute left-0 right-0 top-full mt-2 z-50 overflow-hidden rounded-lg border border-borde bg-white text-sm shadow-flotante dark:border-slate-700 dark:bg-slate-900">
                             {results.map((r) => (
                                 <button
                                     key={`${r.group}-${r.label}`}
                                     type="button"
-                                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-texto hover:bg-primario-suave hover:text-green-700 dark:text-slate-200 dark:hover:bg-slate-800"
                                     onClick={() => goTo(r.path)}
                                 >
                                     {r.icon ? (<r.icon size={16} />) : null}
                                     <span className="flex-1 truncate">{r.label}</span>
-                                    <span className="text-xs text-slate-400">{r.group}</span>
+                                    <span className="text-xs text-texto-tenue">{r.group}</span>
                                 </button>
                             ))}
                             {results.length === 0 && (
-                                <div className="px-3 py-2 text-slate-400">Sin resultados</div>
+                                <div className="px-3 py-2 text-texto-tenue">Sin resultados</div>
                             )}
                         </div>
                     )}
                 </div>
                 <button
                     type="button"
-                    className="btn-ghost size-10 text-white"
+                    className="btn-ghost size-10"
                     title="Abrir nueva pestaña"
                     onClick={() => {
                         const url = `${window.location.origin}/layout/dashboard`;
@@ -154,31 +168,31 @@ export const Header = ({ collapsed, setCollapsed }) => {
                 <a
                     href="/ManualUsuario.pdf"
                     download
-                    className="btn-ghost size-10 text-white"
+                    className="btn-ghost size-10"
                     title="Descargar Manual de Usuario"
                 >
                     <CircleHelp size={18} />
                 </a>
             </div>
-            <div className="flex items-center gap-x-3">
+            <div className="flex flex-shrink-0 items-center gap-x-2 sm:gap-x-3">
                 {/* Bloque Usuario: ícono + nombre en dos líneas */}
                 <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center rounded-full bg-white/10 text-white size-8">
+                    <div className="flex items-center justify-center flex-shrink-0 rounded-full bg-white text-green-700 size-10 dark:bg-green-700 dark:text-white">
                         <UserIcon size={18} />
                     </div>
-                    <div className="max-w-[220px] text-right leading-tight">
-                        <div className="truncate text-white font-semibold" title={username}>
+                    <div className="hidden max-w-[220px] text-right leading-tight sm:block">
+                        <div className="truncate text-white font-semibold dark:text-slate-100" title={username}>
                             {String(username || "").toUpperCase()}
                         </div>
                         {employeeName ? (
-                            <div className="truncate text-slate-200 text-xs" title={employeeName}>
+                            <div className="truncate text-xs text-white/85 dark:text-slate-400" title={employeeName}>
                                 {employeeName}
                             </div>
                         ) : null}
                     </div>
                 </div>
                 {/* Divisor vertical */}
-                <div className="h-6 w-px bg-white/30 mx-1" />
+                <div className="mx-1 hidden h-6 w-px bg-white/30 sm:block dark:bg-slate-700" />
                 {/* Botones de opciones */}
                 <button
                     className="btn-ghost size-10"
@@ -205,12 +219,12 @@ export const Header = ({ collapsed, setCollapsed }) => {
                     </button>
                     {openSettings && (
                         <div
-                            className="absolute right-0 mt-2 w-44 rounded-md border border-slate-200 bg-white py-1 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900"
+                            className="absolute right-0 mt-2 w-44 rounded-lg border border-borde bg-white py-1 text-sm shadow-flotante dark:border-slate-700 dark:bg-slate-900"
                             role="menu"
                         >
                             <button
                                 type="button"
-                                className="block w-full px-3 py-2 text-left text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                                className="block w-full px-3 py-2 text-left text-texto hover:bg-primario-suave hover:text-green-700 dark:text-slate-200 dark:hover:bg-slate-800"
                                 onClick={() => {
                                     setOpenSettings(false);
                                     setChangeError("");
@@ -226,7 +240,7 @@ export const Header = ({ collapsed, setCollapsed }) => {
                             </button>
                             <button
                                 type="button"
-                                className="block w-full px-3 py-2 text-left text-red-600 hover:bg-slate-100 dark:text-red-400 dark:hover:bg-slate-800"
+                                className="block w-full px-3 py-2 text-left text-red-600 hover:bg-peligro-suave dark:text-red-400 dark:hover:bg-slate-800"
                                 onClick={() => {
                                     setOpenSettings(false);
                                     if (typeof logout === 'function') logout();
@@ -244,17 +258,17 @@ export const Header = ({ collapsed, setCollapsed }) => {
             {/* Modal Cambio de Contraseña */}
             {showPwdModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-                    <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-                        <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Cambiar contraseña</h3>
-                        <p className="text-slate-600 dark:text-slate-300 mb-4">Ingresa tu contraseña actual y la nueva contraseña.</p>
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante w-full max-w-md p-6">
+                        <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Cambiar contraseña</h3>
+                        <p className="text-texto dark:text-slate-300 mb-4">Ingresa tu contraseña actual y la nueva contraseña.</p>
 
                         {changeMsg && (
-                            <div className="mb-3 p-2 rounded border border-green-300 bg-green-50 text-green-700 dark:border-green-700 dark:bg-green-900/20 dark:text-green-300">
+                            <div className="mb-3 p-3 rounded-lg border border-transparent bg-exito-suave text-exito-oscuro dark:border-green-700 dark:bg-green-900/20 dark:text-green-300">
                                 {changeMsg}
                             </div>
                         )}
                         {changeError && (
-                            <div className="mb-3 p-2 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+                            <div className="mb-3 p-3 rounded-lg border border-transparent bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                                 {changeError}
                             </div>
                         )}
@@ -287,7 +301,7 @@ export const Header = ({ collapsed, setCollapsed }) => {
                                 type="button"
                                 disabled={changeLoading}
                                 onClick={() => { setShowPwdModal(false); setCurrentPwd(""); setNewPwd(""); setNewPwd2(""); setChangeError(""); setChangeMsg(""); }}
-                                className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="px-5 py-2.5 rounded-lg border border-borde-campo dark:border-slate-700 font-medium text-texto dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800"
                             >
                                 Cancelar
                             </button>

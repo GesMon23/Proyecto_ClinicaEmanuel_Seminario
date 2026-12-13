@@ -12,7 +12,7 @@ function GestionReferencias() {
 
   return (
     <div className="w-full px-4 py-6">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-md">
+      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta">
         <div className="p-6">
           <BarraPestanas pestanas={visibles} activa={activa} onCambio={setActiva} />
           <div>{Contenido && <Contenido />}</div>

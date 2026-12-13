@@ -15,7 +15,7 @@ import {
 } from './actualizacionPacientes/actualizacion';
 
 const BUSQUEDA_VACIA = { noafiliacion: '', dpi: '' };
-const BOTON = 'flex-1 flex items-center justify-center gap-2 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
+const BOTON = 'flex-1 flex items-center justify-center gap-2 text-white font-semibold py-3 px-6 rounded-lg shadow-tarjeta transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
 
 
 const ActualizacionPacientes = () => {
@@ -117,13 +117,13 @@ const ActualizacionPacientes = () => {
       />
 
       {paciente && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 overflow-hidden">
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Información del Paciente</h2>
+              <h2 className="text-xl font-bold text-titulo dark:text-white">Información del Paciente</h2>
               <div className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${editando ? 'bg-orange-500' : 'bg-green-500'}`} />
-                <span className="text-sm font-medium text-gray-600 dark:text-gray-400">{editando ? 'Modo Edición' : 'Solo Lectura'}</span>
+                <span className="text-sm font-medium text-texto dark:text-gray-400">{editando ? 'Modo Edición' : 'Solo Lectura'}</span>
               </div>
             </div>
 
@@ -184,8 +184,8 @@ const ActualizacionPacientes = () => {
               />
 
               <div className="flex flex-col items-center space-y-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Fotografía del Paciente</h3>
-                <div className="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border-4 border-green-600 dark:border-green-400 shadow-xl bg-gray-100 dark:bg-slate-800">
+                <h3 className="text-lg font-semibold text-titulo dark:text-white">Fotografía del Paciente</h3>
+                <div className="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border-4 border-green-600 dark:border-green-400 shadow-flotante bg-fila-alterna dark:bg-slate-800">
                   {/* urlfoto: la foto recién tomada (data URL) o la ruta de la API; url_foto: el archivo guardado */}
                   <FotoPaciente
                     rutas={[f.urlfoto || (f.url_foto && (String(f.url_foto).startsWith('/') ? f.url_foto : `/fotos/${f.url_foto}`))]}
@@ -197,8 +197,8 @@ const ActualizacionPacientes = () => {
                   onClick={() => setShowWebcam(true)}
                   disabled={!editando}
                   className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900 ${editando
-                    ? 'bg-blue-900 hover:bg-blue-700 text-white focus:ring-blue-600 shadow-md'
-                    : 'bg-gray-300 dark:bg-slate-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'}`}
+                    ? 'bg-blue-900 hover:bg-blue-700 text-white focus:ring-green-600 shadow-tarjeta'
+                    : 'bg-gray-300 dark:bg-slate-700 text-texto dark:text-gray-400 cursor-not-allowed'}`}
                 >
                   <Image /> Tomar Nueva Foto
                 </button>
@@ -210,16 +210,16 @@ const ActualizacionPacientes = () => {
 
       {showWebcam && (
         <div className="fixed inset-0 z-50 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-auto">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-auto">
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white">
+                <h3 className="flex items-center gap-2 text-xl font-bold text-titulo dark:text-white">
                   <Camera className="w-6 h-6" />
                   Capturar Fotografía
                 </h3>
                 <button
                   onClick={() => setShowWebcam(false)}
-                  className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition duration-200"
+                  className="p-2 text-texto hover:text-titulo dark:text-gray-400 dark:hover:text-gray-200 transition duration-200"
                   aria-label="Cerrar cámara"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

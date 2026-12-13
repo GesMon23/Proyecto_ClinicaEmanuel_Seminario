@@ -10,7 +10,7 @@ import {
   DetalleFaltista, DetalleFormulario, DetalleLaboratorio, DetalleNutricion, DetallePsicologia, DetalleTurno,
 } from './detalles';
 
-const GRIS = 'text-gray-500 dark:text-gray-400';
+const GRIS = 'text-texto dark:text-gray-400';
 
 export function DatosPersonales({ paciente }) {
   const campos = [
@@ -43,13 +43,13 @@ export function DatosPersonales({ paciente }) {
   ];
   return (
     <section id="panel-Datos-Personales" role="tabpanel" className="w-full mb-10">
-      <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-white to-green-50/60 dark:from-slate-800 dark:to-slate-800/60 shadow-sm p-6 md:p-8">
+      <div className="rounded-2xl border border-borde dark:border-gray-700 bg-gradient-to-br from-white to-green-50/60 dark:from-slate-800 dark:to-slate-800/60 shadow-sm p-6 md:p-8">
         <h4 className="text-xl font-bold text-green-800 dark:text-green-300 mb-4">Datos Personales</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {campos.map(([etiqueta, valor]) => (
-            <div key={etiqueta} className="rounded-lg bg-white/70 dark:bg-slate-900/50 border border-gray-200 dark:border-gray-700 p-3">
+            <div key={etiqueta} className="rounded-lg bg-white/70 dark:bg-slate-900/50 border border-borde dark:border-gray-700 p-3">
               <div className={`text-xs uppercase tracking-wide ${GRIS}`}>{etiqueta}</div>
-              <div className="mt-1 text-base font-semibold text-gray-900 dark:text-gray-100">{valor || '-'}</div>
+              <div className="mt-1 text-base font-semibold text-titulo dark:text-gray-100">{valor || '-'}</div>
             </div>
           ))}
         </div>

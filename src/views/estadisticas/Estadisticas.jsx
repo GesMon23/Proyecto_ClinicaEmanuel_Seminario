@@ -24,8 +24,8 @@ export default function Estadisticas() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <h1 className="mb-4 text-2xl font-semibold text-slate-900 dark:text-slate-50">Estadísticas</h1>
+      <div className="rounded-2xl border border-borde bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <h1 className="mb-4 text-2xl font-semibold text-titulo dark:text-slate-50">Estadísticas</h1>
         <FilaFiltros>
           <Selector
             etiqueta="Período" valor={periodo} onCambio={setPeriodo} todos={null}
@@ -43,7 +43,7 @@ export default function Estadisticas() {
           <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">La fecha inicial debe ser anterior o igual a la final.</p>
         )}
         {ve('pacientes') && (ve('nutricion') || ve('psicologia')) && (
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-3 text-xs text-texto dark:text-slate-400">
             El período aplica a Nutrición y Psicología; Pacientes muestra la situación actual.
           </p>
         )}

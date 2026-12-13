@@ -9,8 +9,8 @@ import {
   FORM_VACIO, MAX_PACIENTES, armarMasivo, cargarJornadas, guardarMasivo, prepararFila, problemaDelFormulario,
 } from "./registroFormularios/formularios";
 
-const TH = "px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider";
-const TD = "px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200";
+const TH = "px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300";
+const TD = "px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200";
 const BLOQUEO_DIGITOS = ["-", "+", "e", "E", ".", ","];
 
 const RegistroFormularios = () => {
@@ -73,16 +73,16 @@ const RegistroFormularios = () => {
       <CustomModal {...modal} />
 
       <div className="w-full px-4 md:px-8 py-6">
-        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-md">
+        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta">
           <div className="p-6">
             <div className="w-full text-center mb-6">
               <div className="flex items-center justify-center gap-6 flex-wrap">
                 <img
                   src={logoClinica}
                   alt="Logo Clínica"
-                  className="h-[180px] max-w-[320px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                  className="h-[180px] max-w-[320px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                 />
-                <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">Registro de Formularios</span>
+                <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">Registro de Formularios</span>
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ const RegistroFormularios = () => {
                   type="text"
                   value={afiliacion}
                   onChange={(e) => setAfiliacion(e.target.value)}
-                  className="text-lg px-4 py-2 w-56 rounded border border-gray-300 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                  className="text-lg px-4 py-2 w-56 rounded-lg border border-borde-campo dark:border-gray-600 dark:bg-slate-800 dark:text-white"
                 />
                 <button
                   type="button"
@@ -110,28 +110,28 @@ const RegistroFormularios = () => {
                 <button
                   type="button"
                   onClick={() => setPacientesCargados([])}
-                  className="bg-red-600 hover:bg-red-700 text-white text-base font-semibold py-2 px-5 rounded"
+                  className="bg-red-600 hover:bg-red-700 text-white text-base font-semibold py-2 px-5 rounded-lg"
                 >
                   Limpiar Tabla
                 </button>
               </div>
 
-              <div className="w-full mt-4 bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-lg">
+              <div className="w-full mt-4 bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
                 <div className="overflow-x-auto">
-                  <table className="min-w-[720px] w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead className="bg-gray-50 dark:bg-slate-700">
+                  <table className="min-w-[720px] w-full divide-y divide-borde dark:divide-gray-700">
+                    <thead className="bg-fila-alterna dark:bg-slate-700">
                       <tr>
                         {["No. Afiliación", "DPI", "Nombre", "Sexo", "Jornada", "Eliminar"].map((t) => <th key={t} scope="col" className={TH}>{t}</th>)}
                       </tr>
                     </thead>
-                    <tbody className="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
                       {pacientesCargados.length === 0 ? (
                         <tr>
-                          <td colSpan="6" className="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">No hay pacientes cargados</td>
+                          <td colSpan="6" className="px-6 py-4 text-center text-sm text-texto dark:text-gray-400">No hay pacientes cargados</td>
                         </tr>
                       ) : (
                         pacientesCargados.map((p, idx) => (
-                          <tr key={`${p.noafiliacion}-${p.dpi}-${idx}`} className="hover:bg-gray-50 dark:hover:bg-slate-700">
+                          <tr key={`${p.noafiliacion}-${p.dpi}-${idx}`} className="hover:bg-fila-alterna dark:hover:bg-slate-700">
                             <td className={`${TD} !text-gray-500 dark:!text-gray-400`}>{p.noafiliacion}</td>
                             <td className={`${TD} !text-gray-500 dark:!text-gray-400`}>{p.dpi}</td>
                             <td className={TD}>{p.nombre}</td>
@@ -141,7 +141,7 @@ const RegistroFormularios = () => {
                               <button
                                 type="button"
                                 onClick={() => setPacientesCargados(pacientesCargados.filter((_, i) => i !== idx))}
-                                className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium py-1 px-3 rounded"
+                                className="bg-red-600 hover:bg-red-700 text-white text-xs font-medium py-1 px-3 rounded-lg"
                               >
                                 Eliminar
                               </button>
@@ -168,8 +168,8 @@ const RegistroFormularios = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                  Período de prestación de servicios <span className="text-rose-500">*</span>
+                <label className="block text-base sm:text-lg font-semibold text-titulo dark:text-white">
+                  Período de prestación de servicios <span className="text-red-600">*</span>
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <CampoGestion etiqueta="" tipo="date" requerido envoltura="flex-1" {...campo("periodoDel")} />

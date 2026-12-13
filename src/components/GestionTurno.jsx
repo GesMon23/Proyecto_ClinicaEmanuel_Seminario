@@ -199,11 +199,11 @@ const GestionTurno = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Izquierda: formulario + tabla */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6">
           <div className="text-center mb-4">
             <img src={logoClinica} alt="Logo clínica" className="mx-auto h-20" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-green-800 dark:text-white">Creación de Turnos</h1>
-            <hr className="border-slate-300 dark:border-slate-700 my-4" />
+            <h1 className="text-2xl sm:text-3xl font-semibold text-titulo dark:text-white">Creación de Turnos</h1>
+            <hr className="border-borde-campo dark:border-slate-700 my-4" />
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-4">
@@ -229,7 +229,7 @@ const GestionTurno = () => {
           </div>
 
           <div
-            className={`transition-colors duration-500 rounded-lg px-3 py-2 mb-2 inline-flex items-center gap-3 ${resaltarNombre && nombrePaciente ? 'bg-green-50 ring-2 ring-green-500 dark:bg-green-900/20' : ''}`}
+            className={`transition-colors duration-500 rounded-lg px-3 py-2 mb-2 inline-flex items-center gap-3 ${resaltarNombre && nombrePaciente ? 'bg-primario-suave ring-2 ring-green-500 dark:bg-green-900/20' : ''}`}
             aria-live="polite"
           >
             <h3 className="text-xl font-semibold text-green-800 dark:text-green-700">{nombrePaciente || "Nombre del paciente"}</h3>
@@ -239,11 +239,11 @@ const GestionTurno = () => {
               </span>
             )}
           </div>
-          <hr className="border-slate-300 dark:border-slate-700 mb-4" />
+          <hr className="border-borde-campo dark:border-slate-700 mb-4" />
 
           {modoEdicion && (
             <div
-              className="mb-4 flex items-start gap-3 rounded-lg border border-yellow-300 bg-yellow-50 px-4 py-3 text-yellow-900 dark:border-yellow-600 dark:bg-yellow-900/20 dark:text-yellow-200"
+              className="mb-4 flex items-start gap-3 rounded-lg border border-advertencia/30 bg-advertencia-suave px-4 py-3 text-yellow-900 dark:border-yellow-600 dark:bg-yellow-900/20 dark:text-yellow-200"
               role="status"
               aria-live="polite"
             >

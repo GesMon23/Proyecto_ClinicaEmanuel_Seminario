@@ -114,13 +114,13 @@ const ReingresoPacientes = (props) => {
               <TarjetaPaciente paciente={p.ficha} />
 
               <div className="w-full mb-10">
-                <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
-                  <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-slate-700">
+                <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 overflow-hidden">
+                  <div className="flex items-center justify-between gap-4 border-b border-borde px-5 py-4 dark:border-slate-700">
                     <div>
-                      <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">Datos para Reingreso</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Complete la información requerida para registrar el reingreso.</p>
+                      <h3 className="text-lg font-bold text-titulo dark:text-slate-100">Datos para Reingreso</h3>
+                      <p className="text-xs text-texto dark:text-slate-400">Complete la información requerida para registrar el reingreso.</p>
                     </div>
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+                    <span className="rounded-full bg-exito-suave px-3 py-1 text-xs font-semibold text-exito-oscuro dark:bg-emerald-900/30 dark:text-emerald-300">
                       {p.noafiliacion}
                     </span>
                   </div>
@@ -135,15 +135,15 @@ const ReingresoPacientes = (props) => {
                         <CampoGestion etiqueta="Fecha de Reingreso" requerido tipo="date" {...campo("fechaReingreso")} />
 
                         <div className="space-y-2">
-                          <label className="block text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-                            Período Prestación de Servicios <span className="text-rose-500">*</span>
+                          <label className="block text-base sm:text-lg font-semibold text-titulo dark:text-white">
+                            Período Prestación de Servicios <span className="text-red-600">*</span>
                           </label>
                           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2">
                             <CampoGestion etiqueta="" tipo="date" requerido placeholder="Inicio" envoltura="min-w-0" {...campo("inicioPrestServicios")} />
-                            <span className="text-sm text-slate-500">a</span>
+                            <span className="text-sm text-texto">a</span>
                             <CampoGestion etiqueta="" tipo="date" requerido placeholder="Fin" min={f.inicioPrestServicios || undefined} {...campo("finPrestServicios")} />
                           </div>
-                          <small className="block text-xs text-slate-500 dark:text-slate-400">
+                          <small className="block text-xs text-texto dark:text-slate-400">
                             Si ingresa una fecha, complete ambas y asegúrese que el inicio sea menor o igual al fin.
                           </small>
                         </div>
@@ -165,7 +165,7 @@ const ReingresoPacientes = (props) => {
                       </div>
                     </div>
 
-                    <div className="border-t border-gray-200 dark:border-slate-700 pt-6 px-5 pb-5">
+                    <div className="border-t border-borde dark:border-slate-700 pt-6 px-5 pb-5">
                       <div className="flex flex-col sm:flex-row gap-4 justify-end">
                         <button
                           type="submit"

@@ -89,7 +89,7 @@ const RegistroPacientes = () => {
 
       <div className="w-full px-4 py-6 md:px-8">
         <div className="w-full">
-          <div className="rounded-lg bg-white shadow-md dark:bg-slate-900">
+          <div className="rounded-lg bg-white shadow-tarjeta dark:bg-slate-900">
             <div className="p-6">
               <form onSubmit={handleSubmit}>
                 <div className="mb-6 w-full text-center">
@@ -97,11 +97,11 @@ const RegistroPacientes = () => {
                     <img
                       alt="Logo Clínica"
                       src={logoClinica}
-                      className="h-[180px] max-w-[320px] rounded-xl bg-white object-contain p-2 shadow-md dark:bg-slate-800"
+                      className="h-[180px] max-w-[320px] rounded-2xl bg-white object-contain p-2 shadow-tarjeta dark:bg-slate-800"
                     />
-                    <h2 className="mb-4 text-3xl font-bold text-green-800 dark:text-white">Registro de Pacientes</h2>
+                    <h2 className="mb-4 text-3xl font-semibold text-titulo dark:text-white">Registro de Pacientes</h2>
                   </div>
-                  <hr className="mt-4 border-gray-300 dark:border-gray-600" />
+                  <hr className="mt-4 border-borde-campo dark:border-gray-600" />
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -144,18 +144,18 @@ const RegistroPacientes = () => {
                   <div>
                     <Etiqueta requerido>Periodo Prestación Servicios</Etiqueta>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Del</span>
+                      <span className="text-sm font-semibold text-titulo dark:text-gray-300">Del</span>
                       <input
                         type="date" name="periodoInicio" value={f.periodoInicio} {...cambio} required
-                        className="min-w-[140px] flex-1 rounded-md border border-gray-300 px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+                        className="min-w-[140px] flex-1 rounded-lg border border-borde-campo px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
                       />
-                      <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Hasta</span>
+                      <span className="text-sm font-semibold text-titulo dark:text-gray-300">Hasta</span>
                       <input
                         type="date" name="periodoFin" value={f.periodoFin} {...cambio} required
                         disabled={!f.periodoInicio} min={f.periodoInicio || undefined}
-                        className={`min-w-[140px] flex-1 rounded-md border px-4 py-2 shadow-sm focus:outline-none focus:ring-2 ${!f.periodoInicio
-                          ? "cursor-not-allowed bg-gray-200 text-gray-500"
-                          : "border-gray-300 focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white"}`}
+                        className={`min-w-[140px] flex-1 rounded-lg border px-4 py-2 shadow-sm focus:outline-none focus:ring-2 ${!f.periodoInicio
+                          ? "cursor-not-allowed bg-gray-200 text-texto"
+                          : "border-borde-campo focus:ring-green-500 dark:border-gray-600 dark:bg-slate-800 dark:text-white"}`}
                       />
                     </div>
                   </div>
@@ -170,23 +170,23 @@ const RegistroPacientes = () => {
                   />
 
                   <div className="mb-6 md:col-span-2">
-                    <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">Fotografía del Paciente</label>
+                    <label className="mb-2 block text-sm font-medium text-titulo dark:text-gray-200">Fotografía del Paciente</label>
                     <div className="text-center">
                       {!imgSrc ? (
                         <button
                           type="button"
                           onClick={() => setShowCamModal(true)}
-                          className="mt-2 rounded-lg bg-blue-400 px-6 py-2 font-semibold text-white shadow-md transition duration-200 hover:bg-blue-700 dark:text-black"
+                          className="mt-2 rounded-lg bg-blue-400 px-6 py-2 font-semibold text-white shadow-tarjeta transition duration-200 hover:bg-blue-700 dark:text-black"
                         >
                           Capturar Foto
                         </button>
                       ) : (
                         <>
-                          <img src={imgSrc} alt="Foto del paciente" className="mx-auto mb-3 h-52 w-52 rounded-xl border-4 border-green-800 object-cover shadow" />
+                          <img src={imgSrc} alt="Foto del paciente" className="mx-auto mb-3 h-52 w-52 rounded-2xl border-4 border-green-800 object-cover shadow-tarjeta" />
                           <button
                             type="button"
                             onClick={() => setShowCamModal(true)}
-                            className="rounded-lg bg-gray-600 px-6 py-2 font-medium text-white shadow-md transition duration-200 hover:bg-gray-700"
+                            className="rounded-lg bg-gray-600 px-6 py-2 font-medium text-white shadow-tarjeta transition duration-200 hover:bg-gray-700"
                           >
                             Tomar otra foto
                           </button>

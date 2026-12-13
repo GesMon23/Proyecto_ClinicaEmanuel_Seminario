@@ -4,9 +4,9 @@ import { BOTON_PRINCIPAL } from '@/constants/botones';
 import { cn } from '@/utils/cn';
 import { calcularIMC } from '@/utils/imc';
 
-const ETIQUETA = 'block text-sm font-medium text-slate-700 dark:text-slate-200';
-const CAMPO = 'mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-100';
-const OBLIGATORIO = <span className="text-rose-500">*</span>;
+const ETIQUETA = 'block text-sm font-medium text-titulo dark:text-slate-200';
+const CAMPO = 'mt-1 w-full rounded-lg border border-borde-campo dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-titulo dark:text-slate-100';
+const OBLIGATORIO = <span className="text-red-600">*</span>;
 
 function Medida({ etiqueta, valor, placeholder, onCambio }) {
   return (
@@ -31,7 +31,7 @@ function Medida({ etiqueta, valor, placeholder, onCambio }) {
 export default function FormularioNutricion({ form, onCambio, onMedida, onGuardar }) {
   return (
     <>
-      <hr className="my-6 border-gray-300 dark:border-gray-600" />
+      <hr className="my-6 border-borde-campo dark:border-gray-600" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Medida etiqueta="Altura (CM)" valor={form.alturaCm} placeholder="Ingrese la altura en centímetros" onCambio={(v) => onMedida('alturaCm', v)} />
         <Medida etiqueta="Peso (KG)" valor={form.pesoKg} placeholder="Ingrese el peso en kilogramos" onCambio={(v) => onMedida('pesoKg', v)} />
@@ -43,7 +43,7 @@ export default function FormularioNutricion({ form, onCambio, onMedida, onGuarda
         </div>
       </div>
 
-      <hr className="my-6 border-gray-300 dark:border-gray-600" />
+      <hr className="my-6 border-borde-campo dark:border-gray-600" />
       <div className="grid grid-cols-1 gap-4">
         <div>
           <label className={ETIQUETA}>Motivo de Consulta {OBLIGATORIO}</label>
@@ -65,7 +65,7 @@ export default function FormularioNutricion({ form, onCambio, onMedida, onGuarda
         </div>
       </div>
 
-      <div className="border-t border-gray-200 dark:border-slate-700 pt-6">
+      <div className="border-t border-borde dark:border-slate-700 pt-6">
         <div className="flex flex-col sm:flex-row gap-4 justify-end">
           <button type="button" className={cn(BOTON_PRINCIPAL, 'w-full sm:w-auto')} onClick={onGuardar}>
             Guardar Resultados

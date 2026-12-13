@@ -24,16 +24,16 @@ const Layout = () => {
   })
 
   return (
-    <div className="min-h-screen bg-slate-100 transition-colors dark:bg-slate-950">
+    <div className="min-h-screen bg-fondo transition-colors dark:bg-slate-950">
         <BarraActividad />
         <div className={cn("pointer-events-none fixed inset-0 -z-10 bg-black opacity-0 transition-opacity",
             !collapsed && "max-md:pointer-events-auto max-md:opacity-30 max-md:z-50",
         )}/>
         <Sidebar ref={sidebarRef} collapsed={collapsed}/>
-        <div className={cn("transition-[margin] duration-300", collapsed ? "md:ml-[70px]" : "md:ml-[240px]")}>
+        <div className={cn("transition-[margin] duration-300 ease-in-out motion-reduce:transition-none", collapsed ? "md:ml-[80px]" : "md:ml-[280px]")}>
             <Header collapsed={collapsed}
             setCollapsed={setCollapsed}/>
-            <div className="h [calc(100vh-60px)] overflow-y-auto overflow-x-hidden p-6">
+            <div className="h [calc(100vh-75px)] overflow-y-auto overflow-x-hidden p-4 md:p-8">
                 {/* Cada módulo se descarga al abrirlo: mientras tanto, la animación de carga */}
                 <Suspense fallback={<Cargando variante="pantalla" texto="Cargando módulo..." />}>
                     <Outlet />

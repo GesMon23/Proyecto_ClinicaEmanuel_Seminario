@@ -3,9 +3,9 @@ import { BOTON_PRINCIPAL } from '@/constants/botones';
 import { cn } from '@/utils/cn';
 import { AREAS_KDQOL, promedioKdqol } from './psicologia';
 
-const CLASE = 'mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-green-600';
-const ETIQUETA = 'block text-sm font-medium text-slate-700 dark:text-slate-200';
-const Asterisco = () => <span className="text-rose-500">*</span>;
+const CLASE = 'mt-1 w-full rounded-lg border border-borde-campo dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-titulo dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-green-600';
+const ETIQUETA = 'block text-sm font-medium text-titulo dark:text-slate-200';
+const Asterisco = () => <span className="text-red-600">*</span>;
 
 const Campo = ({ etiqueta, requerido, children }) => (
   <div>
@@ -25,8 +25,8 @@ export default function FormularioEvaluacion({ ev, onCambio, onPuntaje }) {
 
   return (
     <>
-      <hr className="my-6 border-gray-300 dark:border-gray-600" />
-      <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-4">Evaluación Psicológica</h3>
+      <hr className="my-6 border-borde-campo dark:border-gray-600" />
+      <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-4">Evaluación Psicológica</h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Campo etiqueta="Tipo de Consulta" requerido>
@@ -53,9 +53,9 @@ export default function FormularioEvaluacion({ ev, onCambio, onPuntaje }) {
                 <input
                   type="radio" id={`kdqol_${v.toLowerCase()}`} name="aplicacion_kdqol" value={v}
                   checked={ev.aplicacion_kdqol === v} onChange={(e) => onCambio('aplicacion_kdqol', e.target.value)} required
-                  className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 dark:border-gray-600"
+                  className="h-4 w-4 text-green-600 focus:ring-green-500 border-borde-campo dark:border-gray-600"
                 />
-                <label htmlFor={`kdqol_${v.toLowerCase()}`} className="ml-2 text-sm font-medium text-slate-700 dark:text-slate-200">{v}</label>
+                <label htmlFor={`kdqol_${v.toLowerCase()}`} className="ml-2 text-sm font-medium text-titulo dark:text-slate-200">{v}</label>
               </div>
             ))}
           </div>
@@ -74,7 +74,7 @@ export default function FormularioEvaluacion({ ev, onCambio, onPuntaje }) {
                   required={Boolean(anterior)} disabled={!anterior}
                   onKeyDown={(e) => { if (['-', '+', 'e', 'E'].includes(e.key)) e.preventDefault(); }}
                   onPaste={(e) => { if (/^-/.test((e.clipboardData.getData('text') || '').trim())) e.preventDefault(); }}
-                  className={`${CLASE} disabled:bg-gray-100 dark:disabled:bg-gray-700 disabled:cursor-not-allowed`}
+                  className={`${CLASE} disabled:bg-fila-alterna dark:disabled:bg-gray-700 disabled:cursor-not-allowed`}
                 />
               </Campo>
             );
@@ -83,7 +83,7 @@ export default function FormularioEvaluacion({ ev, onCambio, onPuntaje }) {
             <input
               type="text" readOnly value={promedioKdqol(ev)}
               placeholder="Se calcula automáticamente cuando las 5 áreas están completas"
-              className="mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-gray-100 dark:bg-slate-700 px-3 py-2 text-slate-800 dark:text-slate-100"
+              className="mt-1 w-full rounded-lg border border-borde-campo dark:border-slate-700 bg-fila-alterna dark:bg-slate-700 px-3 py-2 text-titulo dark:text-slate-100"
             />
           </Campo>
         </div>
@@ -109,7 +109,7 @@ export default function FormularioEvaluacion({ ev, onCambio, onPuntaje }) {
         </div>
       )}
 
-      <div className="border-t border-gray-200 dark:border-slate-700 pt-6">
+      <div className="border-t border-borde dark:border-slate-700 pt-6">
         <div className="flex flex-col sm:flex-row gap-4 justify-end">
           <button type="submit" className={cn(BOTON_PRINCIPAL, 'w-full sm:w-auto')}>
             Guardar Evaluación

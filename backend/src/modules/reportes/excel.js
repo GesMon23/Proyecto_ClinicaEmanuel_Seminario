@@ -1,5 +1,5 @@
-// Construcción del Excel de un reporte con el estilo institucional: logo, título, línea de filtros,
-// encabezado verde, filtro automático y panel congelado.
+// Construcción del Excel de un reporte con el estilo institucional (paleta de DESIGN.md): logo, título,
+// línea de filtros, encabezado verde, filas alternadas, filtro automático y panel congelado.
 const fs = require('fs');
 const path = require('path');
 const ExcelJS = require('exceljs');
@@ -21,7 +21,19 @@ function letraColumna(n) {
   return s;
 }
 
-const BORDE = { style: 'thin', color: { argb: 'FF0F172A' } };
+// Colores de DESIGN.md: primario oscuro (#467526, el blanco encima cumple contraste), títulos (#3D4465),
+// texto (#6B6B6B), borde de campo (#D7DAE3), borde (#EEEEEE) y fila alterna (#F2F2F2)
+const COLOR = {
+  encabezado: 'FF467526',
+  titulo: 'FF467526',
+  texto: 'FF6B6B6B',
+  celda: 'FF3D4465',
+  bordeEncabezado: 'FF3A5F21',
+  borde: 'FFD7DAE3',
+  filaAlterna: 'FFF2F2F2',
+};
+const BORDE = { style: 'thin', color: { argb: COLOR.bordeEncabezado } };
+const BORDE_CELDA = { style: 'thin', color: { argb: COLOR.borde } };
 
 // Línea "Desde: ... | Hasta: ..." con los filtros aplicados
 function resumenDeFiltros(etiquetas, consulta) {
@@ -55,13 +67,13 @@ function construirExcel(def, registros, consulta) {
 
   hoja.mergeCells(2, 1, 2, numColumnas);
   hoja.getCell(2, 1).value = excel.titulo;
-  hoja.getCell(2, 1).font = { bold: true, size: 16, color: { argb: 'FF166534' } };
+  hoja.getCell(2, 1).font = { bold: true, size: 16, color: { argb: COLOR.titulo } };
   hoja.getCell(2, 1).alignment = { horizontal: 'center' };
 
   if (excel.etiquetas) {
     hoja.mergeCells(3, 1, 3, numColumnas);
     hoja.getCell(3, 1).value = `Generado: ${new Date().toLocaleString()} — ${resumenDeFiltros(excel.etiquetas, consulta)}`;
-    hoja.getCell(3, 1).font = { size: 11, color: { argb: 'FF475569' } };
+    hoja.getCell(3, 1).font = { size: 11, color: { argb: COLOR.texto } };
     hoja.getCell(3, 1).alignment = { horizontal: 'center' };
   }
 
@@ -70,16 +82,29 @@ function construirExcel(def, registros, consulta) {
   const encabezado = hoja.getRow(filaEncabezado);
   encabezado.font = { bold: true, color: { argb: 'FFFFFFFF' } };
   encabezado.alignment = { horizontal: 'center', vertical: 'middle' };
-  encabezado.height = 22;
+  encabezado.height = 26;
   encabezado.eachCell((celda) => {
-    celda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF16A34A' } };
+    celda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLOR.encabezado } };
     celda.border = { top: BORDE, left: BORDE, bottom: BORDE, right: BORDE };
   });
 
   hoja.autoFilter = { from: `A${filaEncabezado}`, to: `${letraColumna(numColumnas)}${filaEncabezado}` };
   hoja.views = [{ state: 'frozen', ySplit: filaEncabezado }];
 
-  registros.forEach((r) => hoja.addRow(excel.fila(r)));
+  // Filas de datos: texto en el color de títulos, bordes suaves y una fila sí y otra no en gris claro
+  // Se escriben en posiciones fijas: el spliceRows de arriba deja una fila vacía al final y addRow
+  // empezaba después de ella, dejando un hueco bajo el encabezado
+  registros.forEach((r, i) => {
+    const fila = hoja.getRow(filaEncabezado + 1 + i);
+    fila.values = excel.fila(r);
+    fila.font = { color: { argb: COLOR.celda } };
+    fila.alignment = { vertical: 'middle' };
+    for (let c = 1; c <= numColumnas; c++) {
+      const celda = fila.getCell(c);
+      celda.border = { top: BORDE_CELDA, left: BORDE_CELDA, bottom: BORDE_CELDA, right: BORDE_CELDA };
+      if (i % 2 === 1) celda.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLOR.filaAlterna } };
+    }
+  });
   return libro;
 }
 

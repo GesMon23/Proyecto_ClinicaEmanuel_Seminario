@@ -7,6 +7,14 @@ const QRCode = require('qrcode');
 
 const LOGO_PATH = path.join(__dirname, '../../../assets/img/logoClinica.png');
 
+// Paleta de DESIGN.md: primario oscuro (#467526), títulos (#3D4465), texto (#6B6B6B), bordes (#D7DAE3, #C8C8C8)
+// y fila alterna (#F2F2F2)
+const VERDE = '#467526';
+const TITULO = '#3D4465';
+const TEXTO = '#6B6B6B';
+const BORDE = '#D7DAE3';
+const FILA_ALTERNA = '#F2F2F2';
+
 async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFrontend) {
     // Helper para obtener campos compatibles (con o sin guion bajo)
     const firstNonEmpty = (...vals) => vals.find(v => v !== undefined && v !== null && String(v).trim() !== '') || '';
@@ -51,7 +59,7 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
     const mr = doc.page.margins?.right ?? 40;
 
     // Título centrado (verde institucional)
-    doc.font('Helvetica-Bold').fontSize(30).fillColor('#2d6a4f').text('Carné de Paciente', ml, 28, { align: 'center', width: pageWidth - ml - mr });
+    doc.font('Helvetica-Bold').fontSize(30).fillColor(VERDE).text('Carné de Paciente', ml, 28, { align: 'center', width: pageWidth - ml - mr });
 
     // QR a la derecha del título
     if (qrDataUrl) {
@@ -65,7 +73,7 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
     }
 
     // Línea separadora verde (como en el reporte)
-    doc.moveTo(ml, 95).lineTo(pageWidth - mr, 95).lineWidth(1.5).strokeColor('#2d6a4f').stroke();
+    doc.moveTo(ml, 95).lineTo(pageWidth - mr, 95).lineWidth(1.5).strokeColor(VERDE).stroke();
 
     // Foto del paciente a la derecha, debajo del encabezado
     const frameX = 405, frameY = 110, frameW = 144, frameH = 110;
@@ -77,13 +85,13 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
             doc.image(fotoPath, frameX, frameY, { cover: [frameW, frameH], align: 'center', valign: 'center' });
             doc.restore();
             // Borde verde por encima, pegado al contorno de la foto
-            doc.lineWidth(1).strokeColor('#2d6a4f');
+            doc.lineWidth(1).strokeColor(VERDE);
             doc.rect(frameX, frameY, frameW, frameH).stroke();
         } else {
             // Marco placeholder con borde verde y texto
-            doc.lineWidth(1).strokeColor('#2d6a4f');
+            doc.lineWidth(1).strokeColor(VERDE);
             doc.rect(frameX, frameY, frameW, frameH).stroke();
-            doc.font('Helvetica').fontSize(10).fillColor('#888').text('Sin Foto', frameX, frameY + frameH / 2 - 5, { width: frameW, align: 'center' });
+            doc.font('Helvetica').fontSize(10).fillColor(TEXTO).text('Sin Foto', frameX, frameY + frameH / 2 - 5, { width: frameW, align: 'center' });
         }
     } catch (_) {
         // Si falla la imagen, seguir sin romper el PDF
@@ -105,15 +113,16 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
 
     // Datos personales en dos columnas (etiqueta | valor). El valor tiene un ancho fijo que termina antes de la
     // foto: un texto largo (dirección, nombres) pasa a la línea siguiente en lugar de salirse por debajo de la foto.
-    const COL_ETIQUETA = 30, ANCHO_ETIQUETA = 118;
+    // Letra de 8 pt y renglones de 12 pt, igual que los datos del Reporte de Paciente
+    const COL_ETIQUETA = 30, ANCHO_ETIQUETA = 90;
     const COL_VALOR = COL_ETIQUETA + ANCHO_ETIQUETA;
     const ANCHO_VALOR = frameX - 14 - COL_VALOR;
     const fila = (etiqueta, valor) => {
         const texto = String(valor || '').trim() || '—';
-        doc.font('Helvetica-Bold').fontSize(12).fillColor('#2d6a4f')
+        doc.font('Helvetica-Bold').fontSize(8).fillColor(VERDE)
            .text(etiqueta, COL_ETIQUETA, datosY, { width: ANCHO_ETIQUETA - 6, lineBreak: false });
-        doc.font('Helvetica').fontSize(12).fillColor('black').text(texto, COL_VALOR, datosY, { width: ANCHO_VALOR });
-        datosY += Math.max(doc.heightOfString(texto, { width: ANCHO_VALOR }), 14) + 6;
+        doc.font('Helvetica').fontSize(8).fillColor(TITULO).text(texto, COL_VALOR, datosY, { width: ANCHO_VALOR });
+        datosY += Math.max(doc.heightOfString(texto, { width: ANCHO_VALOR }), 9) + 3;
     };
     fila('Nombres:', nombreCompleto);
     fila('Apellidos:', apellidoCompleto);
@@ -127,7 +136,7 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
     datosY = Math.max(datosY, frameY + frameH) + 6;
 
     // Línea divisoria (aún más cerca de los datos)
-    doc.moveTo(30, datosY + 10).lineTo(540, datosY + 10).lineWidth(1).strokeColor('black').stroke();
+    doc.moveTo(30, datosY + 10).lineTo(540, datosY + 10).lineWidth(1).strokeColor(BORDE).stroke();
 
     // Tabla de firmas (más próxima a los datos) y ajuste dinámico para 1 sola página
     const tableTop = datosY + 22;
@@ -150,7 +159,7 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
     const headerH = rowHeight;
     const tableRight = colX[4];
     doc.save();
-    doc.lineWidth(1).strokeColor('#2d6a4f').fillColor('#2d6a4f');
+    doc.lineWidth(1).strokeColor(VERDE).fillColor(VERDE);
     doc.rect(colX[0], tableTop, tableRight - colX[0], headerH).fill();
     doc.font('Helvetica-Bold').fontSize(11).fillColor('white');
     doc.text('Fecha', colX[0] + 2, tableTop + 10, { width: colX[1] - colX[0] - 4, align: 'center' });
@@ -164,14 +173,14 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
         const y = tableTop + r * rowHeight;
         if (r % 2 === 1) {
             doc.save();
-            doc.fillColor('#f5f7f9');
+            doc.fillColor(FILA_ALTERNA);
             doc.rect(colX[0], y, tableRight - colX[0], rowHeight).fill();
             doc.restore();
         }
     }
 
     // Rejilla: líneas gris claro y borde exterior verde
-    doc.lineWidth(0.8).strokeColor('#a3a3a3');
+    doc.lineWidth(0.8).strokeColor(BORDE);
     for (let i = 0; i <= numRows + 1; i++) {
         const y = tableTop + i * rowHeight;
         doc.moveTo(colX[0], y).lineTo(tableRight, y).stroke();
@@ -180,7 +189,7 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
         doc.moveTo(colX[i], tableTop).lineTo(colX[i], tableTop + (numRows + 1) * rowHeight).stroke();
     }
     // Borde exterior
-    doc.lineWidth(1.2).strokeColor('#2d6a4f')
+    doc.lineWidth(1.2).strokeColor(VERDE)
        .rect(colX[0], tableTop, tableRight - colX[0], (numRows + 1) * rowHeight).stroke();
 
     // Pie de página (igual al Reporte): línea divisoria + fecha generación + título sistema (centro) + paginación (derecha)
@@ -206,11 +215,11 @@ async function definirCarnetPaciente(paciente, fotoPath, outputPath, baseFronten
             // textos (negrita, tamaños y colores como en Reporte)
             doc.font('Helvetica-Bold').fontSize(9);
             // Fecha (izquierda) gris 80
-            doc.fillColor('#505050').text(`Generado: ${genStr}`, left, ph - 36, { width: 200, align: 'left', lineBreak: false, wordWrap: false, height: 12, paragraphGap: 0, ellipsis: false });
+            doc.fillColor(TEXTO).text(`Generado: ${genStr}`, left, ph - 36, { width: 200, align: 'left', lineBreak: false, wordWrap: false, height: 12, paragraphGap: 0, ellipsis: false });
             // Título del sistema (centro) verde
-            doc.fillColor('#008000').text('Sistema de Gestión de Pacientes', left, ph - 36, { width: pw - 80, align: 'center', lineBreak: false, wordWrap: false, height: 12, paragraphGap: 0, ellipsis: false });
+            doc.fillColor(VERDE).text('Sistema de Gestión de Pacientes', left, ph - 36, { width: pw - 80, align: 'center', lineBreak: false, wordWrap: false, height: 12, paragraphGap: 0, ellipsis: false });
             // Página (derecha) gris 80
-            doc.fillColor('#505050').text(`Página ${i + 1} de ${range.count}`, left, ph - 36, { width: pw - 80, align: 'right', lineBreak: false, wordWrap: false, height: 12, paragraphGap: 0, ellipsis: false });
+            doc.fillColor(TEXTO).text(`Página ${i + 1} de ${range.count}`, left, ph - 36, { width: pw - 80, align: 'right', lineBreak: false, wordWrap: false, height: 12, paragraphGap: 0, ellipsis: false });
             doc.restore();
         }
     } catch (_) {}
