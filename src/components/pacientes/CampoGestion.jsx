@@ -1,6 +1,6 @@
 import React from 'react';
 
-const INPUT = 'w-full px-4 py-3 text-base border border-gray-300 dark:border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:border-transparent bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400';
+const INPUT = 'w-full px-4 py-3 text-base border border-borde-campo dark:border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:border-transparent bg-white dark:bg-slate-800 text-titulo dark:text-white placeholder-gray-500 dark:placeholder-gray-400';
 
 // Clases completas (Tailwind no detecta nombres armados con variables)
 const ANILLO = { green: 'focus:ring-green-600', red: 'focus:ring-red-600' };
@@ -17,10 +17,10 @@ export default function CampoGestion({
     <div className={`space-y-2 ${envoltura}`}>
       {(etiqueta || contador) && (
         <div className="flex items-end justify-between">
-          <label className="block text-base sm:text-lg font-semibold text-gray-900 dark:text-white">
-            {etiqueta} {etiqueta && requerido && <span className="text-rose-500">*</span>}
+          <label className="block text-base sm:text-lg font-semibold text-titulo dark:text-white">
+            {etiqueta} {etiqueta && requerido && <span className="text-red-600">*</span>}
           </label>
-          {contador && <span className="text-xs text-slate-500 dark:text-slate-400">{contador}</span>}
+          {contador && <span className="text-xs text-texto dark:text-slate-400">{contador}</span>}
         </div>
       )}
       {tipo === 'select' ? (
@@ -33,7 +33,7 @@ export default function CampoGestion({
       ) : (
         <input type={tipo} required={requerido} className={clase} {...resto} />
       )}
-      {ayuda && <small className="block text-xs text-slate-500 dark:text-slate-400">{ayuda}</small>}
+      {ayuda && <small className="block text-xs text-texto dark:text-slate-400">{ayuda}</small>}
     </div>
   );
 }

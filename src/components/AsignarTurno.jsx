@@ -114,7 +114,7 @@ const AsignarTurno = () => {
         }
     };
 
-    const thClass = 'px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider';
+    const thClass = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 
     return (
         <div className="w-full">
@@ -126,7 +126,7 @@ const AsignarTurno = () => {
             >
                 <button
                     onClick={() => setShowModal(false)}
-                    className={`w-full ${modalType === 'success' ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'} text-white font-semibold py-2 px-4 rounded transition-colors`}
+                    className={`w-full ${modalType === 'success' ? 'bg-green-700 hover:bg-green-800' : 'bg-red-600 hover:bg-red-700'} text-white font-semibold py-2 px-4 rounded-lg transition-colors`}
                 >
                     Cerrar
                 </button>
@@ -159,7 +159,7 @@ const AsignarTurno = () => {
                         <button
                             onClick={() => setShowFaltanteModal(false)}
                             disabled={sendingFaltante}
-                            className="bg-gray-600 hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded transition-colors"
+                            className="bg-gray-600 hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors"
                         >
                             Cancelar
                         </button>
@@ -173,9 +173,9 @@ const AsignarTurno = () => {
                         <img
                             src={logoClinica}
                             alt="Logo Clínica"
-                            className="h-[180px] max-w-[320px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                            className="h-[180px] max-w-[320px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                         />
-                        <h1 className="text-3xl font-bold text-green-800 dark:text-white">
+                        <h1 className="text-3xl font-semibold text-titulo dark:text-white">
                             Asignación
                         </h1>
                     </div>
@@ -187,7 +187,7 @@ const AsignarTurno = () => {
                         placeholder="Buscar en la tabla..."
                         value={busqueda}
                         onChange={(e) => setBusqueda(e.target.value)}
-                        className="text-lg px-4 py-2 w-full max-w-md rounded border border-gray-300 dark:border-gray-600 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="text-lg px-4 py-2 w-full max-w-md rounded-lg border border-borde-campo dark:border-gray-600 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
                     />
                     <button
                         type="button"
@@ -199,12 +199,12 @@ const AsignarTurno = () => {
                     </button>
                 </div>
 
-                <hr className="w-full border-gray-300 dark:border-gray-600 mb-6" />
+                <hr className="w-full border-borde-campo dark:border-gray-600 mb-6" />
 
-                <div className="w-full bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-lg">
+                <div className="w-full bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                            <thead className="bg-gray-50 dark:bg-slate-700">
+                        <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
+                            <thead className="bg-fila-alterna dark:bg-slate-700">
                                 <tr>
                                     <th scope="col" className={thClass}>No. Turno</th>
                                     <th scope="col" className={thClass}>Nombre</th>
@@ -214,29 +214,29 @@ const AsignarTurno = () => {
                                     <th scope="col" className={thClass}>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-gray-700">
+                            <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
                                 {loading && turnos.length === 0 ? (
                                     <CargandoFila colSpan={6} texto="Cargando turnos..." />
                                 ) : turnosFiltrados.length === 0 ? (
                                     <tr>
-                                        <td colSpan="6" className="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+                                        <td colSpan="6" className="px-6 py-4 text-center text-sm text-texto dark:text-gray-400">
                                             {turnos.length === 0 ? 'No hay turnos creados para el día de hoy' : 'No se encontraron turnos con esa búsqueda'}
                                         </td>
                                     </tr>
                                 ) : (
                                     turnosFiltrados.map((t) => (
-                                        <tr key={t.id_turno} className="hover:bg-gray-50 dark:hover:bg-slate-700">
+                                        <tr key={t.id_turno} className="hover:bg-fila-alterna dark:hover:bg-slate-700">
                                             <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600 dark:text-blue-400">{t.id_turno_cod || t.id_turno}</td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200">{t.nombrepaciente}</td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{t.noafiliacion}</td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200">{t.nombre_clinica}</td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200">{t.jornada || ''}</td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200">{t.nombrepaciente}</td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400">{t.noafiliacion}</td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200">{t.nombre_clinica}</td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200">{t.jornada || ''}</td>
                                             <td className="px-6 py-4 whitespace-nowrap text-sm">
                                                 <div className="flex gap-2">
                                                     <button
                                                         onClick={() => handleAsignar(t)}
                                                         disabled={asignandoId === t.id_turno}
-                                                        className="bg-green-600 hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-base font-semibold py-1 px-3 rounded transition-colors"
+                                                        className="bg-green-700 hover:bg-green-800 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-base font-semibold py-1 px-3 rounded-lg transition-colors"
                                                     >
                                                         {asignandoId === t.id_turno ? 'Asignando...' : 'Asignar'}
                                                     </button>
@@ -244,7 +244,7 @@ const AsignarTurno = () => {
                                                         onClick={() => handleFaltante(t)}
                                                         disabled={!esHemodialisis(t.nombre_clinica)}
                                                         title={esHemodialisis(t.nombre_clinica) ? '' : 'Solo aplica a Hemodiálisis'}
-                                                        className="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-60 text-white text-base font-semibold py-1 px-3 rounded transition-colors"
+                                                        className="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-60 text-white text-base font-semibold py-1 px-3 rounded-lg transition-colors"
                                                     >
                                                         Faltante
                                                     </button>

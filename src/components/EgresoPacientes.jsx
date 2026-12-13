@@ -107,7 +107,7 @@ const EgresoPacientes = () => {
 
         {resultados.length > 0 && (
           <div className="w-full mb-10">
-            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 overflow-hidden">
               <div className="p-4 sm:p-6 lg:p-8">
                 {/* noValidate: los campos faltantes se avisan con el toast, no con el globo del navegador */}
                 <form onSubmit={handleInsertEgreso} className="space-y-6" noValidate>
@@ -125,8 +125,8 @@ const EgresoPacientes = () => {
                   </div>
 
                   {esFallecimiento && (
-                    <div className="space-y-6 bg-red-50 dark:bg-red-900/20 p-4 sm:p-6 rounded-lg border-l-4 border-red-500">
-                      <h3 className="text-lg font-semibold text-red-800 dark:text-red-400">Información de Fallecimiento</h3>
+                    <div className="space-y-6 bg-peligro-suave dark:bg-red-900/20 p-4 sm:p-6 rounded-lg border-l-4 border-red-500">
+                      <h3 className="text-lg font-semibold text-peligro-oscuro dark:text-red-400">Información de Fallecimiento</h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <CampoGestion acento="red" etiqueta="Fecha de Fallecimiento" requerido tipo="date" {...campo('fechafallecimiento')} />
                         <CampoGestion acento="red" etiqueta="Comorbilidades" placeholder="Ingrese comorbilidades (si aplica)" {...campo('comorbilidades')} />
@@ -138,7 +138,7 @@ const EgresoPacientes = () => {
 
                   <CampoGestion etiqueta="Observaciones" tipo="textarea" rows={5} placeholder="Ingrese observaciones" {...campo('observaciones')} />
 
-                  <div className="border-t border-gray-200 dark:border-slate-700 pt-6">
+                  <div className="border-t border-borde dark:border-slate-700 pt-6">
                     <div className="flex flex-col sm:flex-row gap-4 justify-end">
                       <button
                         type="submit"

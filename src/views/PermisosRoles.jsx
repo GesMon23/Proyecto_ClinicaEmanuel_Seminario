@@ -14,7 +14,7 @@ import {
 // de sus roles activos la tiene. El backend aplica los cambios en la siguiente petición de cada usuario.
 // Las reglas y las llamadas al servidor están en permisosRoles/roles.js.
 
-const CASILLA = 'h-4 w-4 accent-green-700 cursor-pointer';
+const CASILLA = 'h-[18px] w-[18px] cursor-pointer';
 
 // Casilla de un módulo: marcada si tiene todas sus pestañas, a medias si tiene algunas
 function CasillaModulo({ marcadas, total, onCambio, etiqueta }) {
@@ -24,7 +24,7 @@ function CasillaModulo({ marcadas, total, onCambio, etiqueta }) {
     <label className="flex items-center gap-2 font-semibold text-green-800 dark:text-green-300 cursor-pointer">
       <input ref={ref} type="checkbox" className={CASILLA} checked={marcadas === total} onChange={onCambio} />
       {etiqueta}
-      <span className="ml-auto text-xs font-normal text-slate-500 dark:text-slate-400">{marcadas}/{total}</span>
+      <span className="ml-auto text-xs font-normal text-texto dark:text-slate-400">{marcadas}/{total}</span>
     </label>
   );
 }
@@ -106,27 +106,27 @@ export default function PermisosRoles() {
 
   return (
     <div className="w-full px-4 md:px-8">
-      <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md mt-8 w-full">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
         <div className="p-6 min-w-[280px]">
           <div className="w-full text-center mb-6">
             <div className="flex items-center justify-center gap-6 flex-wrap">
-              <img src={logoClinica} alt="Logo Clínica" className="h-[160px] max-w-[260px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800" />
-              <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">Permisos de Roles</span>
+              <img src={logoClinica} alt="Logo Clínica" className="h-[160px] max-w-[260px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800" />
+              <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">Permisos de Roles</span>
             </div>
-            <hr className="mt-4 border-gray-300 dark:border-gray-600" />
+            <hr className="mt-4 border-borde-campo dark:border-gray-600" />
           </div>
 
-          <p className="mb-6 text-sm text-slate-600 dark:text-slate-300">
+          <p className="mb-6 text-sm text-texto dark:text-slate-300">
             Cada rol es un grupo de pestañas. Un usuario ve una pestaña si alguno de sus roles activos la tiene;
             los cambios se aplican a sus usuarios de inmediato. Para que alguien vea solo una pestaña, crea un rol con
             esa pestaña y asígnaselo en <strong>Roles</strong>.
           </p>
 
           {aviso && (
-            <div role={aviso.tipo === 'error' ? 'alert' : 'status'} className={cn('mb-4 p-3 rounded border',
+            <div role={aviso.tipo === 'error' ? 'alert' : 'status'} className={cn('mb-4 p-3 rounded-lg border',
               aviso.tipo === 'error'
-                ? 'border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300'
-                : 'border-green-300 bg-green-50 text-green-800 dark:border-green-700 dark:bg-green-900/20 dark:text-green-200')}
+                ? 'border-peligro/30 bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300'
+                : 'border-green-300 bg-primario-suave text-green-800 dark:border-green-700 dark:bg-green-900/20 dark:text-green-200')}
             >
               {aviso.texto}
             </div>
@@ -145,14 +145,14 @@ export default function PermisosRoles() {
                   onClick={() => elegir(r.id_rol)}
                   className={cn('text-left rounded-lg border p-3 transition-colors',
                     seleccion === r.id_rol
-                      ? 'border-green-700 bg-green-50 dark:border-green-500 dark:bg-slate-800'
-                      : 'border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800')}
+                      ? 'border-green-700 bg-primario-suave dark:border-green-500 dark:bg-slate-800'
+                      : 'border-borde hover:bg-fila-alterna dark:border-slate-700 dark:hover:bg-slate-800')}
                 >
                   <span className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-800 dark:text-slate-100 break-all">{r.nombre}</span>
-                    {!r.estado && <span className="ml-auto text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-200">Inactivo</span>}
+                    <span className="font-semibold text-titulo dark:text-slate-100 break-all">{r.nombre}</span>
+                    {!r.estado && <span className="ml-auto text-xs px-2 py-0.5 rounded-full bg-red-100 text-peligro-oscuro dark:bg-red-900/40 dark:text-red-200">Inactivo</span>}
                   </span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <span className="block text-xs text-texto dark:text-slate-400 mt-1">
                     {r.permisos.length} {r.permisos.length === 1 ? 'pestaña' : 'pestañas'} · {r.usuarios} {r.usuarios === 1 ? 'usuario' : 'usuarios'}
                   </span>
                 </button>
@@ -161,7 +161,7 @@ export default function PermisosRoles() {
 
             {/* Editor */}
             {!seleccion ? (
-              <div className="flex items-center justify-center rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-center rounded-lg border border-dashed border-borde-campo dark:border-slate-700 p-10 text-center text-texto dark:text-slate-400">
                 Elige un rol para ver y cambiar sus pestañas, o crea uno nuevo.
               </div>
             ) : (
@@ -177,22 +177,22 @@ export default function PermisosRoles() {
                   </div>
                 </div>
 
-                <label className="mt-4 flex items-center gap-2 text-slate-700 dark:text-slate-200 cursor-pointer w-fit">
+                <label className="mt-4 flex items-center gap-2 text-titulo dark:text-slate-200 cursor-pointer w-fit">
                   <input type="checkbox" className={CASILLA} checked={form.estado} onChange={(e) => cambiar('estado', e.target.checked)} />
                   Rol activo
                 </label>
                 {!form.estado && rolActual?.usuarios > 0 && (
-                  <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">
+                  <p className="mt-1 text-sm text-advertencia-oscuro dark:text-amber-300">
                     {rolActual.usuarios} {rolActual.usuarios === 1 ? 'usuario dejará' : 'usuarios dejarán'} de tener estas pestañas mientras el rol esté inactivo.
                   </p>
                 )}
 
-                <h3 className="mt-6 mb-3 text-lg font-semibold text-slate-800 dark:text-slate-100">
-                  Pestañas <span className="text-sm font-normal text-slate-500 dark:text-slate-400">({form.permisos.length} de {catalogo.length})</span>
+                <h3 className="mt-6 mb-3 text-lg font-semibold text-titulo dark:text-slate-100">
+                  Pestañas <span className="text-sm font-normal text-texto dark:text-slate-400">({form.permisos.length} de {catalogo.length})</span>
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
                   {modulos.map(([modulo, pestanas]) => (
-                    <fieldset key={modulo} className="rounded-lg border border-slate-200 dark:border-slate-600 p-4">
+                    <fieldset key={modulo} className="rounded-lg border border-borde dark:border-slate-600 p-4">
                       <legend className="sr-only">{modulo}</legend>
                       <CasillaModulo
                         etiqueta={modulo}
@@ -202,7 +202,7 @@ export default function PermisosRoles() {
                       />
                       <div className="mt-3 flex flex-col gap-2 pl-6">
                         {pestanas.map((p) => (
-                          <label key={p.codigo} className="flex items-start gap-2 text-slate-700 dark:text-slate-200 cursor-pointer" title={p.descripcion || ''}>
+                          <label key={p.codigo} className="flex items-start gap-2 text-titulo dark:text-slate-200 cursor-pointer" title={p.descripcion || ''}>
                             <input type="checkbox" className={cn(CASILLA, 'mt-1')} checked={form.permisos.includes(p.codigo)} onChange={() => alternar(p.codigo)} />
                             <span>{p.pestana}</span>
                           </label>
@@ -224,9 +224,9 @@ export default function PermisosRoles() {
 
           {confirmando && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-              <div role="dialog" aria-modal="true" aria-labelledby="confirmar-rol" className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-                <h3 id="confirmar-rol" className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Confirmar cambios</h3>
-                <p className="text-slate-600 dark:text-slate-300 mb-4">
+              <div role="dialog" aria-modal="true" aria-labelledby="confirmar-rol" className="bg-white dark:bg-slate-900 rounded-lg shadow-flotante w-full max-w-md p-6">
+                <h3 id="confirmar-rol" className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Confirmar cambios</h3>
+                <p className="text-texto dark:text-slate-300 mb-4">
                   Confirma tu contraseña para {seleccion === NUEVO ? 'crear el rol' : 'guardar los cambios del rol'} <strong>{form.nombre.trim()}</strong>.
                 </p>
                 <label className={ETIQUETA} htmlFor="rol-password">Contraseña</label>
@@ -240,12 +240,12 @@ export default function PermisosRoles() {
                   className={CAMPO}
                 />
                 {errorConfirmar && (
-                  <div className="mt-2 p-2 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+                  <div className="mt-2 p-2 rounded-lg border border-peligro/30 bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                     {errorConfirmar}
                   </div>
                 )}
                 <div className="flex justify-end gap-3 mt-6">
-                  <button type="button" onClick={() => setConfirmando(false)} className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+                  <button type="button" onClick={() => setConfirmando(false)} className="px-4 py-2 rounded-lg border border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800">Cancelar</button>
                   <button type="button" onClick={guardar} disabled={!password || guardando} className={BOTON_PRINCIPAL}>
                     {guardando ? 'Guardando...' : 'Confirmar'}
                   </button>

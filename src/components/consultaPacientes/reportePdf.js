@@ -12,7 +12,9 @@ export async function generarReportePaciente(paciente, datos = {}) {
     if (!paciente) return;
     const doc = new jsPDF({ unit: 'pt', format: 'a4' });
     const pageWidth = doc.internal.pageSize.getWidth();
-    const verde = '#2d6a4f';
+    // Paleta de DESIGN.md: primario oscuro (#467526), títulos (#3D4465), texto (#6B6B6B), primario suave
+    // (#EEF3E9) para el encabezado de las tablas, bordes (#D7DAE3, #EEEEEE) y fila alterna (#F2F2F2)
+    const verde = '#467526';
     // Usar fuente incorporada segura (helvetica) para evitar errores de cmap
     doc.setFont('helvetica', 'normal');
 
@@ -99,17 +101,17 @@ export async function generarReportePaciente(paciente, datos = {}) {
             const dy = fotoY + Math.floor((frameH - dh) / 2);
             doc.addImage(fotoPaciente, 'JPEG', dx, dy, dw, dh, undefined, 'FAST');
             // Borde acoplado al tamaño real de la foto en verde (sin radio)
-            doc.setDrawColor(45, 106, 79);
+            doc.setDrawColor(70, 117, 38);
             doc.setLineWidth(1);
             doc.rect(dx, dy, dw, dh);
         } catch { /* se omite este elemento del PDF */ }
     } else {
         // Marco placeholder con borde verde y texto (sin radio)
-        doc.setDrawColor(45, 106, 79);
+        doc.setDrawColor(70, 117, 38);
         doc.setLineWidth(1);
         doc.rect(fotoX, fotoY, frameW, frameH);
         doc.setFontSize(9);
-        doc.setTextColor(120);
+        doc.setTextColor(107, 107, 107);
         doc.text('Sin Foto', fotoX + frameW / 2, fotoY + frameH / 2, { align: 'center' });
         doc.setTextColor(0,0,0);
     }
@@ -128,7 +130,7 @@ export async function generarReportePaciente(paciente, datos = {}) {
         if (boldLabel) doc.setFont(undefined, 'bold');
         doc.text(label, colX, y);
         if (boldLabel) doc.setFont(undefined, 'normal');
-        doc.setTextColor(0,0,0);
+        doc.setTextColor(61, 68, 101);
         doc.text(String(value ?? ''), colX + labelPad, y);
         y += lineH;
     };
@@ -202,18 +204,18 @@ export async function generarReportePaciente(paciente, datos = {}) {
         const padX = 8;
         const th = 16;
         const tableWidth = rightX - leftX;
-        doc.setFillColor(45, 106, 79); // verde
-        doc.setDrawColor(45, 106, 79);
+        doc.setFillColor(70, 117, 38); // verde
+        doc.setDrawColor(70, 117, 38);
         doc.rect(leftX, yCursor - (th - 6), tableWidth, th, 'F');
         doc.setTextColor(255,255,255);
         doc.text(title, leftX + padX, yCursor + 2);
         // subrayado fino
-        doc.setDrawColor(209, 250, 229);
+        doc.setDrawColor(201, 221, 180);
         doc.setLineWidth(0.6);
         doc.line(leftX, yCursor + 8, rightX, yCursor + 8);
         yCursor += 12;
         doc.setFontSize(8.5);
-        doc.setTextColor(0,0,0);
+        doc.setTextColor(61, 68, 101);
         return true;
     };
 
@@ -234,8 +236,9 @@ export async function generarReportePaciente(paciente, datos = {}) {
         if (!drawSectionTitle(title)) return false;
 
         // Encabezado
-        doc.setFillColor(241, 245, 249); // bg header
-        doc.setDrawColor(203, 213, 225);
+        doc.setFillColor(238, 243, 233); // encabezado en primario suave
+        doc.setDrawColor(215, 218, 227);
+        doc.setTextColor(70, 117, 38);
         doc.rect(leftX, yCursor, tableWidth, headerH, 'F');
         doc.setFont(undefined, 'bold');
         headers.forEach((h, i) => {
@@ -249,6 +252,7 @@ export async function generarReportePaciente(paciente, datos = {}) {
         // borde superior
         doc.rect(leftX, yCursor, tableWidth, headerH);
         doc.setFont(undefined, 'normal');
+        doc.setTextColor(61, 68, 101);
         yCursor += headerH;
 
         // Filas
@@ -260,8 +264,9 @@ export async function generarReportePaciente(paciente, datos = {}) {
                 // repetir encabezado de sección como continuación
                 drawSectionTitle(`${title} (cont.)`);
                 // repetir encabezado de tabla (centrado)
-                doc.setFillColor(241, 245, 249);
-                doc.setDrawColor(203, 213, 225);
+                doc.setFillColor(238, 243, 233);
+                doc.setDrawColor(215, 218, 227);
+                doc.setTextColor(70, 117, 38);
                 doc.rect(leftX, yCursor, tableWidth, headerH, 'F');
                 doc.setFont(undefined, 'bold');
                 headers.forEach((h, i) => {
@@ -274,12 +279,13 @@ export async function generarReportePaciente(paciente, datos = {}) {
                 });
                 doc.rect(leftX, yCursor, tableWidth, headerH);
                 doc.setFont(undefined, 'normal');
+                doc.setTextColor(61, 68, 101);
                 yCursor += headerH;
                 doc.setFontSize(8);
             }
             const rowY = yCursor;
             if (idx % 2 === 0) {
-                doc.setFillColor(250, 250, 250);
+                doc.setFillColor(242, 242, 242);
                 doc.rect(leftX, rowY, tableWidth, rowH, 'F');
             }
             // celdas y textos
@@ -298,7 +304,7 @@ export async function generarReportePaciente(paciente, datos = {}) {
                 const textY = rowY + rowH - 4;
                 doc.text(text, textX, textY);
                 // borde de celda
-                doc.setDrawColor(226, 232, 240);
+                doc.setDrawColor(238, 238, 238);
                 doc.rect(cellX, rowY, colWidth, rowH);
             });
             yCursor += rowH;
@@ -477,7 +483,7 @@ export async function generarReportePaciente(paciente, datos = {}) {
                     const note = `Nota: Promedio KDQOL: ${promedioVal.toFixed(2)}`;
                     doc.setFont(undefined, 'bold');
                     doc.setFontSize(10);
-                    doc.setTextColor(0, 0, 0);
+                    doc.setTextColor(61, 68, 101);
                     doc.text(note, leftX, yCursor); // alineado a la izquierda de la tabla
                     yCursor += 12;
                     doc.setFont(undefined, 'normal');
@@ -550,19 +556,19 @@ export async function generarReportePaciente(paciente, datos = {}) {
         for (let p = 1; p <= totalPages; p++) {
             doc.setPage(p);
             // línea divisoria
-            doc.setDrawColor(200);
+            doc.setDrawColor(200, 200, 200);
             doc.setLineWidth(0.5);
             doc.line(40, pageHeight - 50, pageWidth - 40, pageHeight - 50);
             // Fecha (izquierda)
             doc.setFontSize(9);
-            doc.setTextColor(80);
+            doc.setTextColor(107, 107, 107);
             doc.setFont(undefined, 'bold');
             doc.text(`Generado: ${genStr}`, 40, pageHeight - 36);
             // Título del sistema (centro)
-            doc.setTextColor(0, 128, 0);
+            doc.setTextColor(70, 117, 38);
             doc.text('Sistema de Gestión de Pacientes', pageWidth / 2, pageHeight - 36, { align: 'center' });
             // Página (derecha)
-            doc.setTextColor(80);
+            doc.setTextColor(107, 107, 107);
             doc.text(`Página ${p} de ${totalPages}`, pageWidth - 40, pageHeight - 36, { align: 'right' });
             doc.setFont(undefined, 'normal');
         }

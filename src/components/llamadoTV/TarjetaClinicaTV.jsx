@@ -23,7 +23,7 @@ export default function TarjetaClinicaTV({ clinica, turno }) {
   const Icono = config.icon;
 
   return (
-    <div className={`flex-1 ${config.color} rounded-xl border-2 ${config.borderColor} p-3 flex flex-col overflow-hidden`}>
+    <div className={`flex-1 ${config.color} rounded-2xl border-2 ${config.borderColor} p-3 flex flex-col overflow-hidden`}>
       <div className="flex items-center justify-between mb-2 flex-shrink-0">
         <div className="flex items-center gap-2">
           <Icono className={`w-7 h-7 ${config.iconColor}`} />
@@ -37,11 +37,11 @@ export default function TarjetaClinicaTV({ clinica, turno }) {
       <div className="flex-1 min-h-0 flex items-center py-1">
         {turno ? (
           <div className="w-full h-full bg-white/90 rounded-lg p-3 shadow-sm flex items-center gap-6">
-            <div className="h-[90%] aspect-square rounded-full overflow-hidden border-4 border-white shadow-md flex-shrink-0 bg-gray-100">
+            <div className="h-[90%] aspect-square rounded-full overflow-hidden border-4 border-white shadow-tarjeta flex-shrink-0 bg-fila-alterna">
               {turno.no_afiliacion ? (
                 <FotoTV key={`${turno.no_afiliacion}-${turno.id_turno_cod}`} turno={turno} />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400">
+                <div className="w-full h-full flex items-center justify-center text-texto-tenue">
                   <User className="w-1/2 h-1/2" />
                 </div>
               )}
@@ -49,7 +49,7 @@ export default function TarjetaClinicaTV({ clinica, turno }) {
             <div className="min-w-0">
               <div className="flex items-center gap-1 mb-1">
                 <User className={`w-4 h-4 ${config.iconColor}`} />
-                <span className="text-sm font-bold text-gray-600 uppercase leading-none">Paciente</span>
+                <span className="text-sm font-bold text-texto uppercase leading-none">Paciente</span>
               </div>
               <p className={`text-4xl font-bold ${config.textColor} leading-tight truncate`}>{turno.nombrepaciente || 'Sin nombre'}</p>
             </div>
@@ -57,7 +57,7 @@ export default function TarjetaClinicaTV({ clinica, turno }) {
         ) : (
           <div className="w-full flex flex-col items-center justify-center">
             <Clock className="w-10 h-10 text-gray-300 mb-1.5" />
-            <p className="text-sm font-semibold text-gray-500">No hay turnos activos</p>
+            <p className="text-sm font-semibold text-texto">No hay turnos activos</p>
           </div>
         )}
       </div>

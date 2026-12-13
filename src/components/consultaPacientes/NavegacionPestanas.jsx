@@ -1,4 +1,5 @@
 import React from 'react';
+import { PESTANA_ACTIVA, PESTANA_FILA, PESTANA_INACTIVA, PESTANA_TARJETA } from '@/constants/pestanas';
 
 const PESTANAS = ['Datos Personales', 'Historial', 'Referencias', 'Nutrición', 'Psicologia', 'Formularios', 'Turnos', 'Faltistas', 'Laboratorios'];
 
@@ -16,7 +17,7 @@ const ICONOS = {
 };
 
 function Icono({ pestana, activa }) {
-  const cls = `h-5 w-5 ${activa ? 'text-green-700 dark:text-green-400' : 'text-gray-600 dark:text-gray-300'}`;
+  const cls = `h-[18px] w-[18px] flex-shrink-0 ${activa ? 'text-current' : 'text-texto dark:text-gray-300'}`;
   return (
     <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {(ICONOS[pestana] || []).map((t, i) => (typeof t === 'string'
@@ -29,9 +30,9 @@ function Icono({ pestana, activa }) {
 export default function NavegacionPestanas({ activa, onCambiar }) {
   return (
     <nav className="w-full mb-4" role="tablist" aria-label="Secciones de paciente">
-      <div className="w-full bg-white dark:bg-slate-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 overflow-x-auto px-2">
-        <div className="flex items-center justify-center gap-0 flex-wrap">
-          {PESTANAS.map((tab, idx) => {
+      <div className={PESTANA_TARJETA}>
+        <div className={`${PESTANA_FILA} md:flex-wrap md:justify-center`}>
+          {PESTANAS.map((tab) => {
             const seleccionada = activa === tab;
             return (
               <button
@@ -41,13 +42,11 @@ export default function NavegacionPestanas({ activa, onCambiar }) {
                 aria-selected={seleccionada}
                 aria-controls={`panel-${tab.replace(/\s+/g, '-')}`}
                 onClick={() => onCambiar(tab)}
-                className={`${seleccionada
-                  ? 'text-green-700 dark:text-green-400 border-b-2 border-green-600 bg-green-50/40 dark:bg-slate-700/40'
-                  : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 border-b-2 border-transparent'} px-5 py-3 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 cursor-pointer ${idx === 0 ? 'rounded-l-xl' : ''} ${idx === PESTANAS.length - 1 ? 'rounded-r-xl' : ''}`}
+                className={seleccionada ? PESTANA_ACTIVA : PESTANA_INACTIVA}
               >
                 <span className="inline-flex items-center gap-2">
-                  <span>{tab}</span>
                   <Icono pestana={tab} activa={seleccionada} />
+                  <span>{tab}</span>
                 </span>
               </button>
             );

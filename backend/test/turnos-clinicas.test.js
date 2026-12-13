@@ -3,7 +3,7 @@
 const { test, before, after } = require('node:test');
 const http = require('node:http');
 const express = require('express');
-const { assert, pool, tx, rechaza, paciente, crearTurno } = require('./helpers');
+const { assert, pool, tx, rechaza, paciente, crearTurno, usuario: usuarioDePrueba } = require('./helpers');
 const { router } = require('../src/modules/turnos');
 const service = require('../src/modules/turnos/turnos.service');
 const repo = require('../src/modules/turnos/turnos.repository');
@@ -51,8 +51,7 @@ async function clinicas(c) {
 test('base: sin restricción puede todas; con restricción solo las marcadas, por función', async () => {
   await tx(async (c) => {
     const { HEMODIALISIS: hemo, NUTRICION: nutri, PSICOLOGIA: psico } = await clinicas(c);
-    const { rows: [u] } = await c.query('SELECT id_usuario FROM tbl_usuarios ORDER BY id_usuario LIMIT 1');
-    const usuario = Number(u.id_usuario);
+    const usuario = await usuarioDePrueba(c);
     await c.query('DELETE FROM tbl_usuario_clinica WHERE id_usuario = $1', [usuario]);
     const puede = async (funcion, clinica) => (await c.query('SELECT fn_usuario_puede_clinica($1, $2, $3) AS v', [usuario, funcion, clinica])).rows[0].v;
     const guardar = (funcion, ids) => c.query(`CALL sp_guardar_clinicas_usuario($1, $2, $3, 'test')`, [usuario, funcion, ids]);

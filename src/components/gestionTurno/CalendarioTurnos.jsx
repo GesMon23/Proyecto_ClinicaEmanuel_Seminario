@@ -13,8 +13,8 @@ const CONFIGURACION = {
   buttonText: { today: 'Hoy', month: 'Mes', week: 'Semana' },
   dayHeaderFormat: { weekday: 'short' },
   eventDisplay: 'block',
-  eventBackgroundColor: '#10b981',
-  eventBorderColor: '#10b981',
+  eventBackgroundColor: '#209F84',
+  eventBorderColor: '#209F84',
   eventTextColor: '#ffffff',
   selectMirror: true,
   unselectAuto: false,
@@ -50,27 +50,27 @@ export default function CalendarioTurnos({ habilitado, eventos, onSeleccionar, o
   };
 
   return (
-    <div className="bg-gradient-to-br from-white to-gray-50 dark:from-slate-900 dark:to-slate-800 rounded-2xl shadow-xl p-6 border border-gray-100 dark:border-slate-700">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6 border border-borde dark:border-slate-700">
       <div className="mb-6">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-xl font-semibold text-green-800 dark:text-green-700 mb-2">Calendario de Turnos</h3>
+          <h3 className="text-xl font-semibold text-titulo dark:text-slate-50 mb-2">Calendario de Turnos</h3>
           <div className={`px-3 py-1 rounded-full text-xs font-medium ${habilitado
-            ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-            : 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400'}`}
+            ? 'bg-exito-suave text-exito-oscuro dark:bg-green-900/30 dark:text-green-400'
+            : 'bg-peligro-suave text-peligro-oscuro dark:bg-red-900/30 dark:text-red-400'}`}
           >
             {habilitado ? '✓ Activo' : 'X Inactivo'}
           </div>
         </div>
-        <p className="text-sm text-gray-600 dark:text-gray-300">
+        <p className="text-sm text-texto dark:text-gray-300">
           {habilitado ? 'Haz clic en una fecha para programar un nuevo turno' : 'Busca un paciente para activar el calendario'}
         </p>
-        <div className="flex flex-wrap gap-4 mt-3 text-sm text-gray-600 dark:text-gray-300">
-          <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-green-400" /> Disponible</span>
-          <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-gray-400" /> No disponible</span>
+        <div className="flex flex-wrap gap-4 mt-3 text-sm text-texto dark:text-gray-300">
+          <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-green-200 ring-1 ring-green-500" /> Disponible</span>
+          <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-fila-alterna ring-1 ring-gris-claro" /> No disponible</span>
         </div>
       </div>
 
-      <div className="calendar-wrapper bg-white dark:bg-slate-800 rounded-xl p-4 shadow-inner border border-gray-200 dark:border-slate-600">
+      <div className="calendar-wrapper bg-white dark:bg-slate-800 rounded-2xl p-4 border border-borde dark:border-slate-600">
         <FullCalendar
           {...CONFIGURACION}
           plugins={[dayGridPlugin, interactionPlugin]}

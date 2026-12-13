@@ -1,6 +1,6 @@
 // Permisos por pestaña: reglas de config/permisos.js, catálogo de la base y control de acceso (config/acceso.js).
 const { test, after } = require('node:test');
-const { assert, pool, tx, rechaza, paciente, clinicaHemodialisis, crearTurno } = require('./helpers');
+const { assert, pool, tx, rechaza, paciente, usuario, clinicaHemodialisis, crearTurno } = require('./helpers');
 const { crearApp } = require('../src/app');
 const { SESION, permisosDeRuta, codigosUsados } = require('../src/config/permisos');
 const { crearControlDeAcceso, olvidarAccesos, esPublica, sinPrefijoApi, VIGENCIA_MS } = require('../src/config/acceso');
@@ -184,6 +184,7 @@ test('sp_guardar_rol: crea, edita, valida nombre y pestañas, y no deja el siste
 
     // Quitar "Permisos de Roles" al único rol que la tiene dejaría el sistema sin administradores
     const admin = (await c.query(`SELECT id_rol, nombre FROM tbl_roles WHERE nombre = 'RolGestionUsuarios'`)).rows[0];
+    await usuario(c, [admin.nombre]); // en una base recién migrada todavía no hay ningún administrador
     assert.ok((await c.query(`SELECT fn_usuarios_con_permiso('usuarios.permisos') AS n`)).rows[0].n > 0, 'hay administradores');
     await rechaza(c, rolPrueba, [admin.id_rol, admin.nombre, ['usuarios.roles']], /SIN_ADMINISTRADOR/);
   });

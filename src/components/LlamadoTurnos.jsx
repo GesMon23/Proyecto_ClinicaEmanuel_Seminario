@@ -40,28 +40,28 @@ const LlamadoTurnos = () => {
                     <img
                         src={logoClinica}
                         alt="Logo Clínica"
-                        className="h-[140px] sm:h-[160px] lg:h-[180px] max-w-[280px] sm:max-w-[320px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                        className="h-[140px] sm:h-[160px] lg:h-[180px] max-w-[280px] sm:max-w-[320px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                     />
-                    <h1 className="text-2xl sm:text-3xl font-bold text-green-800 dark:text-white">Llamado de Turnos</h1>
+                    <h1 className="text-2xl sm:text-3xl font-semibold text-titulo dark:text-white">Llamado de Turnos</h1>
                 </div>
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-slate-600 to-transparent mt-4" />
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6">
                 {t.clinicas.length === 0 && (
-                    <p role="status" className="text-center text-slate-600 dark:text-slate-300 py-6">
+                    <p role="status" className="text-center text-texto dark:text-slate-300 py-6">
                         No tienes clínicas asignadas para el llamado de turnos. Pide a un administrador que te asigne alguna.
                     </p>
                 )}
-                <div className="mb-6 border-b border-gray-200 dark:border-gray-700">
-                    <ul className="flex flex-wrap -mb-px text-sm font-medium text-center text-gray-500 dark:text-gray-400">
+                <div className="mb-6 border-b border-borde dark:border-gray-700">
+                    <ul className="flex flex-wrap -mb-px text-sm font-medium text-center text-texto dark:text-gray-400">
                         {t.clinicas.map((c) => (
                             <li key={c.id_clinica} className="me-2">
                                 <button
                                     onClick={() => seleccionar(c.descripcion)}
                                     className={`inline-flex items-center justify-center p-4 border-b-2 rounded-t-lg group ${clinica === c.descripcion
                                         ? 'text-green-600 border-green-600 dark:text-green-500 dark:border-green-500'
-                                        : 'border-transparent hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300'}`}
+                                        : 'border-transparent hover:text-texto hover:border-borde-campo dark:hover:text-gray-300'}`}
                                 >
                                     <IconoClinica nombre={c.descripcion} />
                                     {c.descripcion}
@@ -75,7 +75,7 @@ const LlamadoTurnos = () => {
                 {clinica && <ProximosTurnos clinica={clinica} turnos={t.siguientes} />}
 
                 {clinica && t.turnoActivo && t.turnoActivo.nombre_clinica !== clinica && (
-                    <p className="mb-3 text-sm text-amber-700 dark:text-amber-400">
+                    <p className="mb-3 text-sm text-advertencia-oscuro dark:text-amber-400">
                         Tienes un paciente en atención en {t.turnoActivo.nombre_clinica}. Debes finalizarlo o marcarlo como abandonado antes de llamar a otro.
                     </p>
                 )}

@@ -28,7 +28,7 @@ function LaboratorioParametros({ onSubmit }) {
       <form onSubmit={guardar} className="space-y-6">
         {/* Búsqueda del paciente */}
         <div>
-          <label htmlFor="lab-afiliacion" className={ETIQUETA}>No. Afiliación <span className="text-rose-500">*</span></label>
+          <label htmlFor="lab-afiliacion" className={ETIQUETA}>No. Afiliación <span className="text-red-600">*</span></label>
           <div className="mt-1 flex flex-col sm:flex-row gap-3">
             <input
               id="lab-afiliacion"
@@ -47,13 +47,13 @@ function LaboratorioParametros({ onSubmit }) {
         </div>
 
         {paciente && (
-          <div className="rounded-xl border border-green-700 bg-green-50 px-4 py-3 text-center text-xl font-semibold tracking-wide text-green-900 dark:border-green-500 dark:bg-green-900/30 dark:text-green-100">
+          <div className="rounded-2xl border border-green-700 bg-primario-suave px-4 py-3 text-center text-xl font-semibold tracking-wide text-green-900 dark:border-green-500 dark:bg-green-900/30 dark:text-green-100">
             {paciente}
           </div>
         )}
 
         {paciente && (
-          <section className="rounded-xl border border-slate-200 p-4 sm:p-6 dark:border-slate-700 space-y-6">
+          <section className="rounded-2xl border border-borde p-4 sm:p-6 dark:border-slate-700 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <CampoLab etiqueta="Examen realizado" requerido opciones={['Sí', 'No']} {...campo('examen_realizado')} />
               <CampoLab etiqueta="Fecha de laboratorio" requerido tipo="date" {...campo('fecha_laboratorio')} />

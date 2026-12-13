@@ -165,23 +165,23 @@ const RegistroReferencias = () => {
 
   return (
     <div className="w-full px-4 md:px-8 mt-4">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-md w-full">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta w-full">
         <div className="p-6">
           {/* Encabezado */}
           <div className="flex flex-wrap justify-center items-center gap-6 mb-4">
             <img
               src={logoClinica}
               alt="Logo Clínica"
-              className="h-[160px] max-w-[260px] object-contain rounded-xl shadow-md p-2"
+              className="h-[160px] max-w-[260px] object-contain rounded-2xl shadow-tarjeta p-2"
             />
-            <span className="text-2xl sm:text-3xl font-semibold tracking-wide text-green-800 dark:text-white">
+            <span className="text-2xl sm:text-3xl font-semibold text-titulo dark:text-white">
               Registro de Referencias
             </span>
           </div>
 
           {/* Paciente */}
           {paciente && (
-            <div className="bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-200 border border-green-700 dark:border-green-400 rounded-xl py-4 mb-2 text-center">
+            <div className="bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-200 border border-green-700 dark:border-green-400 rounded-2xl py-4 mb-2 text-center">
               <div className="text-lg font-semibold">
                 <strong>Paciente:</strong> {paciente.nombre}
               </div>
@@ -192,7 +192,7 @@ const RegistroReferencias = () => {
           )}
 
           {busquedaError && (
-            <div className="mt-4 text-red-700 bg-red-100 border border-red-400 px-4 py-2 rounded text-lg">
+            <div className="mt-4 text-peligro-oscuro bg-red-100 border border-red-400 px-4 py-2 rounded-lg text-lg">
               {busquedaError}
             </div>
           )}
@@ -201,14 +201,14 @@ const RegistroReferencias = () => {
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[18px] font-medium text-gray-800 dark:text-white mb-1">
-                  No. Afiliación <span className="text-rose-500">*</span>
+                <label className="block text-[18px] font-medium text-titulo dark:text-white mb-1">
+                  No. Afiliación <span className="text-red-600">*</span>
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="text"
                     name="noafiliacion"
-                    className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
+                    className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
                     value={form.noafiliacion}
                     onChange={handleChange}
                     required
@@ -227,13 +227,13 @@ const RegistroReferencias = () => {
               </div>
 
               <div>
-                <label className="block text-[18px] font-medium text-gray-800 dark:text-white mb-1">
-                  Fecha de Referencia <span className="text-rose-500">*</span>
+                <label className="block text-[18px] font-medium text-titulo dark:text-white mb-1">
+                  Fecha de Referencia <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="date"
                   name="FechaReferencia"
-                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
+                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
                   value={form.FechaReferencia}
                   onChange={handleChange}
                   required
@@ -242,12 +242,12 @@ const RegistroReferencias = () => {
               </div>
 
               <div>
-                <label className="block text-[18px] font-medium text-gray-800 dark:text-white mb-1">
-                  ID Médico <span className="text-rose-500">*</span>
+                <label className="block text-[18px] font-medium text-titulo dark:text-white mb-1">
+                  ID Médico <span className="text-red-600">*</span>
                 </label>
                 <select
                   name="idMedico"
-                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
+                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
                   value={form.idMedico}
                   onChange={handleChange}
                   required
@@ -270,13 +270,13 @@ const RegistroReferencias = () => {
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
               <div>
-                <label className="block text-[18px] font-medium text-gray-800 dark:text-white mb-1">
-                  Motivo de Traslado <span className="text-rose-500">*</span>
+                <label className="block text-[18px] font-medium text-titulo dark:text-white mb-1">
+                  Motivo de Traslado <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   name="MotivoTraslado"
-                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
+                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
                   value={form.MotivoTraslado}
                   onChange={handleChange}
                   required
@@ -287,13 +287,13 @@ const RegistroReferencias = () => {
               </div>
 
               <div>
-                <label className="block text-[18px] font-medium text-gray-800 dark:text-white mb-1">
-                  Especialidad de Referencia <span className="text-rose-500">*</span>
+                <label className="block text-[18px] font-medium text-titulo dark:text-white mb-1">
+                  Especialidad de Referencia <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
                   name="EspecialidadReferencia"
-                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
+                  className="focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600"
                   value={form.EspecialidadReferencia}
                   onChange={handleChange}
                   required
@@ -328,7 +328,7 @@ const RegistroReferencias = () => {
             {/* Modal de resultado */}
             {modal.isOpen && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-md w-full mx-4">
+                <div className="bg-white dark:bg-slate-800 rounded-lg shadow-flotante max-w-md w-full mx-4">
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className={`text-lg font-semibold ${
@@ -338,18 +338,18 @@ const RegistroReferencias = () => {
                       }`}>
                         {modal.title}
                       </h3>
-                      <button onClick={closeModal} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                      <button onClick={closeModal} className="text-texto-tenue hover:text-texto dark:hover:text-gray-300">
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                       </button>
                     </div>
                     <div className="mb-6">
-                      <p className="text-slate-700 dark:text-slate-300">{modal.message}</p>
+                      <p className="text-titulo dark:text-slate-300">{modal.message}</p>
                     </div>
                     <div className="flex justify-end">
-                      <button onClick={closeModal} className={`px-4 py-2 rounded-md font-medium transition-colors ${
-                        modal.type === 'success' ? 'bg-green-600 hover:bg-green-700 text-white' :
+                      <button onClick={closeModal} className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                        modal.type === 'success' ? 'bg-green-700 hover:bg-green-800 text-white' :
                         modal.type === 'error' ? 'bg-red-600 hover:bg-red-700 text-white' :
                         'bg-blue-600 hover:bg-blue-700 text-white'
                       }`}>

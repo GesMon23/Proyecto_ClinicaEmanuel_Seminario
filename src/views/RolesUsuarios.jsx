@@ -113,7 +113,7 @@ const RolesUsuarios = () => {
   return (
     <div className="w-full px-4 md:px-8">
       <div className="w-full">
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md mt-8 w-full">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
           <div className="p-6 min-w-[280px]">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
@@ -121,26 +121,26 @@ const RolesUsuarios = () => {
                 <img
                   src={logoClinica}
                   alt="Logo Clínica"
-                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                 />
-                <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">
+                <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">
                   Roles de Usuarios
                 </span>
               </div>
-              <hr className="mt-4 border-gray-300 dark:border-gray-600" />
+              <hr className="mt-4 border-borde-campo dark:border-gray-600" />
             </div>
 
             {/* Buscador de usuario */}
             <div className="flex items-end gap-3 flex-wrap">
               <div className="flex-1 min-w-[220px]">
-                <label className="block text-sm font-medium text-slate-700 dark:text-slate-200">Usuario</label>
+                <label className="block text-sm font-medium text-titulo dark:text-slate-200">Usuario</label>
                 <input
                   type="text"
                   value={usuarioQuery}
                   onChange={(e) => setUsuarioQuery((e.target.value || '').slice(0, 8))}
                   maxLength={8}
                   placeholder="Ingrese usuario (ej: juanperez)"
-                  className="mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-green-600"
+                  className="mt-1 w-full rounded-lg border border-borde-campo dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-titulo dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
               </div>
               <button
@@ -154,7 +154,7 @@ const RolesUsuarios = () => {
             </div>
 
             {mensaje && (
-              <div className="mt-4 p-2 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <div className="mt-4 p-2 rounded-lg border border-borde dark:border-slate-700 bg-fila-alterna dark:bg-slate-800 text-titulo dark:text-slate-200">
                 {mensaje}
               </div>
             )}
@@ -163,11 +163,11 @@ const RolesUsuarios = () => {
             {user && (
               <div className="mt-6">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="text-slate-700 dark:text-slate-200 flex items-center gap-3">
+                  <div className="text-titulo dark:text-slate-200 flex items-center gap-3">
                     <span>
                       Usuario: <span className="font-semibold">{user.nombre_usuario}</span> (ID: {user.id_usuario})
                     </span>
-                    <span className={`text-xs px-2 py-1 rounded-full ${user?.estado === false ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-200' : 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-200'}`}>
+                    <span className={`text-xs px-2 py-1 rounded-full ${user?.estado === false ? 'bg-red-100 text-peligro-oscuro dark:bg-red-900/40 dark:text-red-200' : 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-200'}`}>
                       {user?.estado === false ? 'Inactivo' : 'Activo'}
                     </span>
                   </div>
@@ -176,7 +176,7 @@ const RolesUsuarios = () => {
                       type="button"
                       onClick={() => startConfirm('estado', { id_usuario: user.id_usuario, target: user?.estado === false ? true : false })}
                       disabled={stateSaving}
-                      className={`px-3 py-2 rounded-md text-white disabled:opacity-50 ${user?.estado === false ? 'bg-green-700 hover:bg-green-800' : 'bg-red-600 hover:bg-red-700'}`}
+                      className={`px-3 py-2 rounded-lg text-white disabled:opacity-50 ${user?.estado === false ? 'bg-green-700 hover:bg-green-800' : 'bg-red-600 hover:bg-red-700'}`}
                     >
                       {stateSaving ? 'Aplicando...' : (user?.estado === false ? 'Activar' : 'Inactivar')}
                     </button>
@@ -195,18 +195,18 @@ const RolesUsuarios = () => {
                   {rolesActivos.map(r => (
                     <label
                       key={r.id_rol}
-                      className="flex items-center gap-2 p-3 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                      className="flex items-center gap-2 p-3 rounded-lg border border-borde dark:border-slate-700 hover:bg-fila-alterna dark:hover:bg-slate-800 cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={selectedSet.has(r.id_rol)}
                         onChange={() => toggleRol(r.id_rol)}
                       />
-                      <span className="text-slate-800 dark:text-slate-100">{r.nombre}</span>
+                      <span className="text-titulo dark:text-slate-100">{r.nombre}</span>
                     </label>
                   ))}
                   {rolesActivos.length === 0 && (
-                    <div className="text-slate-500 dark:text-slate-400">No hay roles activos configurados.</div>
+                    <div className="text-texto dark:text-slate-400">No hay roles activos configurados.</div>
                   )}
                 </div>
               </div>
@@ -214,9 +214,9 @@ const RolesUsuarios = () => {
             {/* Modal Confirmación */}
             {confirmAction && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-                <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-                  <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Confirmar acción</h3>
-                  <p className="text-slate-600 dark:text-slate-300 mb-4">
+                <div className="bg-white dark:bg-slate-900 rounded-lg shadow-flotante w-full max-w-md p-6">
+                  <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Confirmar acción</h3>
+                  <p className="text-texto dark:text-slate-300 mb-4">
                     {confirmAction.tipo === 'estado' ? 'Confirma tu contraseña para cambiar el estado del usuario.' : 'Confirma tu contraseña para guardar los cambios de roles.'}
                   </p>
                   <label className={ETIQUETA}>Contraseña</label>
@@ -227,12 +227,12 @@ const RolesUsuarios = () => {
                     className={CAMPO}
                   />
                   {confirmError && (
-                    <div className="mt-2 p-2 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+                    <div className="mt-2 p-2 rounded-lg border border-peligro/30 bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                       {confirmError}
                     </div>
                   )}
                   <div className="flex justify-end gap-3 mt-6">
-                    <button type="button" onClick={closeConfirm} className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+                    <button type="button" onClick={closeConfirm} className="px-4 py-2 rounded-lg border border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800">Cancelar</button>
                     <button type="button" onClick={doConfirmed} className={BOTON_PRINCIPAL}>Confirmar</button>
                   </div>
                 </div>

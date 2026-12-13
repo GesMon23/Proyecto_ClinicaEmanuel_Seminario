@@ -35,5 +35,10 @@ backend/fotos/*
 backend/carnets/*
 !backend/carnets/.keep
 
+# Pruebas e2e: sesión guardada y resultados de Playwright
+e2e/.sesion/
+test-results/
+playwright-report/
+
 # Respaldos de base de datos (pueden contener datos reales)
 *.backup

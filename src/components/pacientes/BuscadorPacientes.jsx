@@ -4,14 +4,14 @@ import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { cn } from '@/utils/cn';
 import { IconoCargando } from '@/components/Cargando';
 
-const CLASE_INPUT = 'w-full text-lg px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:bg-slate-800 dark:text-white disabled:opacity-60';
+const CLASE_INPUT = 'w-full text-lg px-4 py-2 border border-borde-campo rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-700 dark:bg-slate-800 dark:text-white disabled:opacity-60';
 
 // Encabezado con logo y título + búsqueda por No. de afiliación o DPI (uno u otro).
 //   busqueda: { noafiliacion, dpi }  ·  onCambiar(nuevaBusqueda)  ·  children: contenido extra dentro del formulario
 export default function BuscadorPacientes({ titulo, busqueda, onCambiar, onBuscar, onLimpiar, loading, children }) {
   return (
     <div className="w-full px-4 md:px-8 py-6">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-md">
+      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta">
         <div className="p-6">
           <form onSubmit={onBuscar} className="mb-6">
             {children}
@@ -20,9 +20,9 @@ export default function BuscadorPacientes({ titulo, busqueda, onCambiar, onBusca
                 <img
                   src={logoClinica}
                   alt="Logo Clínica"
-                  className="h-[180px] max-w-[320px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                  className="h-[180px] max-w-[320px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                 />
-                <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">{titulo}</span>
+                <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">{titulo}</span>
               </div>
               <hr className="border-t border-slate-500 dark:border-white my-4" />
             </div>

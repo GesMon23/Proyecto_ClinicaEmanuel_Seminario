@@ -59,7 +59,7 @@ const Psicologia = () => {
   const registro = (
     <Form onSubmit={guardar} className="space-y-6">
       {paciente && (
-        <div className="bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-200 border border-green-700 dark:border-green-400 rounded-xl py-4 mb-6 text-center">
+        <div className="bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-200 border border-green-700 dark:border-green-400 rounded-2xl py-4 mb-6 text-center">
           <div className="text-lg font-semibold"><strong>Paciente:</strong> {paciente.nombre}</div>
           <div className="text-md mt-2"><strong>Edad:</strong> {paciente.edad} años | <strong>Sexo:</strong> {paciente.sexo}</div>
         </div>
@@ -75,7 +75,7 @@ const Psicologia = () => {
                 value={noafiliacion}
                 onChange={(e) => setNoAfiliacion(e.target.value)}
                 placeholder="Ingrese número de afiliación"
-                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm dark:bg-gray-700 dark:text-gray-100"
+                className="px-3 py-2 border border-borde-campo dark:border-gray-600 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-100"
                 style={{ flex: 2 }}
               />
               <button type="button" className={cn(BOTON_PRINCIPAL, 'w-full sm:w-auto')} onClick={handleBuscar}>

@@ -5,12 +5,12 @@
 import React from 'react';
 
 const COLOR_TITULO = {
-    success: 'text-green-700 dark:text-green-400',
-    error: 'text-red-700 dark:text-red-400',
-    confirm: 'text-red-700 dark:text-red-400',
+    success: 'text-exito-oscuro dark:text-green-400',
+    error: 'text-peligro-oscuro dark:text-red-400',
+    confirm: 'text-peligro-oscuro dark:text-red-400',
 };
 const COLOR_BOTON = {
-    success: 'bg-green-600 hover:bg-green-700',
+    success: 'bg-green-700 hover:bg-green-800',
     error: 'bg-red-600 hover:bg-red-700',
 };
 
@@ -24,22 +24,22 @@ const CustomModal = ({
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" onClick={onClose}>
             <div
-                className="bg-white dark:bg-slate-900 p-6 rounded-lg shadow-lg w-full max-w-md mx-4"
+                className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-flotante w-full max-w-md mx-4"
                 onClick={(e) => e.stopPropagation()}
             >
-                <h4 className={`text-xl font-semibold mb-3 ${conContenido ? 'text-gray-800 dark:text-white' : (COLOR_TITULO[type] || 'text-gray-800 dark:text-white')}`}>
+                <h4 className={`text-xl font-semibold mb-3 ${conContenido ? 'text-titulo dark:text-white' : (COLOR_TITULO[type] || 'text-titulo dark:text-white')}`}>
                     {title}
                 </h4>
                 {message && (
-                    <p className="text-gray-700 dark:text-gray-300 mb-4 whitespace-pre-line">{message}</p>
+                    <p className="text-texto dark:text-gray-300 mb-4 whitespace-pre-line">{message}</p>
                 )}
                 {conContenido && children}
                 {!conContenido && type === 'confirm' && (
                     <div className="flex justify-end gap-3 mt-5">
-                        <button className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700" onClick={onConfirm}>
+                        <button className="min-h-[44px] px-5 py-2 rounded-lg bg-red-600 font-semibold text-white transition-colors hover:bg-red-700" onClick={onConfirm}>
                             {confirmText}
                         </button>
-                        <button className="px-4 py-2 rounded-lg bg-gray-400 text-white hover:bg-gray-500" onClick={onClose}>
+                        <button className="min-h-[44px] px-5 py-2 rounded-lg border border-borde-campo bg-white font-medium text-texto transition-colors hover:bg-fila-alterna dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700" onClick={onClose}>
                             {cancelText}
                         </button>
                     </div>
@@ -47,7 +47,7 @@ const CustomModal = ({
                 {!conContenido && type !== 'confirm' && (
                     <button
                         onClick={onClose}
-                        className={`w-full py-2 px-4 rounded text-white font-medium transition-colors ${COLOR_BOTON[type] || 'bg-blue-600 hover:bg-blue-700'}`}
+                        className={`w-full min-h-[44px] py-2 px-4 rounded-lg text-white font-semibold transition-colors ${COLOR_BOTON[type] || 'bg-blue-600 hover:bg-blue-700'}`}
                     >
                         Cerrar
                     </button>

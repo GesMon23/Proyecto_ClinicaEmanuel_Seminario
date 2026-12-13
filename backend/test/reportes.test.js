@@ -122,7 +122,7 @@ for (const [nombre, ruta, claves] of REPORTES) {
     const encabezado = hoja.getRow(def.excel.filaEncabezado);
     const esperados = def.excel.columnas.map((c) => c.header);
     assert.deepEqual(esperados.map((_, i) => encabezado.getCell(i + 1).value), esperados);
-    assert.equal(encabezado.getCell(1).fill.fgColor.argb, 'FF16A34A');
+    assert.equal(encabezado.getCell(1).fill.fgColor.argb, 'FF467526');
 
     // Los datos empiezan justo después del encabezado (sin un segundo encabezado duplicado)
     let filasDatos = 0;
@@ -130,6 +130,7 @@ for (const [nombre, ruta, claves] of REPORTES) {
     assert.equal(filasDatos, lista.length);
     if (lista.length > 0) {
       assert.notEqual(hoja.getCell(def.excel.filaEncabezado + 1, 1).value, esperados[0], 'no repite el encabezado');
+      assert.ok(hoja.getRow(def.excel.filaEncabezado + 1).hasValues, 'no deja una fila vacía bajo el encabezado');
     }
 
     if (def.excel.etiquetas) {

@@ -10,9 +10,9 @@ import { cn } from '@/utils/cn';
 import { FILTROS } from './definiciones';
 import { imprimirDetalle, imprimirListado } from './impresion';
 
-const ENTRADA = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 shadow-sm dark:bg-slate-800 dark:text-white dark:border-slate-600';
-const TH = 'px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider';
-const TD = 'px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200';
+const ENTRADA = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 shadow-sm dark:bg-slate-800 dark:text-white dark:border-slate-600';
+const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+const TD = 'px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200';
 const CATALOGOS_VACIOS = { estados: [], jornadas: [], accesos: [], departamentos: [], sexos: [] };
 
 const vacios = (lista) => Object.fromEntries(lista.map((k) => [k, '']));
@@ -48,7 +48,7 @@ function CampoFiltro({ nombre, def, etiquetaFecha, valores, catalogos, onCambio 
   }
   return (
     <div className="col-span-1">
-      <label htmlFor={id} className="block mb-1 font-medium text-gray-700 dark:text-white">{etiqueta}</label>
+      <label htmlFor={id} className="block mb-1 font-medium text-titulo dark:text-white">{etiqueta}</label>
       {control}
     </div>
   );
@@ -133,10 +133,10 @@ export default function ReporteTabular({ reporte }) {
     <>
       <CustomModal {...modal} />
       <div className="w-full px-4 py-6">
-        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-md mb-6">
-          <div className="px-6 py-4 border-b border-gray-200 dark:border-slate-700">
+        <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta mb-6">
+          <div className="px-6 py-4 border-b border-borde dark:border-slate-700">
             <div className="flex flex-wrap justify-center items-center gap-6">
-              <img src={logoClinica} alt="Logo Clínica" className="h-[120px] max-w-[200px] object-contain rounded-xl shadow-md p-2" />
+              <img src={logoClinica} alt="Logo Clínica" className="h-[120px] max-w-[200px] object-contain rounded-2xl shadow-tarjeta p-2" />
               <span className={`text-2xl font-semibold tracking-wide ${reporte.colorTitulo || 'text-green-800'} dark:text-white`}>{reporte.titulo}</span>
             </div>
           </div>
@@ -159,13 +159,13 @@ export default function ReporteTabular({ reporte }) {
                 </button>
                 <button
                   type="button" onClick={exportarExcel} disabled={sinDatos}
-                  className={`px-4 py-2 font-medium rounded border flex items-center gap-2 w-full sm:w-auto ${sinDatos ? 'bg-gray-300 text-white cursor-not-allowed border-gray-400' : 'bg-[#107C41] hover:bg-[#0E6A39] text-white border-[#0E6A39]'}`}
+                  className={`px-4 py-2 font-medium rounded-lg border flex items-center gap-2 w-full sm:w-auto ${sinDatos ? 'bg-gray-300 text-white cursor-not-allowed border-borde-campo' : 'bg-[#107C41] hover:bg-[#0E6A39] text-white border-[#0E6A39]'}`}
                 >
                   <IconoExcel /> Excel
                 </button>
                 <button
                   type="button" onClick={() => imprimirListado(reporte.listado, pacientes)} disabled={sinDatos}
-                  className={`px-4 py-2 font-medium rounded border flex items-center gap-2 w-full sm:w-auto ${sinDatos ? 'bg-gray-300 text-white cursor-not-allowed border-gray-400' : 'bg-[#DC2626] hover:bg-[#B91C1C] text-white border-[#991B1B]'}`}
+                  className={`px-4 py-2 font-medium rounded-lg border flex items-center gap-2 w-full sm:w-auto ${sinDatos ? 'bg-gray-300 text-white cursor-not-allowed border-borde-campo' : 'bg-[#DC2626] hover:bg-[#B91C1C] text-white border-[#991B1B]'}`}
                 >
                   <IconoPdf /> PDF
                 </button>
@@ -175,42 +175,42 @@ export default function ReporteTabular({ reporte }) {
         </div>
 
         <div className="flex items-center justify-end gap-2 mb-3">
-          <label className="text-sm text-gray-700 dark:text-gray-300">Filas por página:</label>
+          <label className="text-sm text-titulo dark:text-gray-300">Filas por página:</label>
           <select
             value={filasPorPagina}
             onChange={(e) => { setFilasPorPagina(parseInt(e.target.value, 10) || 10); setPagina(1); }}
-            className="px-2 py-1 border border-gray-300 dark:border-slate-600 rounded-md dark:bg-slate-800 dark:text-white"
+            className="px-2 py-1 border border-borde-campo dark:border-slate-600 rounded-lg dark:bg-slate-800 dark:text-white"
           >
             {[5, 10, 15, 20].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-lg">
+        <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-              <thead className="bg-gray-50 dark:bg-slate-700">
+            <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
+              <thead className="bg-fila-alterna dark:bg-slate-700">
                 <tr>
                   <th scope="col" className={`min-w-[60px] ${TH}`}>#</th>
                   {reporte.columnas.map((c) => <th key={c.titulo} scope="col" className={TH} style={{ minWidth: c.ancho }}>{c.titulo}</th>)}
                   <th scope="col" className={`min-w-[120px] ${TH}`}>Acciones</th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
                 {cargando ? (
                   <CargandoFila colSpan={columnasTotales} texto="Generando reporte..." />
                 ) : sinDatos ? (
                   <tr>
-                    <td colSpan={columnasTotales} className="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+                    <td colSpan={columnasTotales} className="px-6 py-4 text-center text-sm text-texto dark:text-gray-400">
                       {reporte.vacio}
                     </td>
                   </tr>
                 ) : (
                   visibles.map((p, i) => (
-                    <tr key={`${p.noafiliacion}-${inicio + i}`} className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{inicio + i + 1}</td>
+                    <tr key={`${p.noafiliacion}-${inicio + i}`} className="hover:bg-fila-alterna dark:hover:bg-slate-700">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400">{inicio + i + 1}</td>
                       {reporte.columnas.map((c) => <td key={c.titulo} className={TD}>{c.valor(p)}</td>)}
                       <td className="px-6 py-4 whitespace-nowrap text-sm">
-                        <button type="button" onClick={() => setDetalle(p)} className="px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm">Ver detalle</button>
+                        <button type="button" onClick={() => setDetalle(p)} className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm">Ver detalle</button>
                       </td>
                     </tr>
                   ))
@@ -222,11 +222,11 @@ export default function ReporteTabular({ reporte }) {
 
         {detalle && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-3xl w-full mx-4">
+            <div className="bg-white dark:bg-slate-800 rounded-lg shadow-flotante max-w-3xl w-full mx-4">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">{reporte.detalle.titulo}</h3>
-                  <button onClick={() => setDetalle(null)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">×</button>
+                  <button onClick={() => setDetalle(null)} className="text-texto-tenue hover:text-texto dark:hover:text-gray-300">×</button>
                 </div>
                 <div className="space-y-4 text-sm">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -237,8 +237,8 @@ export default function ReporteTabular({ reporte }) {
                     ))}
                   </div>
                   <div className="flex items-center gap-3 pt-2">
-                    <button type="button" onClick={() => imprimirDetalle(reporte.detalle, detalle)} className="px-4 py-2 font-medium rounded bg-blue-600 hover:bg-blue-700 text-white">Descargar PDF</button>
-                    <button type="button" onClick={() => setDetalle(null)} className="px-4 py-2 font-medium rounded bg-gray-200 hover:bg-gray-300 text-gray-800 border">Cerrar</button>
+                    <button type="button" onClick={() => imprimirDetalle(reporte.detalle, detalle)} className="px-4 py-2 font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Descargar PDF</button>
+                    <button type="button" onClick={() => setDetalle(null)} className="px-4 py-2 font-medium rounded-lg bg-gray-200 hover:bg-gray-300 text-titulo border">Cerrar</button>
                   </div>
                 </div>
               </div>

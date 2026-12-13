@@ -18,7 +18,7 @@ export default function BarraActividad() {
   if (!visible) return null;
   return (
     <div role="progressbar" aria-label="Cargando" className="fixed inset-x-0 top-0 z-[200] h-1 overflow-hidden bg-green-100 dark:bg-green-950">
-      <div className="h-full w-1/3 rounded-full bg-green-600 motion-safe:animate-[barra-actividad_1.1s_ease-in-out_infinite] dark:bg-green-400" />
+      <div className="h-full w-1/3 rounded-full bg-green-700 motion-safe:animate-[barra-actividad_1.1s_ease-in-out_infinite] dark:bg-green-400" />
     </div>
   );
 }

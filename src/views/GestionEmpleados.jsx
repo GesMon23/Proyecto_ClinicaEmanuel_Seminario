@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import logoClinica from '@/assets/logoClinica2.png';
 import api from '@/config/api';
 import { BOTON_PRINCIPAL } from '@/constants/botones';
+import { PAG_ACTUAL, PAG_CAPSULA, PAG_FLECHA, PAG_OTRA } from '@/constants/paginacion';
+import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 import { CAMPO, ETIQUETA } from '@/constants/formularios';
 import { CargandoFila } from '@/components/Cargando';
@@ -130,7 +132,7 @@ const GestionEmpleados = () => {
   return (
     <div className="w-full px-4 md:px-8">
       <div className="w-full">
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md mt-8 w-full">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
           <div className="p-6 min-w-[280px]">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
@@ -138,13 +140,13 @@ const GestionEmpleados = () => {
                 <img
                   src={logoClinica}
                   alt="Logo Clínica"
-                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                 />
-                <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">
+                <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">
                   Gestión de Empleados
                 </span>
               </div>
-              <hr className="mt-4 border-gray-300 dark:border-gray-600" />
+              <hr className="mt-4 border-borde-campo dark:border-gray-600" />
             </div>
 
             {/* Controles */}
@@ -153,53 +155,53 @@ const GestionEmpleados = () => {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Buscar por DPI, nombre, teléfono o email"
-                className="w-full md:max-w-md rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-green-600"
+                className="w-full md:max-w-md rounded-lg border border-borde-campo dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-titulo dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-green-600"
               />
-              <div className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="text-sm text-texto dark:text-slate-400">
                 {filtrados.length} registro(s)
               </div>
             </div>
 
             {error && (
-              <div className="mb-4 p-3 rounded border border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-300">
+              <div className="mb-4 p-3 rounded-lg border border-advertencia/30 bg-advertencia-suave text-advertencia-oscuro dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-300">
                 {error}
               </div>
             )}
 
             {/* Tabla */}
-            <div className="bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-lg">
+            <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-slate-700">
+              <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
+                <thead className="bg-fila-alterna dark:bg-slate-700">
                   <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">ID</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">DPI</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Nombre</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Teléfono</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Email</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Estado</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Acciones</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">ID</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">DPI</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Nombre</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Teléfono</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Email</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Estado</th>
+                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
                   {loading ? (
                     <CargandoFila colSpan={7} texto="Cargando empleados..." />
                   ) : filtrados.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">No hay empleados para mostrar.</td>
+                      <td colSpan={7} className="px-6 py-4 text-center text-sm text-texto dark:text-gray-400">No hay empleados para mostrar.</td>
                     </tr>
                   ) : (
                     empleadosPaginados.map((e) => {
                       const nombre = `${e.primer_nombre || ''} ${e.segundo_nombre || ''} ${e.otros_nombres || ''} ${e.primer_apellido || ''} ${e.segundo_apellido || ''}`.replace(/\s+/g, ' ').trim();
                       return (
-                        <tr key={e.dpi} className="hover:bg-gray-50 dark:hover:bg-slate-700">
+                        <tr key={e.dpi} className="hover:bg-fila-alterna dark:hover:bg-slate-700">
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600 dark:text-blue-400">{e.id_empleado}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{e.dpi}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200">{nombre || '—'}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{e.telefono || '—'}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{e.email || '—'}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400">{e.dpi}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200">{nombre || '—'}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400">{e.telefono || '—'}</td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400">{e.email || '—'}</td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm">
-                            <span className={`px-2 py-0.5 rounded text-xs font-medium ${e.activo === false ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' : 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'}`}>
+                            <span className={`px-2 py-0.5 rounded-lg text-xs font-medium ${e.activo === false ? 'bg-red-100 text-peligro-oscuro dark:bg-red-900/30 dark:text-red-300' : 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'}`}>
                               {e.activo === false ? 'Inactivo' : 'Activo'}
                             </span>
                           </td>
@@ -209,10 +211,10 @@ const GestionEmpleados = () => {
                                 type="button"
                                 disabled={e.activo === false}
                                 title={e.activo === false ? 'Empleado inactivo' : 'Editar empleado'}
-                                className={`px-3 py-1.5 rounded-md border text-sm ${
+                                className={`px-3 py-1.5 rounded-lg border text-sm ${
                                   e.activo === false
-                                    ? 'border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 cursor-not-allowed'
-                                    : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                    ? 'border-borde dark:border-slate-700 text-texto-tenue dark:text-slate-500 bg-fila-alterna dark:bg-slate-800 cursor-not-allowed'
+                                    : 'border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800'
                                 }`}
                                 onClick={() => e.activo !== false && openEdit(e)}
                               >
@@ -220,7 +222,7 @@ const GestionEmpleados = () => {
                               </button>
                               <button
                                 type="button"
-                                className="px-3 py-1.5 rounded-md bg-green-700 text-white hover:bg-green-800 text-sm"
+                                className="px-3 py-1.5 rounded-lg bg-green-700 text-white hover:bg-green-800 text-sm"
                                 onClick={() => startConfirm('estado', { dpi: e.dpi, activo: !e.activo })}
                               >
                                 {e.activo === false ? 'Activar' : 'Inactivar'}
@@ -237,33 +239,32 @@ const GestionEmpleados = () => {
             </div>
             {/* Paginación (estilo ConsultaNutricion) */}
             {totalPaginas > 1 && (
-              <div className="flex flex-wrap justify-center items-center gap-2 mt-6">
+              <div className={`${PAG_CAPSULA} mt-6`}>
                 <button
-                  className="px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-400 transition-colors"
+                  className={PAG_FLECHA}
+                  title="Anterior"
                   disabled={paginaActual === 1}
                   onClick={() => setPaginaActual(paginaActual - 1)}
                 >
-                  Anterior
+                  <ChevronsLeft size={20} aria-hidden="true" /><span className="sr-only">Anterior</span>
                 </button>
                 {[...Array(totalPaginas)].map((_, i) => (
                   <button
                     key={i}
-                    className={`px-3 py-2 rounded-lg transition-colors ${
-                      paginaActual === i + 1
-                        ? 'bg-green-600 text-white'
-                        : 'bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-slate-600'
-                    }`}
+                    className={paginaActual === i + 1 ? PAG_ACTUAL : PAG_OTRA}
+                    aria-current={paginaActual === i + 1 ? 'page' : undefined}
                     onClick={() => setPaginaActual(i + 1)}
                   >
                     {i + 1}
                   </button>
                 ))}
                 <button
-                  className="px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-400 transition-colors"
+                  className={PAG_FLECHA}
+                  title="Siguiente"
                   disabled={paginaActual === totalPaginas}
                   onClick={() => setPaginaActual(paginaActual + 1)}
                 >
-                  Siguiente
+                  <ChevronsRight size={20} aria-hidden="true" /><span className="sr-only">Siguiente</span>
                 </button>
               </div>
             )}
@@ -274,8 +275,8 @@ const GestionEmpleados = () => {
       {/* Modal Edición */}
       {showEdit && editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-2xl p-6">
-            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-4">Editar empleado</h3>
+          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-flotante w-full max-w-2xl p-6">
+            <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-4">Editar empleado</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className={ETIQUETA}>ID Empleado</label>
@@ -327,7 +328,7 @@ const GestionEmpleados = () => {
               </div>
             </div>
             <div className="flex justify-end gap-3 mt-6">
-              <button type="button" onClick={closeEdit} className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+              <button type="button" onClick={closeEdit} className="px-4 py-2 rounded-lg border border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800">Cancelar</button>
               <button
                 type="button"
                 disabled={editSubmitting}
@@ -356,9 +357,9 @@ const GestionEmpleados = () => {
       {/* Modal Confirmación */}
       {confirmAction && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Confirmar acción</h3>
-            <p className="text-slate-600 dark:text-slate-300 mb-4">
+          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-flotante w-full max-w-md p-6">
+            <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Confirmar acción</h3>
+            <p className="text-texto dark:text-slate-300 mb-4">
               {confirmAction.tipo === 'estado' ? 'Confirma tu contraseña para cambiar el estado del empleado.' : 'Confirma tu contraseña para guardar los cambios.'}
             </p>
             <label className={ETIQUETA}>Contraseña</label>
@@ -369,12 +370,12 @@ const GestionEmpleados = () => {
               className={CAMPO}
             />
             {confirmError && (
-              <div className="mt-2 p-2 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+              <div className="mt-2 p-2 rounded-lg border border-peligro/30 bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                 {confirmError}
               </div>
             )}
             <div className="flex justify-end gap-3 mt-6">
-              <button type="button" onClick={closeConfirm} className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+              <button type="button" onClick={closeConfirm} className="px-4 py-2 rounded-lg border border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800">Cancelar</button>
               <button type="button" onClick={doConfirmed} className={BOTON_PRINCIPAL}>Confirmar</button>
             </div>
           </div>

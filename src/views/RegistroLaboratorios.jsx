@@ -7,7 +7,7 @@ function RegistroLaboratorios() {
   return (
     <div className="w-full px-4 md:px-8 py-6">
       <div className="w-full mb-10">
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden w-full">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 overflow-hidden w-full">
 
           <div className="p-6 min-w-[280px]">
             {/* Encabezado */}
@@ -16,13 +16,13 @@ function RegistroLaboratorios() {
                 <img
                   src={logoClinica}
                   alt="Logo Clínica"
-                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                 />
-                <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">
+                <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">
                   Registro de Laboratorio
                 </span>
               </div>
-              <hr className="mt-4 border-gray-300 dark:border-gray-600" />
+              <hr className="mt-4 border-borde-campo dark:border-gray-600" />
             </div>
 
             {/* Contenido dinámico (formulario de parámetros) */}

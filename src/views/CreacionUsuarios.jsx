@@ -195,7 +195,7 @@ const CreacionUsuarios = () => {
   return (
     <div className="w-full px-4 md:px-8">
       <div className="w-full">
-        <div className="bg-white dark:bg-slate-900 rounded-xl shadow-md mt-8 w-full">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
           <div className="p-6 min-w-[280px]">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
@@ -203,24 +203,24 @@ const CreacionUsuarios = () => {
                 <img
                   src={logoClinica}
                   alt="Logo Clínica"
-                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-xl shadow-md p-2 dark:bg-slate-800"
+                  className="h-[160px] max-w-[260px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800"
                 />
-                <span className="text-3xl font-bold text-green-800 dark:text-white mb-4">
+                <span className="text-3xl font-semibold text-titulo dark:text-white mb-4">
                   Creación de Usuarios
                 </span>
               </div>
-              <hr className="mt-4 border-gray-300 dark:border-gray-600" />
+              <hr className="mt-4 border-borde-campo dark:border-gray-600" />
             </div>
             
-            <div className="bg-white dark:bg-slate-900 rounded-lg shadow p-6">
+            <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta p-6">
         <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-1">
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-200">Empleado</label>
+            <label className="block text-sm font-medium text-titulo dark:text-slate-200">Empleado</label>
             <select
               name="id_empleado"
               value={form.id_empleado}
               onChange={onChange}
-              className="mt-1 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2"
+              className="mt-1 w-full rounded-lg border border-borde-campo dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2"
             >
               <option value="">{loading ? 'Cargando...' : 'Seleccione un empleado'}</option>
               {empleados.map((e) => (
@@ -232,7 +232,7 @@ const CreacionUsuarios = () => {
             {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
           </div>
           <div className="md:col-span-1">
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-200">Usuario</label>
+            <label className="block text-sm font-medium text-titulo dark:text-slate-200">Usuario</label>
             <div className="mt-1 flex gap-2">
               <input
                 name="usuario"
@@ -241,11 +241,11 @@ const CreacionUsuarios = () => {
                 onBlur={async () => { await validarUsuario(form.usuario); }}
                 placeholder="8 letras (auto)"
                 maxLength={8}
-                className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2"
+                className="w-full rounded-lg border border-borde-campo dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2"
               />
               <button
                 type="button"
-                className="px-3 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="px-3 py-2 rounded-lg border border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800"
                 onClick={async () => {
                   const emp = empleados.find((x) => String(x.id_empleado) === String(form.id_empleado));
                   if (emp) {
@@ -259,24 +259,24 @@ const CreacionUsuarios = () => {
                 Generar
               </button>
             </div>
-            <p className={`text-xs mt-1 ${usuarioMsgIsError ? 'text-red-600' : 'text-slate-500'}`}>{usuarioMsg}</p>
+            <p className={`text-xs mt-1 ${usuarioMsgIsError ? 'text-red-600' : 'text-texto'}`}>{usuarioMsg}</p>
           </div>
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1">Roles</label>
+            <label className="block text-sm font-medium text-titulo dark:text-slate-200 mb-1">Roles</label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {roles.map((r) => (
-                <label key={r.id_rol} className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                <label key={r.id_rol} className="flex items-center gap-2 text-titulo dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={(form.roles || []).includes(r.id_rol)}
                     onChange={() => toggleRol(r.id_rol)}
                   />
                   <span className="font-medium">{r.nombre}</span>
-                  {r.descripcion && <span className="text-sm text-slate-500">- {r.descripcion}</span>}
+                  {r.descripcion && <span className="text-sm text-texto">- {r.descripcion}</span>}
                 </label>
               ))}
               {roles.length === 0 && !loading && (
-                <span className="text-sm text-slate-500">No hay roles activos</span>
+                <span className="text-sm text-texto">No hay roles activos</span>
               )}
             </div>
           </div>
@@ -295,9 +295,9 @@ const CreacionUsuarios = () => {
       {/* Modal Confirmación */}
       {confirmAction && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Confirmar acción</h3>
-            <p className="text-slate-600 dark:text-slate-300 mb-4">Confirma tu contraseña para crear el usuario.</p>
+          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-flotante w-full max-w-md p-6">
+            <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Confirmar acción</h3>
+            <p className="text-texto dark:text-slate-300 mb-4">Confirma tu contraseña para crear el usuario.</p>
             <label className={ETIQUETA}>Contraseña</label>
             <input
               type="password"
@@ -306,12 +306,12 @@ const CreacionUsuarios = () => {
               className={CAMPO}
             />
             {confirmError && (
-              <div className="mt-2 p-2 rounded border border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
+              <div className="mt-2 p-2 rounded-lg border border-peligro/30 bg-peligro-suave text-peligro-oscuro dark:border-red-700 dark:bg-red-900/20 dark:text-red-300">
                 {confirmError}
               </div>
             )}
             <div className="flex justify-end gap-3 mt-6">
-              <button type="button" onClick={closeConfirm} className="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+              <button type="button" onClick={closeConfirm} className="px-4 py-2 rounded-lg border border-borde-campo dark:border-slate-700 text-titulo dark:text-slate-200 hover:bg-fila-alterna dark:hover:bg-slate-800">Cancelar</button>
               <button type="button" onClick={doConfirmed} className={BOTON_PRINCIPAL}>Confirmar</button>
             </div>
           </div>
@@ -320,11 +320,11 @@ const CreacionUsuarios = () => {
       {/* Modal Éxito */}
       {successOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md p-6">
-            <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Operación exitosa</h3>
-            <p className="text-slate-600 dark:text-slate-300">{successMsg || 'Usuario creado correctamente.'}</p>
+          <div className="bg-white dark:bg-slate-900 rounded-lg shadow-flotante w-full max-w-md p-6">
+            <h3 className="text-xl font-semibold text-titulo dark:text-slate-100 mb-2">Operación exitosa</h3>
+            <p className="text-texto dark:text-slate-300">{successMsg || 'Usuario creado correctamente.'}</p>
             <div className="flex justify-end gap-3 mt-6">
-              <button type="button" onClick={() => setSuccessOpen(false)} className="px-4 py-2 rounded-md bg-green-700 text-white hover:bg-green-800">Aceptar</button>
+              <button type="button" onClick={() => setSuccessOpen(false)} className="px-4 py-2 rounded-lg bg-green-700 text-white hover:bg-green-800">Aceptar</button>
             </div>
           </div>
         </div>

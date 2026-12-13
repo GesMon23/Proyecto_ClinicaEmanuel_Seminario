@@ -14,17 +14,17 @@ import Cargando from '../Cargando';
 function VentanaDetalle({ titulo, onClose, onPdf, children }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div role="dialog" aria-modal="true" aria-label={titulo} className="bg-white dark:bg-slate-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto text-slate-700 dark:text-slate-200">
+      <div role="dialog" aria-modal="true" aria-label={titulo} className="bg-white dark:bg-slate-800 rounded-lg shadow-flotante max-w-2xl w-full max-h-[90vh] overflow-y-auto text-titulo dark:text-slate-200">
         <div className="p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">{titulo}</h3>
-            <button onClick={onClose} aria-label="Cerrar" className="text-2xl leading-none text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">×</button>
+            <button onClick={onClose} aria-label="Cerrar" className="text-2xl leading-none text-texto-tenue hover:text-texto dark:hover:text-gray-200">×</button>
           </div>
           <div className="space-y-4 text-sm">
             {children}
             <div className="flex justify-end gap-3">
-              <button onClick={onPdf} className="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white">Descargar PDF</button>
-              <button onClick={onClose} className="px-4 py-2 rounded-md bg-green-700 hover:bg-green-800 text-white">Cerrar</button>
+              <button onClick={onPdf} className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Descargar PDF</button>
+              <button onClick={onClose} className="px-4 py-2 rounded-lg bg-green-700 hover:bg-green-800 text-white">Cerrar</button>
             </div>
           </div>
         </div>
@@ -36,16 +36,16 @@ function VentanaDetalle({ titulo, onClose, onPdf, children }) {
 const Rejilla = ({ children }) => <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>;
 const Dato = ({ etiqueta, children, ancho }) => (
   <div className={ancho ? 'md:col-span-2' : undefined}>
-    <span className="font-semibold text-slate-900 dark:text-slate-100">{etiqueta}:</span> {children}
+    <span className="font-semibold text-titulo dark:text-slate-100">{etiqueta}:</span> {children}
   </div>
 );
 const Texto = ({ etiqueta, valor }) => (
   <div>
-    <span className="font-semibold text-slate-900 dark:text-slate-100">{etiqueta}:</span>
-    <div className="mt-1 p-2 rounded bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200">{valor || '—'}</div>
+    <span className="font-semibold text-titulo dark:text-slate-100">{etiqueta}:</span>
+    <div className="mt-1 p-2 rounded-lg bg-fila-alterna dark:bg-slate-700 text-titulo dark:text-slate-200">{valor || '—'}</div>
   </div>
 );
-const BORDE = 'border border-slate-200 dark:border-slate-700';
+const BORDE = 'border border-borde dark:border-slate-700';
 
 export function DetalleNutricion({ item, onClose }) {
   const it = item || {};
@@ -82,7 +82,7 @@ export function DetallePsicologia({ item, onClose }) {
         <Dato etiqueta="Sexo">{it.sexo ?? it.Sexo ?? ''}</Dato>
         <Dato etiqueta="Fecha">{formatearFecha(it.fecha_creacion)}</Dato>
       </Rejilla>
-      <hr className="border-slate-200 dark:border-slate-700" />
+      <hr className="border-borde dark:border-slate-700" />
       <Rejilla>
         <Dato etiqueta="Motivo">{it.motivo_consulta ?? ''}</Dato>
         <Dato etiqueta="Tipo de Consulta">{it.tipo_consulta ?? ''}</Dato>
@@ -93,7 +93,7 @@ export function DetallePsicologia({ item, onClose }) {
       <div>
         <span className="font-semibold">KDQOL:</span>
         {kdqol?.id_kdqol != null && (
-          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <div className="text-xs text-texto dark:text-slate-400 mt-1">
             <span className="mr-2">ID KDQOL: {kdqol.id_kdqol ?? '—'}</span>
             <span>Fecha aplicación: {formatearFecha(kdqol.fecha_aplicacion) || '—'}</span>
           </div>
@@ -119,7 +119,7 @@ export function DetallePsicologia({ item, onClose }) {
             <div className="mt-2"><span className="font-semibold">Promedio KDQOL:</span> {promedio != null ? promedio : '—'}</div>
           </div>
         ) : (
-          <div className="mt-1 p-2 rounded bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200">—</div>
+          <div className="mt-1 p-2 rounded-lg bg-fila-alterna dark:bg-slate-700 text-titulo dark:text-slate-200">—</div>
         )}
       </div>
     </VentanaDetalle>
@@ -188,7 +188,7 @@ function TablaParametros({ encabezados, children }) {
     <div className="mt-2 overflow-x-auto">
       <table className={`min-w-full ${BORDE} text-xs`}>
         <thead>
-          <tr className="bg-slate-100 dark:bg-slate-700">
+          <tr className="bg-fila-alterna dark:bg-slate-700">
             {encabezados.map((h) => <th key={h} className="px-2 py-1 text-left">{h}</th>)}
           </tr>
         </thead>
@@ -198,7 +198,7 @@ function TablaParametros({ encabezados, children }) {
   );
 }
 
-const FilaParametro = ({ children }) => <tr className="border-t border-slate-200 dark:border-slate-700">{children}</tr>;
+const FilaParametro = ({ children }) => <tr className="border-t border-borde dark:border-slate-700">{children}</tr>;
 
 // `ultimos`: { loading, error, data } con los últimos parámetros previos del paciente
 export function DetalleLaboratorio({ item, ultimos, onClose }) {
@@ -214,7 +214,7 @@ export function DetalleLaboratorio({ item, ultimos, onClose }) {
         <Dato etiqueta="Sexo">{it.sexo ?? ''}</Dato>
         <Dato etiqueta="Fecha">{formatearFecha(it.fecha_laboratorio || it.fecha)}</Dato>
       </Rejilla>
-      <hr className="border-slate-200 dark:border-slate-700" />
+      <hr className="border-borde dark:border-slate-700" />
       <Rejilla>
         <Dato etiqueta="Periodicidad">{it.periodicidad}</Dato>
         <Dato etiqueta="Examen Realizado">{it.examen_realizado ? 'Sí' : 'No'}</Dato>
@@ -265,7 +265,7 @@ export function DetalleLaboratorio({ item, ultimos, onClose }) {
               ))}
             </TablaParametros>
           ) : (
-            <div className="text-sm text-slate-600 dark:text-slate-300">No hay registros previos.</div>
+            <div className="text-sm text-texto dark:text-slate-300">No hay registros previos.</div>
           )}
         </div>
       </div>
@@ -285,7 +285,7 @@ export function DetalleReferencia({ item, onClose }) {
         <Dato etiqueta="Sexo">{it.sexo || ''}</Dato>
         <Dato etiqueta="Fecha">{formatearFecha(it.fechareferencia)}</Dato>
       </Rejilla>
-      <hr className="border-slate-200 dark:border-slate-700" />
+      <hr className="border-borde dark:border-slate-700" />
       <Rejilla>
         <Dato etiqueta="Motivo Traslado">{it.motivotraslado || ''}</Dato>
         <Dato etiqueta="Especialidad">{it.especialidadreferencia || ''}</Dato>

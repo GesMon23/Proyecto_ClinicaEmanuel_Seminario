@@ -8,12 +8,12 @@ const fmt = (v, decimales = 0) => (v === null || v === undefined || Number.isNaN
   ? '—'
   : Number(v).toLocaleString('es-GT', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }));
 
-const ENTRADA = 'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 '
+const ENTRADA = 'mt-1 block w-full rounded-lg border border-borde-campo bg-white px-3 py-2 text-sm text-titulo '
   + 'focus:outline-none focus:ring-2 focus:ring-green-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
 
 export function Selector({ etiqueta, valor, onCambio, opciones, todos = 'Todos' }) {
   return (
-    <label className="block min-w-[160px] text-sm font-medium text-slate-700 dark:text-slate-200">
+    <label className="block min-w-[160px] text-sm font-medium text-titulo dark:text-slate-200">
       {etiqueta}
       <select value={valor} onChange={(e) => onCambio(e.target.value)} className={ENTRADA}>
         {todos !== null && <option value="">{todos}</option>}
@@ -25,7 +25,7 @@ export function Selector({ etiqueta, valor, onCambio, opciones, todos = 'Todos' 
 
 export function Fecha({ etiqueta, valor, onCambio }) {
   return (
-    <label className="block text-sm font-medium text-slate-700 dark:text-slate-200">
+    <label className="block text-sm font-medium text-titulo dark:text-slate-200">
       {etiqueta}
       <input type="date" value={valor} onChange={(e) => onCambio(e.target.value)} className={ENTRADA} />
     </label>
@@ -40,17 +40,17 @@ export function FilaFiltros({ children }) {
 // Una sección (Pacientes, Nutrición, Psicología). Mientras recarga, el contenido se atenúa sin desaparecer.
 export function Seccion({ titulo, subtitulo, filtros, cargando, error, children }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <section className="rounded-2xl border border-borde bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <header className="mb-4 flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">{titulo}</h2>
+          <h2 className="text-xl font-semibold text-titulo dark:text-slate-50">{titulo}</h2>
           {cargando && <Cargando variante="linea" texto="Actualizando..." />}
         </div>
-        {subtitulo && <p className="text-sm text-slate-600 dark:text-slate-300">{subtitulo}</p>}
+        {subtitulo && <p className="text-sm text-texto dark:text-slate-300">{subtitulo}</p>}
       </header>
       {filtros && <div className="mb-5">{filtros}</div>}
       {error && (
-        <p role="alert" className="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
+        <p role="alert" className="mb-4 rounded-lg border border-peligro/30 bg-peligro-suave px-3 py-2 text-sm text-peligro-oscuro dark:border-red-800 dark:bg-red-950 dark:text-red-300">
           {error}
         </p>
       )}
@@ -68,10 +68,10 @@ export function FilaCifras({ children }) {
 // Cifra destacada: etiqueta, valor y una nota opcional
 export function TarjetaCifra({ etiqueta, valor, decimales = 0, nota }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
-      <p className="text-sm text-slate-600 dark:text-slate-300">{etiqueta}</p>
-      <p className="mt-1 text-3xl font-semibold text-slate-900 dark:text-slate-50">{fmt(valor, decimales)}</p>
-      {nota && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{nota}</p>}
+    <div className="rounded-lg border border-borde bg-fila-alterna p-4 dark:border-slate-700 dark:bg-slate-800/60">
+      <p className="text-sm text-texto dark:text-slate-300">{etiqueta}</p>
+      <p className="mt-1 text-3xl font-semibold text-titulo dark:text-slate-50">{fmt(valor, decimales)}</p>
+      {nota && <p className="mt-1 text-xs text-texto dark:text-slate-400">{nota}</p>}
     </div>
   );
 }
@@ -82,7 +82,7 @@ export function RejillaGraficas({ children }) {
 
 function SinDatos() {
   return (
-    <p className="flex h-24 items-center justify-center rounded-md border border-dashed border-slate-300 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+    <p className="flex h-24 items-center justify-center rounded-lg border border-dashed border-borde-campo text-sm text-texto dark:border-slate-700 dark:text-slate-400">
       Sin datos para estos filtros
     </p>
   );
@@ -93,15 +93,15 @@ function TablaDatos({ datos, etiquetaValor, decimales }) {
   return (
     <table className="w-full text-sm">
       <thead>
-        <tr className="border-b border-slate-200 text-left text-slate-600 dark:border-slate-700 dark:text-slate-300">
+        <tr className="border-b border-borde text-left text-texto dark:border-slate-700 dark:text-slate-300">
           <th className="py-2 font-medium">Categoría</th>
           <th className="py-2 text-right font-medium">{etiquetaValor}</th>
           {!decimales && <th className="py-2 text-right font-medium">%</th>}
         </tr>
       </thead>
-      <tbody className="tabular-nums text-slate-800 dark:text-slate-100">
+      <tbody className="tabular-nums text-titulo dark:text-slate-100">
         {datos.map((d) => (
-          <tr key={d.nombre} className="border-b border-slate-100 last:border-0 dark:border-slate-800">
+          <tr key={d.nombre} className="border-b border-borde last:border-0 dark:border-slate-800">
             <td className="py-1.5">{d.nombre}</td>
             <td className="py-1.5 text-right">{fmt(d.valor ?? d.total, decimales)}</td>
             {!decimales && <td className="py-1.5 text-right">{total ? fmt((100 * d.total) / total, 1) : '—'}</td>}
@@ -130,9 +130,9 @@ function TooltipBarra({ active, payload, etiquetaValor, decimales }) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm shadow-md dark:border-slate-700 dark:bg-slate-800">
-      <p className="text-base font-semibold text-slate-900 dark:text-slate-50">{fmt(d.valor ?? d.total, decimales)}</p>
-      <p className="text-slate-600 dark:text-slate-300">{d.nombre} · {etiquetaValor}</p>
+    <div className="rounded-lg border border-borde bg-white px-3 py-2 text-sm shadow-tarjeta dark:border-slate-700 dark:bg-slate-800">
+      <p className="text-base font-semibold text-titulo dark:text-slate-50">{fmt(d.valor ?? d.total, decimales)}</p>
+      <p className="text-texto dark:text-slate-300">{d.nombre} · {etiquetaValor}</p>
     </div>
   );
 }
@@ -236,11 +236,11 @@ function TooltipPastel({ active, payload, total, etiquetaValor }) {
   if (!active || !payload?.length) return null;
   const d = payload[0].payload;
   return (
-    <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm shadow-md dark:border-slate-700 dark:bg-slate-800">
-      <p className="text-base font-semibold text-slate-900 dark:text-slate-50">
-        {fmt(d.total)} <span className="text-sm font-normal text-slate-600 dark:text-slate-300">({fmt((100 * d.total) / total, 1)}%)</span>
+    <div className="rounded-lg border border-borde bg-white px-3 py-2 text-sm shadow-tarjeta dark:border-slate-700 dark:bg-slate-800">
+      <p className="text-base font-semibold text-titulo dark:text-slate-50">
+        {fmt(d.total)} <span className="text-sm font-normal text-texto dark:text-slate-300">({fmt((100 * d.total) / total, 1)}%)</span>
       </p>
-      <p className="text-slate-600 dark:text-slate-300">{d.nombre} · {etiquetaValor}</p>
+      <p className="text-texto dark:text-slate-300">{d.nombre} · {etiquetaValor}</p>
     </div>
   );
 }
@@ -269,9 +269,9 @@ function GraficaPastel({ datos, etiquetaValor, anillo, clave, orden, ordenNatura
         {segs.map((d) => (
           <li key={d.nombre} className="flex items-center gap-2">
             <span className="h-3 w-3 shrink-0 rounded-sm" style={{ backgroundColor: d.color }} aria-hidden="true" />
-            <span className="min-w-0 flex-1 truncate text-slate-700 dark:text-slate-200" title={d.nombre}>{d.nombre}</span>
-            <span className="tabular-nums font-medium text-slate-900 dark:text-slate-50">{fmt(d.total)}</span>
-            <span className="w-14 text-right tabular-nums text-slate-500 dark:text-slate-400">{fmt((100 * d.total) / total, 1)}%</span>
+            <span className="min-w-0 flex-1 truncate text-titulo dark:text-slate-200" title={d.nombre}>{d.nombre}</span>
+            <span className="tabular-nums font-medium text-titulo dark:text-slate-50">{fmt(d.total)}</span>
+            <span className="w-14 text-right tabular-nums text-texto dark:text-slate-400">{fmt((100 * d.total) / total, 1)}%</span>
           </li>
         ))}
       </ul>
@@ -324,16 +324,16 @@ export function TarjetaGrafica({
   const Grafica = GRAFICAS[tipo] || GraficaBarras;
   const vacia = !datos?.length || datos.every((d) => !(Number(d.valor ?? d.total) > 0));
   return (
-    <figure className={`m-0 rounded-lg border border-slate-200 p-4 dark:border-slate-700 ${ancho ? 'xl:col-span-2' : ''}`}>
+    <figure className={`m-0 rounded-lg border border-borde p-4 dark:border-slate-700 ${ancho ? 'xl:col-span-2' : ''}`}>
       <figcaption className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <p className="font-medium text-slate-900 dark:text-slate-50">{titulo}</p>
-          {nota && <p className="text-xs text-slate-500 dark:text-slate-400">{nota}</p>}
+          <p className="font-medium text-titulo dark:text-slate-50">{titulo}</p>
+          {nota && <p className="text-xs text-texto dark:text-slate-400">{nota}</p>}
         </div>
         {!vacia && (
           <button
             type="button" onClick={() => setTabla((t) => !t)}
-            className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-green-700 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-600 dark:text-green-400 dark:hover:bg-slate-800"
+            className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-green-700 hover:bg-primario-suave focus:outline-none focus:ring-2 focus:ring-green-600 dark:text-green-400 dark:hover:bg-slate-800"
           >
             {tabla ? 'Ver gráfica' : 'Ver tabla'}
           </button>

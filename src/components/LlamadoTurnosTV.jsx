@@ -33,7 +33,7 @@ const LlamadoTurnosTV = () => {
             <div className="flex items-center justify-center h-screen bg-gradient-to-br from-red-50 to-orange-50">
                 <div className="text-center">
                     <AlertTriangle className="h-16 w-16 mx-auto text-red-600 mb-4" />
-                    <div className="text-2xl font-semibold text-red-700">{error}</div>
+                    <div className="text-2xl font-semibold text-peligro-oscuro">{error}</div>
                     <button onClick={recargar} className="mt-6 px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition-colors">
                         Reintentar
                     </button>
@@ -44,13 +44,13 @@ const LlamadoTurnosTV = () => {
 
     return (
         <div className="h-screen w-screen flex flex-col bg-white">
-            <div className="bg-white border-b-2 border-gray-200 px-4 py-2">
+            <div className="bg-white border-b-2 border-borde px-4 py-2">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
                         <img src={logoClinica} alt="Logo" className="h-10 w-auto" />
                         <div>
-                            <h1 className="text-lg font-bold text-gray-800">Sistema de Turnos</h1>
-                            <p className="text-xs text-gray-500">Llamados en Tiempo Real</p>
+                            <h1 className="text-lg font-bold text-titulo">Sistema de Turnos</h1>
+                            <p className="text-xs text-texto">Llamados en Tiempo Real</p>
                         </div>
                     </div>
                     <div className="text-right">
@@ -61,7 +61,7 @@ const LlamadoTurnosTV = () => {
                             <span className={`h-2 w-2 rounded-full ${enVivo ? 'bg-green-500' : 'bg-amber-500 animate-pulse'}`} />
                             {enVivo ? 'En vivo' : 'Reconectando…'}
                         </div>
-                        <div className="text-gray-700 text-xs font-medium">
+                        <div className="text-titulo text-xs font-medium">
                             {ahora.toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                         </div>
                         <div className="text-green-600 text-base font-bold">
@@ -78,7 +78,7 @@ const LlamadoTurnosTV = () => {
                     <button
                         type="button"
                         onClick={habilitarAudio}
-                        className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-3 bg-amber-500 px-6 py-4 text-xl font-bold text-white shadow-2xl hover:bg-amber-600"
+                        className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-3 bg-amber-500 px-6 py-4 text-xl font-bold text-white shadow-flotante hover:bg-amber-600"
                     >
                         <VolumeX className="h-7 w-7" aria-hidden="true" />
                         Toque la pantalla o presione cualquier tecla para activar la voz de los llamados

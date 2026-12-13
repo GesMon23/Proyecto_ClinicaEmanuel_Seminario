@@ -6,44 +6,46 @@ const ID_HOJA = 'dynamic-calendar-colors';
 
 export function aplicarTemaCalendario() {
   const oscuro = document.documentElement.classList.contains('dark');
-  const numeros = oscuro ? '#94a3b8' : '#000000';
+  const numeros = oscuro ? '#cbd5e1' : '#3D4465';
 
   const titulo = document.querySelector('.fc-toolbar-title');
-  if (titulo) titulo.style.color = oscuro ? '#f1f5f9' : '#1e293b';
-  document.querySelectorAll('.fc-daygrid-day-number').forEach((n) => n.style.setProperty('color', numeros, 'important'));
+  if (titulo) titulo.style.color = oscuro ? '#f1f5f9' : '#3D4465';
+  // El día de hoy queda fuera: lleva su cuadro en acento (index.css)
+  document.querySelectorAll('.fc-day:not(.fc-day-today) .fc-daygrid-day-number').forEach((n) => n.style.setProperty('color', numeros, 'important'));
 
   const anterior = document.getElementById(ID_HOJA);
   if (anterior) anterior.remove();
   const hoja = document.createElement('style');
   hoja.id = ID_HOJA;
   hoja.textContent = `
-    .fc-daygrid-day-number,
-    .fc-daygrid-day-top .fc-daygrid-day-number,
-    .fc-daygrid-day-frame .fc-daygrid-day-number {
+    .fc-day:not(.fc-day-today) .fc-daygrid-day-number,
+    .fc-day:not(.fc-day-today) .fc-daygrid-day-top .fc-daygrid-day-number,
+    .fc-day:not(.fc-day-today) .fc-daygrid-day-frame .fc-daygrid-day-number {
       color: ${numeros} !important;
     }
     .fc-highlight {
-      background: ${oscuro ? 'linear-gradient(135deg, #14532d 0%, #166534 100%)' : 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)'} !important;
-      border: 3px solid ${oscuro ? '#22c55e' : '#16a34a'} !important;
+      background: ${oscuro ? 'rgba(84, 140, 47, 0.35)' : '#E4EED9'} !important;
+      border: 2px solid ${oscuro ? '#6AAE45' : '#548C2F'} !important;
       border-radius: 0.5rem !important;
-      box-shadow: 0 0 0 2px ${oscuro ? 'rgba(34, 197, 94, 0.4)' : 'rgba(22, 163, 74, 0.3)'} !important;
+      box-shadow: 0 6px 14px rgba(84, 140, 47, 0.35) !important;
     }
     /* Días disponibles: verde más discreto que el de la selección */
     .fc .fc-daygrid-day.dia-disponible {
-      background-color: ${oscuro ? '#0f2a1d' : '#e6f7ec'} !important;
+      background-color: ${oscuro ? '#19290F' : '#F3F7EF'} !important;
       cursor: pointer;
     }
     .fc .fc-daygrid-day.dia-disponible:hover {
-      background-color: ${oscuro ? '#14532d' : '#d1f0dc'} !important;
+      background-color: ${oscuro ? '#2F4D1C' : '#E4EED9'} !important;
     }
     /* Domingos y días anteriores a hoy: bloqueados */
     .fc .fc-daygrid-day.dia-bloqueado,
     .fc .fc-daygrid-day.dia-bloqueado:hover {
-      background-color: ${oscuro ? '#1e293b' : '#e5e7eb'} !important;
+      background-color: ${oscuro ? '#1e293b' : '#F2F2F2'} !important;
       cursor: not-allowed;
     }
     .fc .fc-daygrid-day.dia-bloqueado .fc-daygrid-day-number {
-      color: ${oscuro ? '#64748b' : '#9ca3af'} !important;
+      color: ${oscuro ? '#64748b' : '#A0A0A0'} !important;
+      text-decoration: line-through;
     }
   `;
   document.head.appendChild(hoja);

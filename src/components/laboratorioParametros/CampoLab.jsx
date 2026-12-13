@@ -3,7 +3,7 @@ import { CAMPO, ETIQUETA } from '@/constants/formularios';
 import { cn } from '@/utils/cn';
 import { PERIODICIDADES } from './parametros';
 
-const Requerido = () => <span className="text-rose-500">*</span>;
+const Requerido = () => <span className="text-red-600">*</span>;
 
 // Campo de texto, textarea o select ('opciones': lista de textos o de { value, label }) con su etiqueta
 export function CampoLab({ etiqueta, requerido, tipo = 'text', opciones, id, className, ...resto }) {

@@ -28,14 +28,14 @@ const WebcamFoto = ({ onCapture, onCancel }) => {
       ref={webcamRef}
       screenshotFormat="image/jpeg"
       videoConstraints={videoConstraints}
-      className="rounded-xl border-4 border-green-800 mb-4 mx-auto"
+      className="rounded-2xl border-4 border-green-800 mb-4 mx-auto"
     />
 
     <div className="flex justify-center gap-3 mt-3 flex-wrap">
       <button
         type="button"
         onClick={handleSwitchCamera}
-        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow transition duration-200"
+        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-tarjeta transition duration-200"
       >
         Cambiar cámara
       </button>
@@ -43,7 +43,7 @@ const WebcamFoto = ({ onCapture, onCancel }) => {
       <button
         type="button"
         onClick={handleCapture}
-        className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-md shadow transition duration-200"
+        className="px-4 py-2 bg-green-700 hover:bg-green-800 text-white font-medium rounded-lg shadow-tarjeta transition duration-200"
       >
         Tomar foto
       </button>
@@ -51,7 +51,7 @@ const WebcamFoto = ({ onCapture, onCancel }) => {
       <button
         type="button"
         onClick={onCancel}
-        className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-md shadow transition duration-200"
+        className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg shadow-tarjeta transition duration-200"
       >
         Cancelar
       </button>

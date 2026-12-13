@@ -47,6 +47,15 @@ export default defineConfig([
       'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
+  // Pruebas e2e (Playwright): corren en Node y algunas funciones se evalúan en el navegador
+  {
+    files: ['e2e/**/*.{js,cjs}'],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
   // Archivos de configuración de la raíz (Vite, Tailwind, PostCSS...)
   {
     files: ['*.{js,cjs}'],

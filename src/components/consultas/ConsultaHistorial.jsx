@@ -6,9 +6,9 @@ import Cargando from '@/components/Cargando';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { imprimirListado } from '../reportes/impresion';
 
-const ENTRADA = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-md px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600';
-const TH = 'px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider';
-const TD = 'px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-200';
+const ENTRADA = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600';
+const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+const TD = 'px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200';
 
 const vacios = (filtros) => Object.fromEntries(filtros.map((f) => [f.nombre, '']));
 
@@ -31,7 +31,7 @@ function Filtro({ def, valores, catalogos, onCambio }) {
   }
   return (
     <div className={`col-span-1 ${def.ancho || 'lg:col-span-2'}`}>
-      <label className="block text-[16px] font-medium text-gray-800 dark:text-white mb-1">{def.etiqueta}</label>
+      <label className="block text-[16px] font-medium text-titulo dark:text-white mb-1">{def.etiqueta}</label>
       {control}
     </div>
   );
@@ -96,8 +96,8 @@ export default function ConsultaHistorial({ consulta }) {
   return (
     <div className="mt-2">
       <div className="flex flex-wrap justify-center items-center gap-6 mb-4">
-        <img src={logoClinica} alt="Logo Clínica" className="h-[120px] max-w-[220px] object-contain rounded-xl shadow-md p-2" />
-        <span className="text-2xl sm:text-3xl font-semibold tracking-wide text-green-800 dark:text-white">{consulta.titulo}</span>
+        <img src={logoClinica} alt="Logo Clínica" className="h-[120px] max-w-[220px] object-contain rounded-2xl shadow-tarjeta p-2" />
+        <span className="text-2xl sm:text-3xl font-semibold text-titulo dark:text-white">{consulta.titulo}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-6 gap-4">
@@ -106,7 +106,7 @@ export default function ConsultaHistorial({ consulta }) {
         ))}
         {consulta.busquedaRapida && (
           <div className="col-span-1 lg:col-span-2">
-            <label className="block text-[16px] font-medium text-gray-800 dark:text-white mb-1">{consulta.busquedaRapida.etiqueta}</label>
+            <label className="block text-[16px] font-medium text-titulo dark:text-white mb-1">{consulta.busquedaRapida.etiqueta}</label>
             <input type="text" value={rapida} onChange={(e) => { setRapida(e.target.value); setPagina(1); }} placeholder={consulta.busquedaRapida.marcador} className={ENTRADA} />
           </div>
         )}
@@ -123,52 +123,52 @@ export default function ConsultaHistorial({ consulta }) {
           </button>
           <button
             type="button" onClick={() => imprimirListado({ ...consulta.listado, columnas: consulta.columnas }, visiblesTodos)} disabled={loading || sinDatos}
-            className={`px-6 py-2 font-semibold rounded-md text-white ${sinDatos ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-700 hover:bg-blue-800'}`}
+            className={`px-6 py-2 font-semibold rounded-lg text-white ${sinDatos ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-700 hover:bg-blue-800'}`}
           >
             Descargar PDF
           </button>
         </div>
       </div>
 
-      {error && <div className="mt-4 text-red-700 bg-red-100 border border-red-400 px-4 py-2 rounded text-lg">{error}</div>}
+      {error && <div className="mt-4 text-peligro-oscuro bg-red-100 border border-red-400 px-4 py-2 rounded-lg text-lg">{error}</div>}
 
       <div className="mt-6">
         <div className="flex items-center justify-end gap-2 mb-3">
-          <label className="text-sm text-gray-700 dark:text-gray-300">Filas por página:</label>
+          <label className="text-sm text-titulo dark:text-gray-300">Filas por página:</label>
           <select
             value={filasPorPagina}
             onChange={(e) => { setFilasPorPagina(parseInt(e.target.value, 10) || 10); setPagina(1); }}
-            className="px-2 py-1 border border-gray-300 dark:border-slate-600 rounded-md dark:bg-slate-800 dark:text-white"
+            className="px-2 py-1 border border-borde-campo dark:border-slate-600 rounded-lg dark:bg-slate-800 dark:text-white"
           >
             {[5, 10, 15, 20].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-lg">
+        <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
           <div className="overflow-x-auto">
             {loading ? (
               <Cargando texto="Cargando registros..." />
             ) : (
-              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-slate-700">
+              <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
+                <thead className="bg-fila-alterna dark:bg-slate-700">
                   <tr>
                     <th scope="col" className={TH}>#</th>
                     {consulta.columnas.map((c) => <th key={c.titulo} scope="col" className={TH}>{c.titulo}</th>)}
                     <th scope="col" className={TH}>Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-gray-700">
+                <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
                   {sinDatos ? (
                     <tr>
-                      <td colSpan={consulta.columnas.length + 2} className="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">{consulta.vacio}</td>
+                      <td colSpan={consulta.columnas.length + 2} className="px-6 py-4 text-center text-sm text-texto dark:text-gray-400">{consulta.vacio}</td>
                     </tr>
                   ) : (
                     visibles.map((r, i) => (
-                      <tr key={consulta.clave(r, inicio + i)} className="hover:bg-gray-50 dark:hover:bg-slate-700">
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{inicio + i + 1}</td>
+                      <tr key={consulta.clave(r, inicio + i)} className="hover:bg-fila-alterna dark:hover:bg-slate-700">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400">{inicio + i + 1}</td>
                         {consulta.columnas.map((c) => <td key={c.titulo} className={TD}>{(c.celda || c.valor)(r)}</td>)}
                         <td className="px-6 py-4 whitespace-nowrap text-sm">
-                          <button type="button" onClick={() => setDetalle(r)} className="px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-sm">Ver detalle</button>
+                          <button type="button" onClick={() => setDetalle(r)} className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm">Ver detalle</button>
                         </td>
                       </tr>
                     ))
