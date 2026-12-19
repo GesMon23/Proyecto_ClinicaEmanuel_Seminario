@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import api, { descargarArchivo } from '@/config/api';
 import CustomModal from '@/components/CustomModal';
 import Paginador from '@/components/Paginador';
@@ -10,8 +10,9 @@ import { cn } from '@/utils/cn';
 import { FILTROS } from './definiciones';
 import { imprimirDetalle, imprimirListado } from './impresion';
 
+import TablaDesplazable from '@/components/TablaDesplazable';
 const ENTRADA = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 shadow-sm dark:bg-slate-800 dark:text-white dark:border-slate-600';
-const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+const TH = 'whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 const TD = 'px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200';
 const CATALOGOS_VACIOS = { estados: [], jornadas: [], accesos: [], departamentos: [], sexos: [] };
 
@@ -132,7 +133,7 @@ export default function ReporteTabular({ reporte }) {
   return (
     <>
       <CustomModal {...modal} />
-      <div className="w-full px-4 py-6">
+      <div className="w-full px-0 py-2 sm:px-4 sm:py-6">
         <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta mb-6">
           <div className="px-6 py-4 border-b border-borde dark:border-slate-700">
             <div className="flex flex-wrap justify-center items-center gap-6">
@@ -186,7 +187,7 @@ export default function ReporteTabular({ reporte }) {
         </div>
 
         <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-          <div className="overflow-x-auto">
+          <TablaDesplazable>
             <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
               <thead className="bg-fila-alterna dark:bg-slate-700">
                 <tr>
@@ -217,14 +218,14 @@ export default function ReporteTabular({ reporte }) {
                 )}
               </tbody>
             </table>
-          </div>
+          </TablaDesplazable>
         </div>
 
         {detalle && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div className="bg-white dark:bg-slate-800 rounded-lg shadow-flotante max-w-3xl w-full mx-4">
               <div className="p-6">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">{reporte.detalle.titulo}</h3>
                   <button onClick={() => setDetalle(null)} className="text-texto-tenue hover:text-texto dark:hover:text-gray-300">×</button>
                 </div>

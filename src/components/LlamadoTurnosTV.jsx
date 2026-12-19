@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, VolumeX } from 'lucide-react';
 import Cargando from '@/components/Cargando';
-import logoClinica from "@/assets/logoClinica1Min.png";
+import logoClinica from "@/assets/logoClinica1Min.webp";
 import TarjetaClinicaTV from './llamadoTV/TarjetaClinicaTV';
 import { useLlamadosTV } from './llamadoTV/useLlamadosTV';
 

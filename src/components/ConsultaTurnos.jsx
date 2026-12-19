@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import api from '../config/api';
 import { Table, Form, Row, Col, Button, Card } from 'react-bootstrap';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { PAG_ACTUAL, PAG_CAPSULA, PAG_FLECHA, PAG_OTRA } from '@/constants/paginacion';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { formatearFecha } from '@/utils/fechas';
 import { CargandoFila } from '@/components/Cargando';
 
+import TablaDesplazable from '@/components/TablaDesplazable';
 const ConsultaTurnos = () => {
     const [turnos, setTurnos] = useState([]);
     const [filtros, setFiltros] = useState({ numeroafiliacion: '', fechaDesde: '', fechaHasta: '', clinica: '', estado: '' });
@@ -106,7 +107,7 @@ const ConsultaTurnos = () => {
             </div>
 
             {/* Filters Card */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-4 sm:p-6">
                 <h2 className="text-xl font-semibold text-titulo dark:text-slate-200 mb-4">
                     Filtros de Búsqueda
                 </h2>
@@ -193,7 +194,7 @@ const ConsultaTurnos = () => {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <button
                             type="submit"
                             className={BOTON_PRINCIPAL}
@@ -215,12 +216,12 @@ const ConsultaTurnos = () => {
             </div>
 
             {/* Results Card */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6">
-                <div className="flex items-center justify-between mb-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-4 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <h2 className="text-xl font-semibold text-titulo dark:text-slate-200">
                         Resultados
                     </h2>
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-4">
                         {turnos.length > 0 && (
                             <span className="text-sm text-texto dark:text-gray-400">
                                 {turnos.length} turno{turnos.length !== 1 ? 's' : ''} encontrado{turnos.length !== 1 ? 's' : ''}
@@ -243,17 +244,17 @@ const ConsultaTurnos = () => {
                 </div>
 
                 <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-                <div className="overflow-x-auto">
+                <TablaDesplazable>
                     <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
                         <thead className="bg-fila-alterna dark:bg-slate-700">
                             <tr>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">#</th>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Código</th>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Número Afiliación</th>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Paciente</th>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Fecha</th>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Clínica</th>
-                                <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Estado</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">#</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Código</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Número Afiliación</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Paciente</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Fecha</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Clínica</th>
+                                <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Estado</th>
                             </tr>
                         </thead>
                         <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
@@ -294,7 +295,7 @@ const ConsultaTurnos = () => {
                             )}
                         </tbody>
                     </table>
-                </div>
+                </TablaDesplazable>
                 </div>
 
                 {/* Paginación */}

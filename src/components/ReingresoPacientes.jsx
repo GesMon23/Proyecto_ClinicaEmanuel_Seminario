@@ -104,7 +104,7 @@ const ReingresoPacientes = (props) => {
         loading={loading}
       />
 
-      <div className="w-full px-4 md:px-8">
+      <div className="w-full px-0 sm:px-4 md:px-8">
         {resultados.map((p) => {
           const key = claveDe(p);
           const f = formsById[key] || FORM_VACIO;

@@ -54,6 +54,8 @@ export default {
       fontFamily: {
         sans: ['Poppins', ...defaultTheme.fontFamily.sans],
       },
+      // Solo se cargan los grosores 400, 500 y 600 de Poppins (src/main.jsx): bold y extrabold usan el 600
+      fontWeight: { bold: '600', extrabold: '600' },
       colors: {
         green: verde,
         red: rojo,

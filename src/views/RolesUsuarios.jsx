@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import api from '@/config/api';
 import { BOTON_PRINCIPAL } from '@/constants/botones';
 
@@ -111,10 +111,10 @@ const RolesUsuarios = () => {
   }, []);
 
   return (
-    <div className="w-full px-4 md:px-8">
+    <div className="w-full px-0 sm:px-4 md:px-8">
       <div className="w-full">
         <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
-          <div className="p-6 min-w-[280px]">
+          <div className="p-3 sm:p-6 min-w-0">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
               <div className="flex items-center justify-center gap-6 flex-wrap">

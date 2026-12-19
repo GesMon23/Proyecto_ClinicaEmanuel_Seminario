@@ -44,9 +44,9 @@ export default function NavegacionPestanas({ activa, onCambiar }) {
                 onClick={() => onCambiar(tab)}
                 className={seleccionada ? PESTANA_ACTIVA : PESTANA_INACTIVA}
               >
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex min-w-0 items-center gap-2">
                   <Icono pestana={tab} activa={seleccionada} />
-                  <span>{tab}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{tab}</span>
                 </span>
               </button>
             );

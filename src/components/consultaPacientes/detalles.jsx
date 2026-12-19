@@ -9,6 +9,7 @@ import { useDetalleLaboratorio } from './useDetalleLaboratorio';
 import IndicadorIMC from '../IndicadorIMC';
 import Cargando from '../Cargando';
 
+import TablaDesplazable from '@/components/TablaDesplazable';
 // El color del texto se fija aquí: sin él se heredaba el color oscuro de Bootstrap y en modo oscuro las etiquetas
 // y los datos quedaban casi invisibles sobre el fondo de la ventana
 function VentanaDetalle({ titulo, onClose, onPdf, children }) {
@@ -16,13 +17,13 @@ function VentanaDetalle({ titulo, onClose, onPdf, children }) {
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div role="dialog" aria-modal="true" aria-label={titulo} className="bg-white dark:bg-slate-800 rounded-lg shadow-flotante max-w-2xl w-full max-h-[90vh] overflow-y-auto text-titulo dark:text-slate-200">
         <div className="p-6">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 className="text-lg font-semibold text-green-700 dark:text-green-300">{titulo}</h3>
             <button onClick={onClose} aria-label="Cerrar" className="text-2xl leading-none text-texto-tenue hover:text-texto dark:hover:text-gray-200">×</button>
           </div>
           <div className="space-y-4 text-sm">
             {children}
-            <div className="flex justify-end gap-3">
+            <div className="flex flex-wrap justify-end gap-3">
               <button onClick={onPdf} className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">Descargar PDF</button>
               <button onClick={onClose} className="px-4 py-2 rounded-lg bg-green-700 hover:bg-green-800 text-white">Cerrar</button>
             </div>
@@ -99,7 +100,7 @@ export function DetallePsicologia({ item, onClose }) {
           </div>
         )}
         {filas.length > 0 ? (
-          <div className="mt-1 overflow-x-auto">
+          <TablaDesplazable className="mt-1">
             <table className="min-w-full text-sm">
               <thead>
                 <tr>
@@ -117,7 +118,7 @@ export function DetallePsicologia({ item, onClose }) {
               </tbody>
             </table>
             <div className="mt-2"><span className="font-semibold">Promedio KDQOL:</span> {promedio != null ? promedio : '—'}</div>
-          </div>
+          </TablaDesplazable>
         ) : (
           <div className="mt-1 p-2 rounded-lg bg-fila-alterna dark:bg-slate-700 text-titulo dark:text-slate-200">—</div>
         )}
@@ -185,7 +186,7 @@ const pretty = (s) => String(s).replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toU
 
 function TablaParametros({ encabezados, children }) {
   return (
-    <div className="mt-2 overflow-x-auto">
+    <TablaDesplazable className="mt-2">
       <table className={`min-w-full ${BORDE} text-xs`}>
         <thead>
           <tr className="bg-fila-alterna dark:bg-slate-700">
@@ -194,7 +195,7 @@ function TablaParametros({ encabezados, children }) {
         </thead>
         <tbody>{children}</tbody>
       </table>
-    </div>
+    </TablaDesplazable>
   );
 }
 

@@ -119,7 +119,7 @@ const ActualizacionPacientes = () => {
       {paciente && (
         <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 overflow-hidden">
           <div className="p-6">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 className="text-xl font-bold text-titulo dark:text-white">Información del Paciente</h2>
               <div className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${editando ? 'bg-orange-500' : 'bg-green-500'}`} />

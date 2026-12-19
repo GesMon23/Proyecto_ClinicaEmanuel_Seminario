@@ -325,15 +325,15 @@ export function TarjetaGrafica({
   const vacia = !datos?.length || datos.every((d) => !(Number(d.valor ?? d.total) > 0));
   return (
     <figure className={`m-0 rounded-lg border border-borde p-4 dark:border-slate-700 ${ancho ? 'xl:col-span-2' : ''}`}>
-      <figcaption className="mb-3 flex items-start justify-between gap-3">
-        <div>
-          <p className="font-medium text-titulo dark:text-slate-50">{titulo}</p>
+      <figcaption className="mb-3 flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-titulo [overflow-wrap:anywhere] dark:text-slate-50">{titulo}</p>
           {nota && <p className="text-xs text-texto dark:text-slate-400">{nota}</p>}
         </div>
         {!vacia && (
           <button
             type="button" onClick={() => setTabla((t) => !t)}
-            className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-green-700 hover:bg-primario-suave focus:outline-none focus:ring-2 focus:ring-green-600 dark:text-green-400 dark:hover:bg-slate-800"
+            className="min-h-[44px] shrink-0 rounded-lg px-3 py-1 text-xs font-medium text-green-700 hover:bg-primario-suave focus:outline-none focus:ring-2 focus:ring-green-600 dark:text-green-400 dark:hover:bg-slate-800"
           >
             {tabla ? 'Ver gráfica' : 'Ver tabla'}
           </button>

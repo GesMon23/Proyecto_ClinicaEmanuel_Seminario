@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import api from "../config/api";
-import logoClinica from "@/assets/logoClinica2.png";
+import logoClinica from "@/assets/logoClinica2.webp";
 import CustomModal from '@/components/CustomModal';
 import { BOTON_PRINCIPAL } from '@/constants/botones';
 import { cn } from '@/utils/cn';
@@ -186,7 +186,7 @@ const GestionTurno = () => {
   const puedeModificar = (turno) => clinicas.some((c) => c.descripcion === turno.nombre_clinica);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-0 sm:p-6 space-y-6">
       <CustomModal
         show={modal.show}
         onClose={handleCloseModal}
@@ -197,9 +197,11 @@ const GestionTurno = () => {
         confirmText="Sí, cancelar"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Formulario y calendario lado a lado solo desde 1024 px: en celular horizontal o tablet los dos quedaban
+          apretados (el calendario no cabía); por debajo van uno sobre otro */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Izquierda: formulario + tabla */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-4 sm:p-6">
           <div className="text-center mb-4">
             <img src={logoClinica} alt="Logo clínica" className="mx-auto h-20" />
             <h1 className="text-2xl sm:text-3xl font-semibold text-titulo dark:text-white">Creación de Turnos</h1>

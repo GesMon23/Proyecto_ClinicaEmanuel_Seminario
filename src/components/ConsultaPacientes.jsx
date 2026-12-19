@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card } from 'react-bootstrap';
 import Footer from '@/layouts/footer';
 import CustomModal from '@/components/CustomModal';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import avatarDefault from '@/assets/default-avatar.png';
 import api from '../config/api';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
@@ -19,7 +19,9 @@ const CLASE_INPUT = `text-base md:text-lg px-4 py-2 w-56 rounded-lg border borde
     focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent
     dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400 transition`;
 const CLASE_ACCION = 'bg-green-700 hover:bg-green-800 disabled:bg-gray-400 disabled:cursor-not-allowed text-white text-base font-semibold py-2 px-5 rounded-lg transition-colors dark:bg-green-600 dark:hover:bg-green-700 dark:disabled:bg-gray-600';
-const CLASE_BADGE = 'inline-flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-lg bg-white/80 dark:bg-slate-900/50 border border-green-200 dark:border-slate-700 text-green-700 dark:text-white';
+// El valor puede ser largo (FISTULA ARTERIOVENOSA, un DPI): la etiqueta y el valor se acomodan en dos líneas si no
+// caben, sin salirse de la caja ni encimarse con la de al lado
+const CLASE_BADGE = 'flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm font-medium px-3 py-2 rounded-lg bg-white/80 dark:bg-slate-900/50 border border-green-200 dark:border-slate-700 text-green-700 dark:text-white';
 
 // Listas de cada pestaña; se cargan por separado y una que falle no impide mostrar las demás
 const SIN_DATOS = { historial: [], referencias: [], nutricion: [], psicologia: [], formularios: [], turnos: [], faltistas: [], laboratorios: [] };
@@ -256,7 +258,7 @@ const ConsultaPacientes = () => {
                                             }}
                                             className={CLASE_INPUT}
                                         />
-                                        <div className="flex gap-4">
+                                        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
                                             <button
                                                 className={BOTON_PRINCIPAL}
                                                 type="submit"
@@ -280,22 +282,24 @@ const ConsultaPacientes = () => {
                             {paciente && (
                                 <section className="w-full my-10">
                                     <div className="w-full rounded-2xl border border-borde dark:border-gray-700 bg-gradient-to-br from-white to-green-50/60 dark:from-slate-800 dark:to-slate-800/60 shadow-flotante p-6 md:p-8">
-                                        <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-                                            <div className="w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border-4 border-green-700/70 shadow-flotante flex items-center justify-center flex-shrink-0">
+                                        {/* Foto al lado de los datos solo con espacio (desde 1024 px); antes, la foto arriba */}
+                                        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8">
+                                            <div className="w-48 h-48 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border-4 border-green-700/70 shadow-flotante flex items-center justify-center flex-shrink-0">
                                                 {fotoCargando ? (
                                                     <Cargando variante="linea" texto="Cargando foto..." />
                                                 ) : (
                                                     <FotoPaciente rutas={rutasFoto} alternativa={avatarDefault} className="w-full h-full object-cover" />
                                                 )}
                                             </div>
-                                            <div className="flex-1 flex flex-col gap-4 w-full">
-                                                <h2 className="m-0 font-extrabold text-2xl sm:text-3xl md:text-4xl text-green-800 dark:text-green-300 tracking-tight">
+                                            <div className="flex-1 flex flex-col gap-4 w-full min-w-0">
+                                                <h2 className="m-0 font-extrabold text-2xl sm:text-3xl md:text-4xl text-green-800 dark:text-green-300 tracking-tight [overflow-wrap:anywhere]">
                                                     {nombreCompleto}
                                                 </h2>
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3">
                                                     {datosClave.map(([etiqueta, valor]) => (
                                                         <span key={etiqueta} className={CLASE_BADGE}>
-                                                            <strong className="text-green-700 dark:text-white">{etiqueta}:</strong> {valor}
+                                                            <strong className="text-green-700 dark:text-white">{etiqueta}:</strong>
+                                                            <span className="min-w-0 [overflow-wrap:anywhere]">{valor}</span>
                                                         </span>
                                                     ))}
                                                 </div>

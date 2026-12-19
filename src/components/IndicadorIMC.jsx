@@ -50,7 +50,7 @@ export default function IndicadorIMC({ imc, vacio = 'Ingrese altura y peso para 
                 className={`w-full rounded-lg transition-all ${activa ? 'h-4 ring-2 ring-offset-2 ring-slate-700 dark:ring-slate-200 dark:ring-offset-slate-800' : 'h-2.5'}`}
                 style={{ backgroundColor: c.color, opacity: categoria && !activa ? 0.35 : 1 }}
               />
-              <span className={`mt-2 text-[10px] sm:text-xs leading-tight ${activa ? 'font-bold text-titulo dark:text-slate-100' : 'text-texto dark:text-slate-400'}`}>
+              <span className={`mt-2 text-[10px] sm:text-xs leading-tight hyphens-auto [overflow-wrap:anywhere] ${activa ? 'font-bold text-titulo dark:text-slate-100' : 'text-texto dark:text-slate-400'}`}>
                 {c.nombre}
               </span>
               <span className={`text-[10px] sm:text-xs ${activa ? 'font-semibold text-titulo dark:text-slate-200' : 'text-texto-tenue dark:text-slate-500'}`}>

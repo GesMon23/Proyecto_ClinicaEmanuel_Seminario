@@ -18,8 +18,8 @@ function GestionReportes() {
   const Contenido = CONTENIDO[activa];
 
   return (
-    <div className="w-full px-4 py-6">
-      <div className="pt-6 w-full bg-white dark:bg-slate-900 rounded-lg shadow-flotante p-6">
+    <div className="w-full px-0 py-2 sm:px-4 sm:py-6">
+      <div className="pt-6 w-full bg-white dark:bg-slate-900 rounded-lg shadow-flotante p-3 sm:p-6">
         <BarraPestanas pestanas={visibles} activa={activa} onCambio={setActiva} />
         <div>{Contenido && <Contenido />}</div>
       </div>

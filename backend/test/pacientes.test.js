@@ -54,8 +54,8 @@ test('calcularEdad: cumpleaños ya pasado o pendiente este año', () => {
 });
 
 test('fotos: valida la imagen antes de escribir nada', () => {
-  assert.throws(() => fotos.guardarFotoActualizacion('X1', ''), (e) => e instanceof HttpError && e.status === 400);
-  assert.throws(() => fotos.guardarFotoActualizacion('X1', 'data:text/plain;base64,AAAA'), (e) => e instanceof HttpError && e.status === 400);
+  assert.throws(() => fotos.prepararFotoActualizacion('X1', ''), (e) => e instanceof HttpError && e.status === 400);
+  assert.throws(() => fotos.prepararFotoActualizacion('X1', 'data:text/plain;base64,AAAA'), (e) => e instanceof HttpError && e.status === 400);
   assert.equal(fotos.existeFoto('NO-EXISTE-XYZ'), false);
   assert.equal(fotos.rutaFotoPorId('NO-EXISTE-XYZ'), null);
 });

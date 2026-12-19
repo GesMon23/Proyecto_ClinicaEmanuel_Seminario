@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import Cargando from '@/components/Cargando';
-import logoClinica from "@/assets/logoClinica2.png";
+import logoClinica from "@/assets/logoClinica2.webp";
 import CustomModal from '@/components/CustomModal';
 import Toast from '@/components/Toast';
 import { useAviso } from '@/hooks/useAviso';
@@ -47,7 +47,7 @@ const LlamadoTurnos = () => {
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-slate-600 to-transparent mt-4" />
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-4 sm:p-6">
                 {t.clinicas.length === 0 && (
                     <p role="status" className="text-center text-texto dark:text-slate-300 py-6">
                         No tienes clínicas asignadas para el llamado de turnos. Pide a un administrador que te asigne alguna.

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card } from 'react-bootstrap';
 import api from '../config/api';
-import logoClinica from "@/assets/logoClinica2.png"
+import logoClinica from "@/assets/logoClinica2.webp"
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { IconoCargando } from '@/components/Cargando';
 
@@ -164,7 +164,7 @@ const RegistroReferencias = () => {
 
 
   return (
-    <div className="w-full px-4 md:px-8 mt-4">
+    <div className="w-full px-0 sm:px-4 md:px-8 mt-4">
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta w-full">
         <div className="p-6">
           {/* Encabezado */}
@@ -330,7 +330,7 @@ const RegistroReferencias = () => {
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                 <div className="bg-white dark:bg-slate-800 rounded-lg shadow-flotante max-w-md w-full mx-4">
                   <div className="p-6">
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                       <h3 className={`text-lg font-semibold ${
                         modal.type === 'success' ? 'text-green-600 dark:text-green-400' :
                         modal.type === 'error' ? 'text-red-600 dark:text-red-400' :

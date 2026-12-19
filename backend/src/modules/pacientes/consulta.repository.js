@@ -30,8 +30,14 @@ async function pacientePorDpi(dpi) {
   return filas[0] || null;
 }
 
+// Datos del carné (consulta.service.js, generarCarnet): solo las columnas que se imprimen y la foto
 async function filaPaciente(noAfiliacion) {
-  const r = await pool.query('SELECT * FROM tbl_pacientes WHERE no_afiliacion = $1', [noAfiliacion]);
+  const r = await pool.query(
+    `SELECT no_afiliacion, dpi, primer_nombre, segundo_nombre, otros_nombres, primer_apellido, segundo_apellido,
+            apellido_casada, direccion, fecha_nacimiento, fecha_ingreso, sexo, url_foto
+       FROM public.tbl_pacientes WHERE no_afiliacion = $1`,
+    [noAfiliacion],
+  );
   return r.rows[0] || null;
 }
 

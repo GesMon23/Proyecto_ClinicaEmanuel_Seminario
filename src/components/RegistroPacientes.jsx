@@ -1,6 +1,6 @@
 // RegistroPacientes.jsx
 import React, { useEffect, useState } from "react";
-import logoClinica from "@/assets/logoClinica2.png";
+import logoClinica from "@/assets/logoClinica2.webp";
 import api from "../config/api";
 import WebcamFoto from "@/components/WebcamFoto.jsx";
 import CustomModal from '@/components/CustomModal';
@@ -87,7 +87,7 @@ const RegistroPacientes = () => {
         type={aviso.type}
       />
 
-      <div className="w-full px-4 py-6 md:px-8">
+      <div className="w-full px-0 py-2 sm:px-4 sm:py-6 md:px-8">
         <div className="w-full">
           <div className="rounded-lg bg-white shadow-tarjeta dark:bg-slate-900">
             <div className="p-6">
@@ -195,7 +195,7 @@ const RegistroPacientes = () => {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-center gap-5 md:col-span-2">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-5 md:col-span-2">
                     <button
                       type="submit"
                       disabled={loading}

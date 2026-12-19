@@ -2,8 +2,9 @@ import React from 'react';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { usePaginacion } from './usePaginacion';
 import { PAG_FLECHA } from '@/constants/paginacion';
+import TablaDesplazable from '@/components/TablaDesplazable';
 
-const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+const TH = 'whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 const TD = 'px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200';
 
 // Tabla con buscador, filas por página y paginación (el patrón de todas las pestañas de la ficha).
@@ -18,8 +19,9 @@ export default function TablaPaginada({
   return (
     <div id={`panel-${id}`} role="tabpanel" className="w-full mb-8">
       <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between mb-3">
+        {/* Ancho completo en el celular (antes se salía de la tarjeta) y 44 px de alto para el dedo */}
         <input
-          className="border border-borde-campo rounded-lg px-3 py-1 text-sm dark:bg-slate-900 dark:text-gray-200"
+          className="min-h-[44px] w-full min-w-0 border border-borde-campo rounded-lg px-3 py-2 text-sm sm:w-72 dark:border-slate-600 dark:bg-slate-900 dark:text-gray-200"
           placeholder={marcador}
           value={p.busqueda}
           onChange={(e) => p.setBusqueda(e.target.value)}
@@ -27,7 +29,7 @@ export default function TablaPaginada({
         <div className="flex items-center gap-2">
           <span className="text-sm dark:text-gray-300">Filas por página:</span>
           <select
-            className="border border-borde-campo rounded-lg px-2 py-1 text-sm dark:bg-slate-900 dark:text-gray-200"
+            className="min-h-[44px] border border-borde-campo rounded-lg px-2 py-1 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-gray-200"
             value={p.tamano}
             onChange={(e) => p.setTamano(parseInt(e.target.value) || 10)}
           >
@@ -35,8 +37,10 @@ export default function TablaPaginada({
           </select>
         </div>
       </div>
-      <div
-        className="rounded-2xl border border-borde dark:border-gray-700 bg-white dark:bg-slate-800 shadow-sm overflow-x-auto md:overflow-hidden"
+      {/* Se desplaza a lo ancho en todos los tamaños: antes, desde 768 px se cortaba sin poder ver las últimas columnas */}
+      <TablaDesplazable
+        etiqueta="Historial"
+        className="rounded-2xl border border-borde dark:border-gray-700 bg-white dark:bg-slate-800 shadow-sm"
         style={altoMax ? { maxHeight: altoMax, overflowY: 'auto' } : undefined}
       >
         <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
@@ -61,7 +65,7 @@ export default function TablaPaginada({
             )}
           </tbody>
         </table>
-      </div>
+      </TablaDesplazable>
       <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
         <span className="text-sm text-texto dark:text-gray-300">Página {p.pagina} de {p.totalPaginas}</span>
         <div className="flex items-center gap-1 rounded-xl bg-[#EFEFEF] p-1.5 dark:bg-slate-800">

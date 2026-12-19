@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import React, { useDeferredValue, useEffect, useState } from 'react';
+import logoClinica from '@/assets/logoClinica2.webp';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { CAMPO } from '@/constants/formularios';
 import { cn } from '@/utils/cn';
@@ -70,7 +70,8 @@ export default function ClinicasUsuarios() {
     }
   };
 
-  const visibles = filtrarUsuarios(usuarios, busqueda);
+  // El filtrado va con el valor diferido: el campo de búsqueda responde al instante
+  const visibles = filtrarUsuarios(usuarios, useDeferredValue(busqueda));
 
   return (
     <div className="w-full">
@@ -109,7 +110,7 @@ export default function ClinicasUsuarios() {
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
           />
-          {cargando && <Cargando texto="Cargando usuarios..." />}
+          {cargando && <Cargando variante="lista" texto="Cargando usuarios..." />}
           {!cargando && visibles.length === 0 && (
             <p className="text-sm text-texto dark:text-slate-400">
               {usuarios.length === 0 ? 'Ningún usuario activo tiene las pestañas Llamado o Crear.' : 'Ningún usuario coincide con la búsqueda.'}

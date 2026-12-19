@@ -3,6 +3,7 @@ const express = require('express');
 const fs = require('fs');
 const repo = require('./consulta.repository');
 const service = require('./consulta.service');
+const fotos = require('./fotos');
 const { wrap } = require('../../shared/http');
 
 const router = express.Router();
@@ -70,15 +71,14 @@ router.get('/check-photo/:id', wrap(
 ));
 
 router.get('/foto/:id', wrap(
-  async (req, res) => res.sendFile(await service.rutaFotoParaServir(req.params.id)),
+  async (req, res) => res.sendFile(await service.rutaFotoParaServir(req.params.id), fotos.opcionesEnvio),
   (err) => { console.error('Error en GET /foto/:id', err); return [500, { error: 'Error interno al servir la foto' }]; }
 ));
 
 // Pantalla de TV (sin sesión): solo la foto del paciente que está en atención
 router.get('/turnos-tv/foto/:noafiliacion', wrap(
   async (req, res) => {
-    res.set('Cache-Control', 'no-store');
-    res.sendFile(await service.rutaFotoEnAtencion(req.params.noafiliacion));
+    res.sendFile(await service.rutaFotoEnAtencion(req.params.noafiliacion), fotos.opcionesEnvio);
   },
   (err) => { console.error('Error en GET /turnos-tv/foto/:noafiliacion', err); return [500, { error: 'Error interno al servir la foto' }]; }
 ));
