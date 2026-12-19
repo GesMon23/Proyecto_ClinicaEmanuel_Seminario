@@ -1,5 +1,5 @@
-import logoClinica from "@/assets/logoClinica2.png"
-import Background from "@/assets/backgroundLogin.png"
+import logoClinica from "@/assets/logoClinica2.webp"
+import Background from "@/assets/backgroundLogin.webp"
 import { useAuth } from "@/contexts/auth-context"
 
 const DashboardPage = () => {
@@ -23,9 +23,9 @@ const DashboardPage = () => {
             }}
         >
             <div className="absolute inset-0 bg-white/75 dark:bg-slate-900/60" />
-            <div className="relative z-0 flex flex-col items-center text-center p-6">
-                <img src={logoClinica} alt="Clínica Renal Emanuel" className="logo-transparente w-[28rem] max-w-[85vw] h-auto mb-8 select-none" />
-                <h1 className="text-3xl md:text-5xl font-extrabold uppercase text-green-800 dark:text-green-700 tracking-wide">
+            <div className="relative z-0 flex w-full min-w-0 flex-col items-center text-center p-4 sm:p-6">
+                <img src={logoClinica} alt="Clínica Renal Emanuel" className="logo-transparente w-[28rem] max-w-full h-auto mb-8 select-none" />
+                <h1 className="max-w-full text-2xl sm:text-3xl md:text-5xl font-extrabold uppercase text-green-800 dark:text-green-700 tracking-wide [overflow-wrap:anywhere]">
                     BIENVENIDO {displayName}
                 </h1>
             </div>

@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
 import CustomModal from '@/components/CustomModal.jsx';
-import logoClinica from "@/assets/logoClinica2.png";
+import logoClinica from "@/assets/logoClinica2.webp";
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from "@/constants/botones";
 import { useAviso } from "@/hooks/useAviso";
 import { cn } from "@/utils/cn";
 import CampoGestion from "./pacientes/CampoGestion";
+import TablaDesplazable from '@/components/TablaDesplazable';
 import {
   FORM_VACIO, MAX_PACIENTES, armarMasivo, cargarJornadas, guardarMasivo, prepararFila, problemaDelFormulario,
 } from "./registroFormularios/formularios";
 
-const TH = "px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300";
+const TH = "whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300";
 const TD = "px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200";
 const BLOQUEO_DIGITOS = ["-", "+", "e", "E", ".", ","];
 
@@ -72,7 +73,7 @@ const RegistroFormularios = () => {
     <>
       <CustomModal {...modal} />
 
-      <div className="w-full px-4 md:px-8 py-6">
+      <div className="w-full px-0 sm:px-4 md:px-8 py-6">
         <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta">
           <div className="p-6">
             <div className="w-full text-center mb-6">
@@ -117,7 +118,7 @@ const RegistroFormularios = () => {
               </div>
 
               <div className="w-full mt-4 bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-                <div className="overflow-x-auto">
+                <TablaDesplazable>
                   <table className="min-w-[720px] w-full divide-y divide-borde dark:divide-gray-700">
                     <thead className="bg-fila-alterna dark:bg-slate-700">
                       <tr>
@@ -151,7 +152,7 @@ const RegistroFormularios = () => {
                       )}
                     </tbody>
                   </table>
-                </div>
+                </TablaDesplazable>
               </div>
             </div>
 

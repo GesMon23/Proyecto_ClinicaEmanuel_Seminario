@@ -49,16 +49,16 @@ async function login({ usuario, password } = {}) {
   // El empleado asociado debe seguir activo
   if (!(await repo.empleadoActivo(user.id_usuario))) throw new HttpError(401, { error: 'Credenciales inválidas' });
 
-  const roles = await repo.nombresDeRoles(user.id_usuario);
-  const { permisos } = await repo.accesoDeUsuario(user.id_usuario);
+  // Lecturas independientes, cada una en su propia conexión del pool: van a la vez
+  const [roles, { permisos }, mustChangePassword] = await Promise.all([
+    repo.nombresDeRoles(user.id_usuario),
+    repo.accesoDeUsuario(user.id_usuario),
+    repo.debeCambiarPassword(user.id_usuario).catch(() => false), // la marca es opcional: no bloquea el ingreso
+  ]);
   intentos.limpiar(usuario);
 
   // Los permisos no van en el token: el backend los lee en cada petición, así un cambio aplica sin volver a entrar
   const token = jwt.sign({ sub: user.id_usuario, nombre_usuario: user.nombre_usuario, roles }, jwtSecret(), { expiresIn: '8h' });
-  let mustChangePassword = false;
-  try {
-    mustChangePassword = await repo.debeCambiarPassword(user.id_usuario);
-  } catch { /* la marca es opcional: no bloquea el ingreso */ }
   return { token, user: { id_usuario: user.id_usuario, nombre_usuario: user.nombre_usuario, roles, permisos }, mustChangePassword };
 }
 
@@ -66,9 +66,13 @@ async function perfil(sub) {
   if (!sub) throw new HttpError(401, { error: 'No autorizado' });
   const user = await repo.usuarioAutenticado(sub);
   if (!user || !user.estado) throw new HttpError(401, { error: 'No autorizado' });
-  if (!(await repo.empleadoActivo(user.id_usuario))) throw new HttpError(403, { error: 'Credenciales inválidas' });
-  const roles = await repo.nombresDeRoles(user.id_usuario);
-  const { permisos } = await repo.accesoDeUsuario(user.id_usuario);
+  // Se pide en cada carga de página: las tres lecturas van a la vez (cada una en su propia conexión del pool)
+  const [empleadoActivo, roles, { permisos }] = await Promise.all([
+    repo.empleadoActivo(user.id_usuario),
+    repo.nombresDeRoles(user.id_usuario),
+    repo.accesoDeUsuario(user.id_usuario),
+  ]);
+  if (!empleadoActivo) throw new HttpError(403, { error: 'Credenciales inválidas' });
   return { id_usuario: user.id_usuario, nombre_usuario: user.nombre_usuario, roles, permisos };
 }
 

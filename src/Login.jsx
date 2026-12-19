@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import logoClinica from "@/assets/logoClinica2.png"
-import Background from "@/assets/backgroundLogin.png";
+import logoClinica from "@/assets/logoClinica2.webp"
+import Background from "@/assets/backgroundLogin.webp";
 import { useNavigate } from "react-router-dom";
 import api from '@/config/api';
 import { BOTON_PRINCIPAL } from '@/constants/botones';

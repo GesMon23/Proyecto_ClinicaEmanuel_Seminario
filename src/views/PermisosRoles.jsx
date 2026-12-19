@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import { useAuth } from '@/contexts/auth-context';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { CAMPO, ETIQUETA } from '@/constants/formularios';
@@ -105,9 +105,9 @@ export default function PermisosRoles() {
   };
 
   return (
-    <div className="w-full px-4 md:px-8">
+    <div className="w-full px-0 sm:px-4 md:px-8">
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
-        <div className="p-6 min-w-[280px]">
+        <div className="p-3 sm:p-6 min-w-0">
           <div className="w-full text-center mb-6">
             <div className="flex items-center justify-center gap-6 flex-wrap">
               <img src={logoClinica} alt="Logo Clínica" className="h-[160px] max-w-[260px] object-contain bg-white rounded-2xl shadow-tarjeta p-2 dark:bg-slate-800" />
@@ -136,7 +136,7 @@ export default function PermisosRoles() {
             {/* Roles */}
             <div className="flex flex-col gap-2">
               <button type="button" className={cn(BOTON_PRINCIPAL, 'w-full')} onClick={() => elegir(NUEVO)}>+ Nuevo rol</button>
-              {cargando && <Cargando texto="Cargando roles..." />}
+              {cargando && <Cargando variante="lista" texto="Cargando roles..." />}
               {roles.map((r) => (
                 <button
                   key={r.id_rol}

@@ -15,6 +15,15 @@ export default defineConfig({
     port: 3000,
     proxy,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // React y el router en su propio archivo: cambian poco, así el navegador los conserva entre despliegues y
+        // solo vuelve a bajar el código del sistema
+        manualChunks: { react: ['react', 'react-dom', 'react-router-dom'] },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

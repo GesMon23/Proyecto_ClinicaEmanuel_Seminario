@@ -98,6 +98,29 @@ aplicada. Mediqu es una plantilla comercial: se toma como referencia, sin copiar
 - **Reportes:** Excel, impresión, PDF del paciente y carné usan la misma paleta (encabezados `#467526`, texto
   `#3D4465`, bordes `#D7DAE3`, cebra `#F2F2F2`). Si cambia un color de la guía, revisar también esos archivos.
 
+## Rendimiento
+
+- **Base:** los índices de las búsquedas comunes están en la migración 013. Una tabla hija nueva que se busque por
+  su padre lleva su índice en la misma migración que la crea (PostgreSQL no indexa las llaves foráneas).
+- **Consultas:** nada de una consulta por fila (`for ... await`): una sola con `= ANY($1)` o `unnest`. Las lecturas
+  independientes van con `Promise.all` **solo** si cada una usa su propia conexión (`pool.query` o su propio
+  `withTransaction`), nunca sobre el mismo cliente `c` de una transacción. Sin `SELECT *` sobre tablas cuando se
+  usan pocas columnas.
+- **Peticiones lentas:** `config/peticionesLentas.js` registra `[lenta] MÉTODO /ruta 200 ms` desde
+  `PETICION_LENTA_MS` (1000). OpenTelemetry (`config/telemetria.js`) solo se activa con
+  `OTEL_EXPORTER_OTLP_ENDPOINT` y exporta solo las trazas lentas. Una ruta SSE nueva se agrega a `RUTAS_LARGAS`.
+- **Servidor web:** gzip en nginx y zstd/gzip en Caddy, **nunca** sobre los eventos de la TV
+  (`/api/turnos/llamado-sse`). Un archivo nuevo de `public/` se agrega a la `location` con caché de un día.
+- **Frontend:**
+  - Poppins va desde el sitio (`@fontsource/poppins`, grosores 400/500/600; `font-bold` = 600), sin Google Fonts;
+  - la pantalla inicial está en `index.html` (`#arranque`) y `public/tema.js` aplica el tema antes de dibujar;
+  - las imágenes de la interfaz van en WebP. Los PNG quedan para jsPDF, la impresión y el carné (PDFKit no lee
+    WebP; por eso las fotos de pacientes siguen en JPG/PNG);
+  - `api.get` reutiliza un GET igual que siga en vuelo;
+  - los filtros en memoria usan `useDeferredValue`;
+  - `Cargando variante="lista"` es el esqueleto de los listados.
+- **Prueba:** `e2e/red-lenta.spec.js` (3G y procesador 4× más lento; nada pedido a otros sitios).
+
 ## Pruebas
 
 - **Backend (`backend/test/`):** de integración contra PostgreSQL. Cada prueba corre en una transacción que se

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import api from '@/config/api';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import { BOTON_PRINCIPAL } from '@/constants/botones';
 import { CAMPO, ETIQUETA } from '@/constants/formularios';
 

@@ -11,6 +11,7 @@
     "e2e": "node e2e/preparar-base.cjs && playwright test"
   },
   "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
     "@fullcalendar/core": "^6.1.18",
     "@fullcalendar/daygrid": "^6.1.18",
     "@fullcalendar/interaction": "^6.1.18",

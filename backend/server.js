@@ -1,4 +1,6 @@
 require('dotenv').config({ quiet: true });
+// Antes que express y pg: la instrumentación los envuelve al cargarse (solo si OTEL_EXPORTER_OTLP_ENDPOINT está definido)
+require('./src/config/telemetria').iniciarTelemetria();
 const { jwtSecret } = require('./src/shared/auth');
 jwtSecret(); // sin JWT_SECRET no se arranca (la BD se valida al cargar db/pool.js)
 if (!require('./src/utils/mailer').correoConfigurado()) {

@@ -136,16 +136,25 @@ const insertarHistorialReingreso = (d, actor) =>
     'cur_reingreso_insert'));
 
 // ---- Formularios ----
-// Datos de estado de cada paciente (un cursor por paciente dentro de la misma transacción)
-const pacientesPorAfiliacion = (afiliaciones) =>
-  withTransaction(async (c) => {
-    const filas = [];
-    for (let i = 0; i < afiliaciones.length; i++) {
-      const r = await fetchCursor(c, 'public.sp_paciente_por_afiliacion', [afiliaciones[i]], `cur_pac_form_estado_${i}`);
-      filas.push(r[0] || null);
-    }
-    return filas;
-  });
+// Estado de cada paciente y la causa de su último egreso, en el orden de `afiliaciones` (null si no existe).
+// Una sola consulta para todos, en lugar de un cursor por paciente; mismos campos que sp_paciente_por_afiliacion.
+async function pacientesPorAfiliacion(afiliaciones) {
+  const { rows } = await pool.query(
+    `SELECT p.no_afiliacion, p.id_estado, es.descripcion AS estado_descripcion,
+            eg.id_causa_egreso AS id_causa, ce.descripcion AS causaegreso_descripcion
+       FROM public.tbl_pacientes p
+       LEFT JOIN public.tbl_estados_paciente es ON es.id_estado = p.id_estado
+       LEFT JOIN LATERAL (
+         SELECT e.id_causa_egreso FROM public.tbl_egresos e WHERE e.no_afiliacion = p.no_afiliacion
+          ORDER BY e.fecha_creacion DESC NULLS LAST LIMIT 1
+       ) eg ON true
+       LEFT JOIN public.tbl_causa_egreso ce ON ce.id_causa = eg.id_causa_egreso
+      WHERE p.no_afiliacion = ANY($1::text[])`,
+    [afiliaciones],
+  );
+  const porAfiliacion = new Map(rows.map((f) => [f.no_afiliacion, f]));
+  return afiliaciones.map((af) => porAfiliacion.get(af) || null);
+}
 
 const registrarFormularios = (pacientesJson, actor) =>
   runWithUser(actor, (c) => callProcedure(c, 'sp_registro_formularios', [pacientesJson, actor]));

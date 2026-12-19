@@ -8,7 +8,7 @@ import { navbarLinks } from "@/constants";
 import { tieneAlguno } from "@/constants/permisos";
 import { BOTON_PRINCIPAL } from "@/constants/botones";
 import PropTypes from "prop-types";
-import logoClinica from "@/assets/logo64.png";
+import logoClinica from "@/assets/logo64.webp";
 
 import { CAMPO, ETIQUETA } from "@/constants/formularios";
 export const Header = ({ collapsed, setCollapsed }) => {
@@ -99,9 +99,10 @@ export const Header = ({ collapsed, setCollapsed }) => {
 
     return (
         <header className="sticky top-0 z-10 flex h-[75px] items-center justify-between gap-x-2 border-b border-transparent bg-green-600 px-3 transition-colors sm:gap-x-3 sm:px-4 md:px-8 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex min-w-0 items-center gap-x-2 sm:gap-x-3">
-                {/* En el celular el menú se oculta completo: el ícono de la clínica queda siempre a la vista aquí */}
-                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-md bg-[#262626] md:hidden dark:bg-slate-950 dark:ring-1 dark:ring-slate-700">
+            {/* El grupo izquierdo se encoge (el buscador primero) para no meterse debajo del bloque del usuario */}
+            <div className="flex min-w-0 flex-1 items-center gap-x-2 sm:gap-x-3">
+                {/* Por debajo de 1024 px el menú se oculta completo: el ícono de la clínica queda siempre a la vista aquí */}
+                <span className="flex size-10 flex-shrink-0 items-center justify-center rounded-md bg-[#262626] lg:hidden dark:bg-slate-950 dark:ring-1 dark:ring-slate-700">
                     <img width="28" height="28" src={logoClinica} alt="Clínica Emanuel" className="h-7 w-7 object-contain" />
                 </span>
                 <button
@@ -123,7 +124,7 @@ export const Header = ({ collapsed, setCollapsed }) => {
                         name="search"
                         id="search"
                         placeholder="Buscar opciones..."
-                        className="w-full appearance-none border-0 bg-transparent text-white shadow-none outline-0 placeholder:text-white/70 focus:outline-none focus:ring-0 dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-400"
+                        className="w-full min-w-0 appearance-none border-0 bg-transparent text-white shadow-none outline-0 placeholder:text-white/70 focus:outline-none focus:ring-0 dark:bg-transparent dark:text-slate-100 dark:placeholder:text-slate-400"
                         value={query}
                         onChange={onSearchChange}
                         onFocus={() => { if (results.length) setOpenSearch(true); }}
@@ -180,7 +181,8 @@ export const Header = ({ collapsed, setCollapsed }) => {
                     <div className="flex items-center justify-center flex-shrink-0 rounded-full bg-white text-green-700 size-10 dark:bg-green-700 dark:text-white">
                         <UserIcon size={18} />
                     </div>
-                    <div className="hidden max-w-[220px] text-right leading-tight sm:block">
+                    {/* El nombre solo cabe junto a los demás controles en pantallas anchas; en las demás queda el ícono */}
+                    <div className="hidden max-w-[220px] text-right leading-tight lg:block">
                         <div className="truncate text-white font-semibold dark:text-slate-100" title={username}>
                             {String(username || "").toUpperCase()}
                         </div>
@@ -192,7 +194,7 @@ export const Header = ({ collapsed, setCollapsed }) => {
                     </div>
                 </div>
                 {/* Divisor vertical */}
-                <div className="mx-1 hidden h-6 w-px bg-white/30 sm:block dark:bg-slate-700" />
+                <div className="mx-1 hidden h-6 w-px bg-white/30 lg:block dark:bg-slate-700" />
                 {/* Botones de opciones */}
                 <button
                     className="btn-ghost size-10"

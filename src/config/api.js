@@ -9,6 +9,21 @@ const api = axios.create({
   },
 });
 
+// Un GET igual a otro que todavía no termina (misma ruta y parámetros) recibe la misma respuesta en lugar de repetir
+// la petición: pasa cuando dos partes de la pantalla piden lo mismo a la vez (el usuario en el layout y en la vista,
+// la consulta periódica de turnos mientras la pantalla carga). Las descargas y las que se pueden cancelar van aparte.
+const enVuelo = new Map();
+const getOriginal = api.get.bind(api);
+api.get = (url, config = {}) => {
+  if (config.responseType || config.signal) return getOriginal(url, config);
+  const clave = `${url}?${JSON.stringify(config.params ?? {})}`;
+  const pendiente = enVuelo.get(clave);
+  if (pendiente) return pendiente;
+  const peticion = getOriginal(url, config).finally(() => enVuelo.delete(clave));
+  enVuelo.set(clave, peticion);
+  return peticion;
+};
+
 // Encabezado de sesión para las llamadas que no pasan por axios (fetch de PDF, QR, fotos...)
 export function encabezadoSesion() {
   const token = localStorage.getItem('token');

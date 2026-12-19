@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import api from '../config/api';
-import logoClinica from "@/assets/logoClinica2.png";
+import logoClinica from "@/assets/logoClinica2.webp";
 import CustomModal from '@/components/CustomModal';
 import { BOTON_PRINCIPAL } from '@/constants/botones';
 import { CAMPO, ETIQUETA } from '@/constants/formularios';
 import { CargandoFila, IconoCargando } from '@/components/Cargando';
 
+import TablaDesplazable from '@/components/TablaDesplazable';
 const normalizar = (v) =>
     String(v ?? '')
         .normalize('NFD')
@@ -114,7 +115,7 @@ const AsignarTurno = () => {
         }
     };
 
-    const thClass = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+    const thClass = 'whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 
     return (
         <div className="w-full">
@@ -202,7 +203,7 @@ const AsignarTurno = () => {
                 <hr className="w-full border-borde-campo dark:border-gray-600 mb-6" />
 
                 <div className="w-full bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-                    <div className="overflow-x-auto">
+                    <TablaDesplazable>
                         <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
                             <thead className="bg-fila-alterna dark:bg-slate-700">
                                 <tr>
@@ -255,7 +256,7 @@ const AsignarTurno = () => {
                                 )}
                             </tbody>
                         </table>
-                    </div>
+                    </TablaDesplazable>
                 </div>
             </div>
         </div>

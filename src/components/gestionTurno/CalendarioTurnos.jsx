@@ -50,9 +50,9 @@ export default function CalendarioTurnos({ habilitado, eventos, onSeleccionar, o
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-6 border border-borde dark:border-slate-700">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta p-3 sm:p-6 border border-borde dark:border-slate-700">
       <div className="mb-6">
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <h3 className="text-xl font-semibold text-titulo dark:text-slate-50 mb-2">Calendario de Turnos</h3>
           <div className={`px-3 py-1 rounded-full text-xs font-medium ${habilitado
             ? 'bg-exito-suave text-exito-oscuro dark:bg-green-900/30 dark:text-green-400'
@@ -70,7 +70,7 @@ export default function CalendarioTurnos({ habilitado, eventos, onSeleccionar, o
         </div>
       </div>
 
-      <div className="calendar-wrapper bg-white dark:bg-slate-800 rounded-2xl p-4 border border-borde dark:border-slate-600">
+      <div className="calendar-wrapper bg-white dark:bg-slate-800 rounded-2xl p-1 sm:p-4 border border-borde dark:border-slate-600">
         <FullCalendar
           {...CONFIGURACION}
           plugins={[dayGridPlugin, interactionPlugin]}

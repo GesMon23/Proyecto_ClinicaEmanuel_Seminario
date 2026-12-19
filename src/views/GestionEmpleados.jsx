@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import api from '@/config/api';
 import { BOTON_PRINCIPAL } from '@/constants/botones';
 import { PAG_ACTUAL, PAG_CAPSULA, PAG_FLECHA, PAG_OTRA } from '@/constants/paginacion';
@@ -7,6 +7,7 @@ import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 import { CAMPO, ETIQUETA } from '@/constants/formularios';
 import { CargandoFila } from '@/components/Cargando';
+import TablaDesplazable from '@/components/TablaDesplazable';
 const GestionEmpleados = () => {
   const [empleados, setEmpleados] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -130,10 +131,10 @@ const GestionEmpleados = () => {
   };
 
   return (
-    <div className="w-full px-4 md:px-8">
+    <div className="w-full px-0 sm:px-4 md:px-8">
       <div className="w-full">
         <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
-          <div className="p-6 min-w-[280px]">
+          <div className="p-3 sm:p-6 min-w-0">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
               <div className="flex items-center justify-center gap-6 flex-wrap">
@@ -170,17 +171,17 @@ const GestionEmpleados = () => {
 
             {/* Tabla */}
             <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-            <div className="overflow-x-auto">
+            <TablaDesplazable>
               <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
                 <thead className="bg-fila-alterna dark:bg-slate-700">
                   <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">ID</th>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">DPI</th>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Nombre</th>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Teléfono</th>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Email</th>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Estado</th>
-                    <th scope="col" className="px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Acciones</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">ID</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">DPI</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Nombre</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Teléfono</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Email</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Estado</th>
+                    <th scope="col" className="whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300">Acciones</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white dark:bg-slate-800 divide-y divide-borde dark:divide-gray-700">
@@ -235,7 +236,7 @@ const GestionEmpleados = () => {
                   )}
                 </tbody>
               </table>
-            </div>
+            </TablaDesplazable>
             </div>
             {/* Paginación (estilo ConsultaNutricion) */}
             {totalPaginas > 1 && (

@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 
 const initialState = {
@@ -36,13 +36,14 @@ export function ThemeProvider({
     root.classList.add(theme)
   }, [theme])
  
-  const value = {
+  // Valor estable: quien lee el tema solo se vuelve a dibujar cuando el tema cambia
+  const value = useMemo(() => ({
     theme,
-    setTheme: (theme) => {
-      localStorage.setItem(storageKey, theme)
-      setTheme(theme)
+    setTheme: (nuevo) => {
+      localStorage.setItem(storageKey, nuevo)
+      setTheme(nuevo)
     },
-  }
+  }), [theme, storageKey])
  
   return (
     <ThemeProviderContext.Provider {...props} value={value}>

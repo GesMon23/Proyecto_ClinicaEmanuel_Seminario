@@ -1,17 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="logoClinica1Min.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
-    <link rel="shortcut icon" href="logoClinicaMin.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="/logoClinica1Min.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+    <link rel="shortcut icon" href="/logoClinicaMin.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
     <title>Clinica Renal Emanuel</title>
+    <script src="/tema.js"></script>
+    <!-- Pantalla inicial que ya viene en el HTML: se ve en cuanto llega la página, antes de descargar y ejecutar el
+         JavaScript (con una red lenta pueden ser varios segundos). React la reemplaza al arrancar. -->
+    <style>
+      #arranque { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+        background: #E5E5E5; color: #3D4465; font: 600 20px system-ui, sans-serif; }
+      .dark #arranque { background: #020617; color: #e2e8f0; }
+      #arranque img { width: 72px; height: 72px; }
+      #arranque .oscuro, .dark #arranque .claro { display: none; }
+      .dark #arranque .oscuro { display: block; }
+      #arranque span { width: 40px; height: 4px; border-radius: 2px; background: #548C2F; opacity: .35; }
+      @media (prefers-reduced-motion: no-preference) { #arranque span { animation: latido 1s ease-in-out infinite alternate; } }
+      @keyframes latido { to { opacity: .8; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="arranque" role="status"><img class="claro" src="/logoClinica1Min.svg" alt="" /><img class="oscuro" src="/logoClinicaMin.svg" alt="" />Clínica Renal Emanuel<span></span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

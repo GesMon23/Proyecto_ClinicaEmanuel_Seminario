@@ -1,5 +1,5 @@
 import React from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { cn } from '@/utils/cn';
 import { IconoCargando } from '@/components/Cargando';
@@ -10,7 +10,7 @@ const CLASE_INPUT = 'w-full text-lg px-4 py-2 border border-borde-campo rounded-
 //   busqueda: { noafiliacion, dpi }  ·  onCambiar(nuevaBusqueda)  ·  children: contenido extra dentro del formulario
 export default function BuscadorPacientes({ titulo, busqueda, onCambiar, onBuscar, onLimpiar, loading, children }) {
   return (
-    <div className="w-full px-4 md:px-8 py-6">
+    <div className="w-full px-0 sm:px-4 md:px-8 py-6">
       <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta">
         <div className="p-6">
           <form onSubmit={onBuscar} className="mb-6">
@@ -55,7 +55,7 @@ export default function BuscadorPacientes({ titulo, busqueda, onCambiar, onBusca
               </div>
             </div>
 
-            <div className="flex justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
               <button
                 type="submit"
                 disabled={loading}

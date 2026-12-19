@@ -33,7 +33,7 @@ actualizacion.get('/Afoto/:id', (req, res) => {
   const id = String(req.params.id || '').trim();
   if (!id) return res.status(400).json({ error: 'id requerido' });
   const ruta = fotos.rutaFotoPorId(id);
-  if (ruta && fs.existsSync(ruta)) return res.sendFile(ruta);
+  if (ruta && fs.existsSync(ruta)) return res.sendFile(ruta, fotos.opcionesEnvio);
   return res.status(404).json({ error: 'foto_no_encontrada' });
 });
 

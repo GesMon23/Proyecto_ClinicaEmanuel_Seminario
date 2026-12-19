@@ -10,7 +10,7 @@ export const PESTANA_FILA =
   'grid w-full grid-cols-2 gap-2 md:flex md:items-end md:gap-1 md:overflow-x-auto md:[scrollbar-width:thin]';
 
 const PESTANA =
-  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-3 py-2 text-center text-sm font-medium '
+  'inline-flex min-h-[44px] items-center justify-center gap-2 min-w-0 rounded-lg border px-2 py-2 text-center text-sm font-medium '
   + 'leading-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 '
   + 'md:min-h-[48px] md:flex-shrink-0 md:rounded-none md:rounded-t-lg md:border-0 md:border-b-[3px] md:px-4 '
   + 'md:text-base md:whitespace-nowrap';

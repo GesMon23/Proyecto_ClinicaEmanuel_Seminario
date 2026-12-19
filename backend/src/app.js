@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const { opcionesCors } = require('./config/cors');
 const { crearControlDeAcceso } = require('./config/acceso');
+const { registrarPeticionesLentas } = require('./config/peticionesLentas');
 
 const auth = require('./modules/auth');
 const consultas = require('./modules/consultas');
@@ -15,7 +16,7 @@ const registros = require('./modules/registros');
 const reportes = require('./modules/reportes');
 const turnos = require('./modules/turnos');
 const usuarios = require('./modules/usuarios');
-const { FOTOS_DIR } = require('./modules/pacientes/fotos');
+const { FOTOS_DIR, opcionesEstaticas } = require('./modules/pacientes/fotos');
 const { pool } = require('./shared/database');
 
 // Para Docker y el monitoreo: 200 si el proceso responde y la BD acepta consultas, 503 si no
@@ -32,6 +33,8 @@ async function salud(_req, res) {
 function crearApp(opciones = {}) {
   const app = express();
   app.get(['/health', '/api/health'], salud);
+  // Toda petición que pase de PETICION_LENTA_MS deja una línea [lenta] en el log (la salud queda fuera)
+  app.use(registrarPeticionesLentas());
   // Un origen no permitido recibe 403 (sin pasar por el manejador de errores ni ensuciar el log)
   const politicaCors = cors(opcionesCors);
   app.use((req, res, next) => politicaCors(req, res, (err) => (err ? res.status(403).json({ error: 'Origen no permitido' }) : next())));
@@ -49,8 +52,9 @@ function crearApp(opciones = {}) {
   app.use(llamados.router);
 
   enRaizYApi(consultas.laboratorios, turnos.router, reportes.pacientes, reportes.fallecidos, estadisticas.router);
-  app.use('/fotos', express.static(FOTOS_DIR));
-  app.use('/api/fotos', express.static(FOTOS_DIR));
+  // Fotos de pacientes: con sesión y permiso (config/permisos.js) y sin guardarse en ninguna caché
+  app.use('/fotos', express.static(FOTOS_DIR, opcionesEstaticas));
+  app.use('/api/fotos', express.static(FOTOS_DIR, opcionesEstaticas));
 
   enRaizYApi(auth.router, pacientes.formularios, usuarios.router);
   enPrefijos(['/api/psicologia', '/psicologia'], registros.psicologia, consultas.psicologia);

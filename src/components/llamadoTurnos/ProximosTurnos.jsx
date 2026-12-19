@@ -1,7 +1,8 @@
 import React from 'react';
 import { formatearFecha } from '@/utils/fechas';
 
-const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+import TablaDesplazable from '@/components/TablaDesplazable';
+const TH = 'whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 const TD = 'px-6 py-4 whitespace-nowrap text-sm text-texto dark:text-gray-400';
 
 export default function ProximosTurnos({ clinica, turnos }) {
@@ -9,7 +10,7 @@ export default function ProximosTurnos({ clinica, turnos }) {
     <div className="mb-6">
       <h4 className="text-xl font-semibold mb-4 text-titulo dark:text-white">Próximos Turnos - {clinica}</h4>
       <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-        <div className="overflow-x-auto">
+        <TablaDesplazable>
           <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
             <thead className="bg-fila-alterna dark:bg-slate-700">
               <tr>
@@ -33,7 +34,7 @@ export default function ProximosTurnos({ clinica, turnos }) {
               )}
             </tbody>
           </table>
-        </div>
+        </TablaDesplazable>
       </div>
     </div>
   );

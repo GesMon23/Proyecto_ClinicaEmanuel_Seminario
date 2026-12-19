@@ -30,10 +30,8 @@ async function existePorNoAfiliacion(noAfiliacion) {
 // Registra al paciente (y, en la base, genera sus turnos de Hemodiálisis según período y jornada)
 async function registrarPaciente(b, actor) {
   const noaf = String(b.noafiliacion || b.noAfiliacion || '').trim();
-  let archivoFoto = null;
-  if (noaf && (b.photo || b.imagenBase64)) {
-    archivoFoto = fotos.guardarFotoRegistro(noaf, b.photo || b.imagenBase64);
-  }
+  // La foto se valida aquí, pero el archivo se escribe solo después de registrar al paciente (abajo)
+  const foto = noaf && (b.photo || b.imagenBase64) ? fotos.prepararFotoRegistro(noaf, b.photo || b.imagenBase64) : null;
   const fnac = b.fechaNacimiento || b.fechanacimiento || null;
 
   const filas = await repo.insertarPaciente([
@@ -57,12 +55,23 @@ async function registrarPaciente(b, actor) {
     nz(b.numeroFormulario),
     b.idJornada ? Number(b.idJornada) : null,
     b.sesionesAutorizadasMes ? Number(b.sesionesAutorizadasMes) : null,
-    archivoFoto,
+    foto ? foto.nombre : null,
     null, // usuario_creacion heredado (el SP usa p_user_name)
     nz(b.fechainicioperiodo),
     nz(b.fechafinperiodo),
     String(actor),
   ], actor);
+
+  // El paciente ya quedó registrado: recién ahora se escribe su foto. Si el registro falló (p. ej. la afiliación ya
+  // existía), no se llega aquí y la foto del otro paciente queda intacta. Si escribirla falla, el paciente queda
+  // sin foto (url_foto apunta a un archivo que no existe y se trata como "sin foto").
+  if (foto) {
+    try {
+      foto.guardar();
+    } catch (err) {
+      console.warn('[fotos] No se pudo guardar la foto del registro:', err.message);
+    }
+  }
 
   return {
     ok: true,
@@ -161,7 +170,10 @@ async function actualizarPaciente(noAfiliacion, datos, actor) {
 }
 
 async function subirFoto(noAfiliacion, imagenBase64, actor) {
-  const nombre = fotos.guardarFotoActualizacion(noAfiliacion, imagenBase64);
+  // Primero se valida la imagen y que el paciente exista; solo entonces se escribe (no quedan fotos sin paciente)
+  const foto = fotos.prepararFotoActualizacion(noAfiliacion, imagenBase64);
+  if (!(await repo.existeNoAfiliacion(String(noAfiliacion).trim()))) throw new HttpError(404, { detail: 'Paciente no encontrado.' });
+  const nombre = foto.guardar();
   await repo.actualizarFoto(noAfiliacion, nombre, actor);
   return { success: true, url: nombre };
 }

@@ -1,13 +1,14 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import React, { useCallback, useDeferredValue, useEffect, useState } from 'react';
+import logoClinica from '@/assets/logoClinica2.webp';
 import api from '@/config/api';
 import Paginador from '@/components/Paginador';
 import Cargando from '@/components/Cargando';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 import { imprimirListado } from '../reportes/impresion';
 
+import TablaDesplazable from '@/components/TablaDesplazable';
 const ENTRADA = 'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 w-full border rounded-lg px-4 py-2 dark:bg-slate-800 dark:text-white dark:border-slate-600';
-const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+const TH = 'whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 const TD = 'px-6 py-4 whitespace-nowrap text-sm text-titulo dark:text-gray-200';
 
 const vacios = (filtros) => Object.fromEntries(filtros.map((f) => [f.nombre, '']));
@@ -84,8 +85,10 @@ export default function ConsultaHistorial({ consulta }) {
     setPagina(1);
   };
 
-  const visiblesTodos = consulta.busquedaRapida && rapida
-    ? registros.filter((r) => consulta.busquedaRapida.valor(r).some((v) => String(v ?? '').toLowerCase().includes(rapida.toLowerCase())))
+  // El filtro rápido va con el valor diferido: el campo responde al instante aunque haya muchos registros
+  const rapidaDiferida = useDeferredValue(rapida);
+  const visiblesTodos = consulta.busquedaRapida && rapidaDiferida
+    ? registros.filter((r) => consulta.busquedaRapida.valor(r).some((v) => String(v ?? '').toLowerCase().includes(rapidaDiferida.toLowerCase())))
     : registros;
   const totalPaginas = Math.max(1, Math.ceil(visiblesTodos.length / filasPorPagina));
   const inicio = (pagina - 1) * filasPorPagina;
@@ -111,7 +114,7 @@ export default function ConsultaHistorial({ consulta }) {
           </div>
         )}
 
-        <div className="flex items-end gap-3 col-span-1 lg:col-span-2">
+        <div className="flex flex-wrap items-end gap-3 col-span-1 lg:col-span-2">
           <button
             type="button" onClick={() => consultar(valores)} disabled={loading}
             className={BOTON_PRINCIPAL}
@@ -145,9 +148,9 @@ export default function ConsultaHistorial({ consulta }) {
         </div>
 
         <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-          <div className="overflow-x-auto">
+          <TablaDesplazable>
             {loading ? (
-              <Cargando texto="Cargando registros..." />
+              <Cargando variante="lista" texto="Cargando registros..." />
             ) : (
               <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
                 <thead className="bg-fila-alterna dark:bg-slate-700">
@@ -176,7 +179,7 @@ export default function ConsultaHistorial({ consulta }) {
                 </tbody>
               </table>
             )}
-          </div>
+          </TablaDesplazable>
         </div>
         <Paginador pagina={pagina} total={totalPaginas} onCambiar={setPagina} className="mt-6" />
       </div>

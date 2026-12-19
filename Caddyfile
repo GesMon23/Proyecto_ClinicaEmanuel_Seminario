@@ -11,7 +11,8 @@
 	}
 
 	handle {
-		encode gzip
+		# zstd para los navegadores que lo aceptan (Caddy no trae Brotli) y gzip para el resto
+		encode zstd gzip
 		reverse_proxy frontend:80
 	}
 }

@@ -1,15 +1,15 @@
 import React from "react";
 import { Card } from "react-bootstrap";
 import LaboratorioParametros from "../components/LaboratorioParametros";
-import logoClinica from "@/assets/logoClinica2.png"
+import logoClinica from "@/assets/logoClinica2.webp"
 
 function RegistroLaboratorios() {
   return (
-    <div className="w-full px-4 md:px-8 py-6">
+    <div className="w-full px-0 sm:px-4 md:px-8 py-6">
       <div className="w-full mb-10">
         <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-flotante border border-borde dark:border-slate-700 overflow-hidden w-full">
 
-          <div className="p-6 min-w-[280px]">
+          <div className="p-3 sm:p-6 min-w-0">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
               <div className="flex items-center justify-center gap-6 flex-wrap">

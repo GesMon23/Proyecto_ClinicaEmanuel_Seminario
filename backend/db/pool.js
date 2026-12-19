@@ -21,6 +21,8 @@ const pool = new Pool({
   port: process.env.PGPORT ? Number(process.env.PGPORT) : 5432,
   max: process.env.PGPOOL_MAX ? Number(process.env.PGPOOL_MAX) : 10,
   idleTimeoutMillis: 30000,
+  // Si todas las conexiones están ocupadas, una petición espera turno hasta 10 s y luego falla, en lugar de colgarse
+  connectionTimeoutMillis: 10000,
   ssl,
 });
 

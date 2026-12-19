@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import logoClinica from '@/assets/logoClinica2.png';
+import logoClinica from '@/assets/logoClinica2.webp';
 import api from '@/config/api';
 import { BOTON_LIMPIAR, BOTON_PRINCIPAL } from '@/constants/botones';
 
@@ -193,10 +193,10 @@ const CreacionUsuarios = () => {
   };
 
   return (
-    <div className="w-full px-4 md:px-8">
+    <div className="w-full px-0 sm:px-4 md:px-8">
       <div className="w-full">
         <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-tarjeta mt-8 w-full">
-          <div className="p-6 min-w-[280px]">
+          <div className="p-3 sm:p-6 min-w-0">
             {/* Encabezado */}
             <div className="w-full text-center mb-6">
               <div className="flex items-center justify-center gap-6 flex-wrap">
@@ -212,7 +212,7 @@ const CreacionUsuarios = () => {
               <hr className="mt-4 border-borde-campo dark:border-gray-600" />
             </div>
             
-            <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta p-6">
+            <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta p-4 sm:p-6">
         <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-1">
             <label className="block text-sm font-medium text-titulo dark:text-slate-200">Empleado</label>
@@ -265,14 +265,14 @@ const CreacionUsuarios = () => {
             <label className="block text-sm font-medium text-titulo dark:text-slate-200 mb-1">Roles</label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {roles.map((r) => (
-                <label key={r.id_rol} className="flex items-center gap-2 text-titulo dark:text-slate-200">
+                <label key={r.id_rol} className="flex min-h-[44px] min-w-0 flex-wrap items-center gap-x-2 text-titulo dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={(form.roles || []).includes(r.id_rol)}
                     onChange={() => toggleRol(r.id_rol)}
                   />
                   <span className="font-medium">{r.nombre}</span>
-                  {r.descripcion && <span className="text-sm text-texto">- {r.descripcion}</span>}
+                  {r.descripcion && <span className="min-w-0 text-sm text-texto [overflow-wrap:anywhere] dark:text-slate-400">- {r.descripcion}</span>}
                 </label>
               ))}
               {roles.length === 0 && !loading && (
@@ -280,7 +280,7 @@ const CreacionUsuarios = () => {
               )}
             </div>
           </div>
-          <div className="md:col-span-2 flex justify-end gap-3 mt-4">
+          <div className="md:col-span-2 flex flex-wrap justify-end gap-3 mt-4">
             <button type="reset" className={BOTON_LIMPIAR}>Limpiar</button>
             <button
               type="submit"

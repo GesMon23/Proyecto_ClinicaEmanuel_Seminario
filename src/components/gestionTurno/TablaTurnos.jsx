@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useDeferredValue, useState } from 'react';
 import { PencilLine, Trash } from 'lucide-react';
 import { formatearFecha } from '@/utils/fechas';
 import Paginador from '@/components/Paginador';
 import { normalizarBusqueda } from './turnos';
 
-const TH = 'px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
+import TablaDesplazable from '@/components/TablaDesplazable';
+const TH = 'whitespace-nowrap px-6 py-3 text-left text-sm font-semibold text-titulo dark:text-gray-300';
 
 // Turnos del paciente con buscador (ID, clínica y fecha), filas por página y paginación numerada.
 // puedeModificar(turno): false desactiva editar y cancelar (clínica no asignada al usuario)
@@ -13,7 +14,8 @@ export default function TablaTurnos({ turnos, onEditar, onCancelar, puedeModific
   const [pagina, setPagina] = useState(1);
   const [filas, setFilas] = useState(5);
 
-  const q = normalizarBusqueda(busqueda).trim();
+  // El filtrado va con el valor diferido: el campo de búsqueda responde al instante
+  const q = normalizarBusqueda(useDeferredValue(busqueda)).trim();
   const filtrados = q
     ? turnos.filter((t) => normalizarBusqueda(
       [t.id_turno_cod || t.id_turno, t.nombre_clinica, formatearFecha(t.fecha_turno), String(t.fecha_turno || '').slice(0, 10)].join(' ')
@@ -34,7 +36,7 @@ export default function TablaTurnos({ turnos, onEditar, onCancelar, puedeModific
           placeholder="Buscar en la tabla..."
           className="w-full sm:w-72 px-3 py-1.5 border border-borde-campo dark:border-slate-700 rounded-lg dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <label className="text-sm text-titulo dark:text-gray-300">Filas por página:</label>
           <select
             value={filas}
@@ -47,7 +49,7 @@ export default function TablaTurnos({ turnos, onEditar, onCancelar, puedeModific
       </div>
 
       <div className="bg-white dark:bg-slate-800 shadow-tarjeta overflow-hidden sm:rounded-lg">
-        <div className="overflow-x-auto">
+        <TablaDesplazable>
           <table className="min-w-full divide-y divide-borde dark:divide-gray-700">
             <thead className="bg-fila-alterna dark:bg-slate-700">
               <tr>
@@ -98,7 +100,7 @@ export default function TablaTurnos({ turnos, onEditar, onCancelar, puedeModific
               )}
             </tbody>
           </table>
-        </div>
+        </TablaDesplazable>
       </div>
 
       <Paginador pagina={actual} total={totalPaginas} onCambiar={setPagina} />

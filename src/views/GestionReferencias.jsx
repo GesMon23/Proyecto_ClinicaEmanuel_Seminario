@@ -11,7 +11,7 @@ function GestionReferencias() {
   const Contenido = CONTENIDO[activa];
 
   return (
-    <div className="w-full px-4 py-6">
+    <div className="w-full px-0 py-2 sm:px-4 sm:py-6">
       <div className="bg-white dark:bg-slate-900 rounded-lg shadow-tarjeta">
         <div className="p-6">
           <BarraPestanas pestanas={visibles} activa={activa} onCambio={setActiva} />
