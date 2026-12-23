@@ -11,6 +11,15 @@ const turnos = require('./src/modules/turnos');
 
 const PORT = process.env.PORT || 3001;
 
+// Un error que nadie atendió deja el proceso en un estado desconocido: se registra con la marca [fatal] (para buscarlo
+// con grep o un monitor de logs) y el proceso termina; Docker lo vuelve a levantar (restart: unless-stopped)
+const terminarPorError = (tipo) => (err) => {
+  console.error(`[fatal] ${tipo}:`, err);
+  process.exit(1);
+};
+process.on('uncaughtException', terminarPorError('excepción sin atender'));
+process.on('unhandledRejection', terminarPorError('promesa rechazada sin atender'));
+
 crearApp().listen(PORT, () => {
   console.log(`Servidor corriendo en el puerto ${PORT}`);
   turnos.iniciarTareas();

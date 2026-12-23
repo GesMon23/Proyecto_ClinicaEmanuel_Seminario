@@ -219,6 +219,17 @@ test('caché: ninguna respuesta de la API se guarda, tampoco los errores', async
   assert.match(malformado.headers['cache-control'] || '', /no-store/, 'el error de JSON malformado también');
 });
 
+test('statement_timeout: PostgreSQL cancela la consulta que pasa del límite (código 57014)', async () => {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    await c.query("SET LOCAL statement_timeout = '50ms'");
+    await assert.rejects(c.query('SELECT pg_sleep(1)'), (err) => err.code === '57014');
+  } finally {
+    await c.query('ROLLBACK').catch(() => {});
+    c.release();
+  }
+});
 test('salud: responde ok con la BD disponible', async () => {
   for (const ruta of ['/health', '/api/health']) {
     const r = await pedir('GET', ruta, { sinSesion: true });

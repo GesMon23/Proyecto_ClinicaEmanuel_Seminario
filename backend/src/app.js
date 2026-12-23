@@ -5,7 +5,7 @@ const cors = require('cors');
 const { opcionesCors } = require('./config/cors');
 const { crearControlDeAcceso } = require('./config/acceso');
 const { registrarPeticionesLentas } = require('./config/peticionesLentas');
-const { sinCache } = require('./shared/http');
+const { sinCache, esConsultaLarga, MENSAJE_CONSULTA_LARGA } = require('./shared/http');
 
 const auth = require('./modules/auth');
 const consultas = require('./modules/consultas');
@@ -80,6 +80,7 @@ function crearApp(opciones = {}) {
   app.use((err, req, res, next) => {
     if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'El cuerpo de la petición no es un JSON válido' });
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'La petición es demasiado grande' });
+    if (esConsultaLarga(err)) return res.status(503).json({ error: MENSAJE_CONSULTA_LARGA });
     console.error('Error no controlado:', err);
     return res.status(err.status || 500).json({ error: 'Error interno del servidor' });
   });

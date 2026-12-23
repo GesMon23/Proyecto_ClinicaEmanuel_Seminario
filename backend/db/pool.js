@@ -16,8 +16,10 @@ const ssl =
     ? { rejectUnauthorized: false }
     : false;
 
-function crearPool({ user, password, max }) {
+function crearPool({ user, password, max, statementTimeout }) {
   return new Pool({
+    // Tiempo máximo por consulta: PostgreSQL la cancela (código 57014) y la API responde un mensaje claro
+    ...(statementTimeout ? { statement_timeout: statementTimeout } : {}),
     host: process.env.PGHOST || '172.17.0.1',
     database: process.env.PGDATABASE,
     user,
@@ -37,9 +39,15 @@ const pool = crearPool({
   user: process.env.PGAPP_USER || process.env.PGUSER,
   password: process.env.PGAPP_PASSWORD || process.env.PGPASSWORD,
   max: process.env.PGPOOL_MAX ? Number(process.env.PGPOOL_MAX) : 10,
+  // 30 s por omisión: una consulta trabada no deja ocupada una conexión del pool por minutos
+  statementTimeout: Number(process.env.PG_STATEMENT_TIMEOUT_MS) || 30000,
 });
 
-// Las migraciones cambian el esquema: siempre con el dueño (PGUSER), en una sola conexión
+// Una conexión inactiva que se cae (PostgreSQL se reinició) emite 'error' en el pool: sin este manejador tumbaría el
+// proceso. El pool la descarta y abre otra en la siguiente consulta.
+pool.on('error', (err) => console.error('[bd] conexión inactiva perdida:', err.message));
+
+// Las migraciones cambian el esquema: siempre con el dueño (PGUSER), en una sola conexión y sin tiempo máximo
 const crearPoolDueno = () => crearPool({ user: process.env.PGUSER, password: process.env.PGPASSWORD, max: 1 });
 
 module.exports = pool;
