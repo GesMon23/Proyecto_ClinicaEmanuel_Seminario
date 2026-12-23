@@ -32,6 +32,9 @@ async function salud(_req, res) {
 // opciones.cargarAcceso: solo para pruebas (simula usuarios y permisos sin la base)
 function crearApp(opciones = {}) {
   const app = express();
+  // req.ip = IP real del cliente: se confía en X-Forwarded-For solo cuando viene de la red de Docker o de localhost
+  // (Caddy y nginx). Un cliente de internet no puede falsearla, y los límites por IP de auth no cuentan a todos como uno.
+  app.set('trust proxy', 'loopback, linklocal, uniquelocal');
   app.get(['/health', '/api/health'], salud);
   // Toda petición que pase de PETICION_LENTA_MS deja una línea [lenta] en el log (la salud queda fuera)
   app.use(registrarPeticionesLentas());

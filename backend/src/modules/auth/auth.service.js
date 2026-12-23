@@ -13,6 +13,10 @@ const { correoConfigurado } = require('../../utils/mailer');
 const PASSWORD_FUERTE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 const MENSAJE_PASSWORD_FUERTE = 'La contraseña debe tener mínimo 8 caracteres, incluir minúscula, mayúscula, número y símbolo';
 
+// Hash ficticio: con un usuario inexistente o inactivo también se compara una contraseña, así la respuesta tarda lo
+// mismo que con una contraseña equivocada y no revela qué usuarios existen
+const HASH_FICTICIO = bcrypt.hashSync('usuario-inexistente', 10);
+
 const registrarFallo = (mensaje) => (err) => {
   console.error(mensaje, err);
 };
@@ -38,6 +42,7 @@ async function login({ usuario, password } = {}) {
 
   const user = await repo.buscarUsuarioAuth(usuario);
   if (!user || !user.estado) {
+    await bcrypt.compare(String(password), HASH_FICTICIO);
     intentos.registrar(usuario);
     throw new HttpError(401, { error: 'Credenciales inválidas' });
   }

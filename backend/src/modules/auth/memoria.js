@@ -6,7 +6,7 @@ class IntentosFallidos {
     this.maximo = maximo;
     this.minutosBloqueo = minutosBloqueo;
     this.ahora = ahora;
-    this.registros = new Map(); // usuario (minúsculas) -> { count, lockUntil }
+    this.registros = new Map(); // usuario (minúsculas) -> { count, lockUntil, ultimo }
   }
 
   clave(usuario) {
@@ -25,6 +25,7 @@ class IntentosFallidos {
     const clave = this.clave(usuario);
     const rec = this.registros.get(clave) || { count: 0, lockUntil: 0 };
     rec.count += 1;
+    rec.ultimo = this.ahora();
     if (rec.count >= this.maximo) {
       rec.lockUntil = this.ahora() + this.minutosBloqueo * 60 * 1000;
       rec.count = 0;
@@ -35,6 +36,54 @@ class IntentosFallidos {
 
   limpiar(usuario) {
     this.registros.delete(this.clave(usuario));
+  }
+
+  // Quita los usuarios sin bloqueo vigente y sin fallos recientes: con nombres inventados la lista no crece sin fin
+  purgar() {
+    const vigencia = this.minutosBloqueo * 60 * 1000;
+    for (const [clave, rec] of this.registros.entries()) {
+      if (rec.lockUntil <= this.ahora() && this.ahora() - (rec.ultimo || 0) >= vigencia) this.registros.delete(clave);
+    }
+  }
+}
+
+// Máximo de peticiones por clave (la IP) dentro de una ventana fija de minutos
+class LimiteVentana {
+  constructor({ maximo, minutos, ahora = Date.now }) {
+    this.maximo = maximo;
+    this.ms = minutos * 60 * 1000;
+    this.ahora = ahora;
+    this.registros = new Map(); // clave -> { count, desde }
+  }
+
+  // ms que faltan para que se libere (0 = puede seguir)
+  restante(clave) {
+    const rec = this.registros.get(clave);
+    if (!rec) return 0;
+    const fin = rec.desde + this.ms;
+    if (this.ahora() >= fin) {
+      this.registros.delete(clave);
+      return 0;
+    }
+    return rec.count >= this.maximo ? fin - this.ahora() : 0;
+  }
+
+  sumar(clave) {
+    const ahora = this.ahora();
+    let rec = this.registros.get(clave);
+    if (!rec || ahora >= rec.desde + this.ms) rec = { count: 0, desde: ahora };
+    rec.count += 1;
+    this.registros.set(clave, rec);
+  }
+
+  purgar() {
+    for (const [clave, rec] of this.registros.entries()) {
+      if (this.ahora() >= rec.desde + this.ms) this.registros.delete(clave);
+    }
+  }
+
+  reiniciar() {
+    this.registros.clear();
   }
 }
 
@@ -100,7 +149,25 @@ const intentos = new IntentosFallidos({
 const tokensUsados = new TokensUsados();
 const solicitudesRecuperacion = new Enfriamiento({ segundos: 60 });
 
-const limpieza = setInterval(() => { tokensUsados.purgar(); solicitudesRecuperacion.purgar(); }, 5 * 60 * 1000);
+// Límites por IP, en ventanas de 15 minutos. Amplios porque el personal comparte la IP del wifi de la clínica:
+//   login: intentos fallidos  ·  password: cambios, confirmaciones y restablecimientos fallidos
+//   recuperacion: toda solicitud de enlace (cada una puede mandar un correo)
+const entero = (valor, omision) => parseInt(valor || String(omision), 10);
+const limites = {
+  login: new LimiteVentana({ maximo: entero(process.env.LOGIN_IP_MAX, 30), minutos: 15 }),
+  password: new LimiteVentana({ maximo: 15, minutos: 15 }),
+  recuperacion: new LimiteVentana({ maximo: entero(process.env.RECUPERACION_IP_MAX, 10), minutos: 15 }),
+};
+
+const limpieza = setInterval(() => {
+  tokensUsados.purgar();
+  solicitudesRecuperacion.purgar();
+  intentos.purgar();
+  Object.values(limites).forEach((l) => l.purgar());
+}, 5 * 60 * 1000);
 if (limpieza.unref) limpieza.unref();
 
-module.exports = { IntentosFallidos, TokensUsados, Enfriamiento, intentos, tokensUsados, solicitudesRecuperacion };
+module.exports = {
+  IntentosFallidos, TokensUsados, Enfriamiento, LimiteVentana,
+  intentos, tokensUsados, solicitudesRecuperacion, limites,
+};
