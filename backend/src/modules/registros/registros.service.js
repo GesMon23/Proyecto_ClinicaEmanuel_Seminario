@@ -4,6 +4,7 @@
 const repo = require('./registros.repository');
 const { motivoBloqueo } = require('../pacientes/pacientes.service');
 const { HttpError } = require('../../shared/http');
+const { fechaHoraLocal } = require('../../shared/fechas');
 
 const SIN_SESION = { idUsuario: null, nombreUsuario: null, actor: 'web' };
 
@@ -113,7 +114,8 @@ async function guardarLaboratorio(datos, sesion = SIN_SESION) {
     b.antigeno_hepatitis_c ?? null,
     b.antigeno_superficie ?? null,
     b.hiv ?? null,
-    b.fecha_registro ?? new Date().toISOString(),
+    // Hora local: toISOString guardaba la hora UTC (6 horas adelantada) en una columna sin zona
+    b.fecha_registro ?? fechaHoraLocal(),
     JSON.stringify(Array.isArray(b.parametros) ? b.parametros : []),
   ];
   try {
