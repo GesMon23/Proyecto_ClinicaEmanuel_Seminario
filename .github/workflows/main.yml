@@ -38,6 +38,9 @@ jobs:
       PGDATABASE: db_clinica
       PGUSER: clinica
       PGPASSWORD: clinica_ci
+      # Las pruebas corren con el usuario limitado de la aplicación (db/usuarioApp.js), como en los servidores
+      PGAPP_USER: clinica_app
+      PGAPP_PASSWORD: clinica_app_ci
       JWT_SECRET: secreto_de_ci
     defaults:
       run:

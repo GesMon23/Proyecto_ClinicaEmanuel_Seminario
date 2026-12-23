@@ -62,7 +62,8 @@ docker compose exec -e ADMIN_USUARIO=admin -e ADMIN_CONTRASENIA='Temporal#2026' 
 | Variable | Notas |
 |---|---|
 | `JWT_SECRET` | Obligatoria y distinta por entorno; el backend no arranca sin ella. |
-| `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Crean la base en el primer arranque del contenedor `db`. |
+| `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Crean la base en el primer arranque del contenedor `db`. `PGUSER` es el dueño (superusuario en la imagen de PostgreSQL): solo corre las migraciones. |
+| `PGAPP_USER`, `PGAPP_PASSWORD` | Usuario limitado con el que corre la aplicación: sin superusuario, solo lee y escribe datos y ejecuta procedimientos. El backend lo crea y le da permisos al arrancar (`db/usuarioApp.js`). Recomendado en todo servidor; vacío, la aplicación usa `PGUSER`. |
 | `DOMINIO` | Caddy obtiene y renueva el certificado de este dominio (el DNS debe apuntar al servidor). |
 | `PUERTO_HTTP` | En servidores `127.0.0.1:8080`, para que solo Caddy exponga 80/443. |
 | `CORS_ORIGENES` | Solo si otro dominio consume la API; el propio dominio siempre se acepta. |

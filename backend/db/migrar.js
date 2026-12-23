@@ -8,6 +8,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { asegurarUsuarioApp } = require('./usuarioApp');
 
 const DIR = path.join(__dirname, 'migraciones');
 const CANDADO = 7270011; // pg_advisory_lock: dos procesos no migran a la vez
@@ -84,10 +85,24 @@ async function migrar(pool, { dir = DIR, log = console.log } = {}) {
 
 module.exports = { migrar, leerMigraciones };
 
+// Migraciones con el dueño de la base y, si está configurado, el usuario limitado con el que corre la aplicación
+async function migrarYPrepararUsuario(pool, { log = console.log } = {}) {
+  await migrar(pool, { log });
+  if (!process.env.PGAPP_USER) return;
+  const client = await pool.connect();
+  try {
+    await asegurarUsuarioApp(client, { usuario: process.env.PGAPP_USER, password: process.env.PGAPP_PASSWORD, log });
+  } finally {
+    client.release();
+  }
+}
+
+module.exports.migrarYPrepararUsuario = migrarYPrepararUsuario;
+
 if (require.main === module) {
   require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
-  const pool = require('./pool');
-  migrar(pool)
+  const pool = require('./pool').crearPoolDueno();
+  migrarYPrepararUsuario(pool)
     .then(() => pool.end())
     .catch((err) => {
       console.error(`[migraciones] ${err.message}`);
