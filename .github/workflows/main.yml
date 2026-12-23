@@ -26,6 +26,9 @@ jobs:
           -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
           -v "$PWD/nginx-cabeceras.conf:/etc/nginx/cabeceras.conf:ro"
           nginx:alpine nginx -t
+      # Scripts del servidor (respaldo y prueba de restauración): solo corren allá, así que se revisan aquí
+      - name: shellcheck
+        run: shellcheck --severity=warning scripts/*.sh
 
   backend:
     runs-on: ubuntu-latest

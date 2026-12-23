@@ -40,5 +40,15 @@ e2e/.sesion/
 test-results/
 playwright-report/
 
-# Respaldos de base de datos (pueden contener datos reales)
+# Respaldos de base de datos y fotos (pueden contener datos reales)
 *.backup
+*.dump
+*.tgz
+
+# Llaves y certificados
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*

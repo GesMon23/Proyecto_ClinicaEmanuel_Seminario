@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Prueba de restauración: carga un respaldo en una base NUEVA y temporal (nunca encima de la que está en uso),
+# compara las filas de las tablas principales con la base en uso y borra la base temporal al terminar.
+#
+# Uso: bash scripts/probar-restauracion.sh [archivo.dump]
+#      sin archivo, usa el más reciente de RESPALDO_DIR ($HOME/respaldos-clinica)
+#
+# Hacerla al menos una vez después de configurar el respaldo diario, y cada vez que cambie el servidor.
+set -euo pipefail
+
+PROYECTO_DIR="${PROYECTO_DIR:-/opt/clinica}"
+RESPALDO_DIR="${RESPALDO_DIR:-$HOME/respaldos-clinica}"
+PRUEBA="restauracion_prueba"
+TABLAS="tbl_pacientes tbl_turnos tbl_laboratorios tbl_egresos tbl_usuarios tbl_empleados"
+
+ARCHIVO="${1:-$(find "$RESPALDO_DIR" -maxdepth 1 -name 'base_*.dump' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -n 1 | cut -d' ' -f2-)}"
+if [ -z "$ARCHIVO" ] || [ ! -f "$ARCHIVO" ]; then
+  echo "No se encontró el respaldo (${ARCHIVO:-ninguno en $RESPALDO_DIR})" >&2
+  exit 1
+fi
+
+cd "$PROYECTO_DIR"
+
+# psql dentro del contenedor de la base: $1 = base, $2 = consulta
+consultar() {
+  docker compose exec -T db sh -c 'psql -X -q -t -A -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1" -c "$2"' sh "$1" "$2"
+}
+
+EN_USO="$(docker compose exec -T db sh -c 'echo "$POSTGRES_DB"' | tr -d '\r')"
+if [ "$EN_USO" = "$PRUEBA" ]; then
+  echo "La base en uso se llama $PRUEBA: no se puede probar aquí" >&2
+  exit 1
+fi
+
+borrar_prueba() { consultar postgres "DROP DATABASE IF EXISTS $PRUEBA WITH (FORCE)" > /dev/null; }
+trap borrar_prueba EXIT
+
+echo "Respaldo: $ARCHIVO"
+borrar_prueba
+consultar postgres "CREATE DATABASE $PRUEBA" > /dev/null
+docker compose exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$1" --no-owner --exit-on-error' sh "$PRUEBA" < "$ARCHIVO"
+
+echo
+printf '%-22s %12s %12s\n' "tabla" "en uso" "restaurada"
+correcto=1
+for tabla in $TABLAS; do
+  en_uso="$(consultar "$EN_USO" "SELECT count(*) FROM public.$tabla")"
+  restaurada="$(consultar "$PRUEBA" "SELECT count(*) FROM public.$tabla")"
+  printf '%-22s %12s %12s\n' "$tabla" "$en_uso" "$restaurada"
+  # La base en uso pudo crecer después del respaldo; lo que no puede pasar es que la restaurada quede vacía
+  if [ "$en_uso" -gt 0 ] && [ "$restaurada" -eq 0 ]; then correcto=0; fi
+done
+echo
+
+if [ "$correcto" -eq 1 ]; then
+  echo "OK: el respaldo se restauró completo en una base aparte (ya borrada)."
+else
+  echo "ERROR: alguna tabla quedó vacía al restaurar. Revisar el respaldo." >&2
+  exit 1
+fi

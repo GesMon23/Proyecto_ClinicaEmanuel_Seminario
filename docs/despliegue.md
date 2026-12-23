@@ -50,12 +50,43 @@ docker compose exec -e ADMIN_USUARIO=admin -e ADMIN_CONTRASENIA='Temporal#2026' 
   (el runner lo detecta por hash y se detiene).
 - **Primer usuario** de un entorno nuevo: `crear-admin.js` (arriba). Queda con todos los roles y debe
   cambiar la contraseña al ingresar. `backend/db/semillas/` es solo para desarrollo.
-- **Respaldo** (producción, diario, guardado fuera del servidor):
+- **Tiempo máximo por consulta:** 30 s (`PG_STATEMENT_TIMEOUT_MS`). PostgreSQL cancela la consulta y la API responde
+  503 con un mensaje claro; el log deja `[consulta cancelada] MÉTODO /ruta`. Las migraciones no tienen límite.
+
+## Respaldos
+
+Tres copias: el respaldo diario en el servidor, el snapshot automático de Lightsail y una copia fuera de AWS.
+
+1. **Diario en el servidor** con `scripts/respaldo.sh`: base (`pg_dump`, validada con `pg_restore --list`) y fotos
+   (validadas con `tar`). Los viejos se borran solo después de un respaldo bueno y siempre quedan los 3 últimos.
+   Se guardan en `~/respaldos-clinica` (fuera del repositorio, carpeta solo del usuario). Para programarlo:
+   ```bash
+   mkdir -p ~/respaldos-clinica
+   bash /opt/clinica/scripts/respaldo.sh                 # una vez a mano: debe terminar con "OK base ..., fotos ..."
+   crontab -e                                            # y agregar la línea:
+   15 3 * * * bash /opt/clinica/scripts/respaldo.sh >> "$HOME/respaldos-clinica/respaldo.log" 2>&1
+   ```
+   Opcional: `RESPALDO_DIAS` (14 por omisión) y `RESPALDO_AVISO_URL` (ver Monitoreo), puestas en la línea del cron.
+2. **Prueba de restauración** (al configurarlo y cuando cambie el servidor): `bash /opt/clinica/scripts/probar-restauracion.sh`
+   carga el último respaldo en una base nueva y temporal, compara las filas de las tablas principales con la base en
+   uso y la borra. Nunca toca la base en uso.
+3. **Fuera de AWS**, al menos una vez por semana, desde la computadora de la clínica:
+   ```bash
+   scp -i <llave.pem> "ubuntu@<ip>:respaldos-clinica/*_$(date +%F)_*" <carpeta-local>/
+   ```
+   Tienen datos reales de pacientes: nunca en el repositorio ni en carpetas compartidas.
+
+## Monitoreo
+
+- **Disponibilidad:** un monitor externo gratuito (UptimeRobot u otro) que pida `https://<dominio>/api/health` cada
+  5 minutos y avise por correo. Responde `{"estado":"ok"}` solo si el backend y la base funcionan.
+- **Respaldo que falla:** un monitor de tareas (healthchecks.io u otro) en `RESPALDO_AVISO_URL`: el script le avisa
+  cuando sale bien y cuando falla, y el monitor avisa también si un día no llegó ningún aviso.
+- **Errores del backend:** los que tumban el proceso quedan con la marca `[fatal]` (Docker lo vuelve a levantar) y las
+  consultas canceladas con `[consulta cancelada]`. Para revisarlos:
   ```bash
-  docker compose exec -T db pg_dump -U "$PGUSER" -Fc "$PGDATABASE" > respaldo_$(date +%F).dump
-  docker run --rm -v <proyecto>_fotos:/fotos -v "$PWD":/out alpine tar czf /out/fotos_$(date +%F).tgz -C /fotos .
+  docker compose logs backend --since 24h | grep -E '\[fatal\]|\[consulta cancelada\]|\[lenta\]'
   ```
-  Restaurar uno de prueba al menos una vez (por ejemplo en preproducción, después de anonimizarlo).
 
 ## Variables importantes
 
@@ -68,12 +99,17 @@ docker compose exec -e ADMIN_USUARIO=admin -e ADMIN_CONTRASENIA='Temporal#2026' 
 | `PUERTO_HTTP` | En servidores `127.0.0.1:8080`, para que solo Caddy exponga 80/443. |
 | `CORS_ORIGENES` | Solo si otro dominio consume la API; el propio dominio siempre se acepta. |
 | `ETIQUETA` | SHA publicado por el CI. |
+| `APP_BASE_URL`, `FRONTEND_URL` | Dirección pública del sistema: arma los enlaces de los correos de recuperación de contraseña. |
+| `MAIL_PROVIDER`, `MAIL_API_KEY`, `MAIL_FROM`, `ADMIN_EMAIL`, `SMTP_*` | Correo (SendGrid por API o SMTP). Sin ellas la recuperación de contraseña avisa que no está disponible. |
+| `LOGIN_MAX_ATTEMPTS`, `LOGIN_LOCK_MINUTES`, `LOGIN_IP_MAX`, `RECUPERACION_IP_MAX` | Límites del inicio de sesión (opcionales; ver `.env.example`). |
+| `PGPOOL_MAX`, `PG_STATEMENT_TIMEOUT_MS` | Conexiones del pool (10) y tiempo máximo por consulta en ms (30000). |
+| `PETICION_LENTA_MS`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` | Registro de peticiones lentas (1000 ms) y trazas OpenTelemetry opcionales. |
 
 ## Restricciones de la aplicación
 
 - **Una sola réplica del backend por entorno**: la tarea que marca turnos faltantes y los eventos de la
   pantalla de TV viven en memoria del proceso.
-- Las fotos se guardan en el volumen `fotos`: respaldarlo junto con la base.
+- Las fotos se guardan en el volumen `fotos`: `scripts/respaldo.sh` lo respalda junto con la base.
 
 ## Pasar del servidor actual a este esquema
 
