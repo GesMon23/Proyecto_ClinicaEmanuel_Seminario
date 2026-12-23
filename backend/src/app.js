@@ -5,6 +5,7 @@ const cors = require('cors');
 const { opcionesCors } = require('./config/cors');
 const { crearControlDeAcceso } = require('./config/acceso');
 const { registrarPeticionesLentas } = require('./config/peticionesLentas');
+const { sinCache } = require('./shared/http');
 
 const auth = require('./modules/auth');
 const consultas = require('./modules/consultas');
@@ -35,6 +36,8 @@ function crearApp(opciones = {}) {
   // req.ip = IP real del cliente: se confía en X-Forwarded-For solo cuando viene de la red de Docker o de localhost
   // (Caddy y nginx). Un cliente de internet no puede falsearla, y los límites por IP de auth no cuentan a todos como uno.
   app.set('trust proxy', 'loopback, linklocal, uniquelocal');
+  // Primero de todo: también los 401/403 del control de acceso y los errores salen sin caché
+  app.use(sinCache);
   app.get(['/health', '/api/health'], salud);
   // Toda petición que pase de PETICION_LENTA_MS deja una línea [lenta] en el log (la salud queda fuera)
   app.use(registrarPeticionesLentas());
