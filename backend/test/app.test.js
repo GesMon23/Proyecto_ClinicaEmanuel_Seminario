@@ -194,6 +194,31 @@ test('un JSON malformado responde 400 en JSON, sin la traza ni las rutas del ser
   assert.ok(!/node_modules|at JSON\.parse/.test(r.body));
 });
 
+test('caché: ninguna respuesta de la API se guarda, tampoco los errores', async () => {
+  const respuestas = [
+    ['salud', await pedir('GET', '/api/health', { sinSesion: true })],
+    ['datos', await pedir('GET', '/api/usuarios-activos')],
+    ['sin sesión', await pedir('GET', '/api/usuarios-activos', { sinSesion: true })],
+    ['sin raíz /api', await pedir('GET', '/usuarios-activos', { sinSesion: true })],
+    ['no existe', await pedir('GET', '/api/no-existe-esta-ruta')],
+  ];
+  for (const [caso, r] of respuestas) {
+    assert.match(r.headers['cache-control'] || '', /no-store/, `${caso} (${r.status}) debe llevar no-store`);
+  }
+  assert.equal(respuestas[2][1].status, 401);
+
+  const malformado = await new Promise((ok, fallo) => {
+    const req = http.request({
+      host: 'localhost', port: puerto, path: '/api/laboratorios', method: 'POST',
+      headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+    }, (res) => { res.resume(); res.on('end', () => ok(res)); });
+    req.on('error', fallo);
+    req.end('{malo');
+  });
+  assert.equal(malformado.statusCode, 400);
+  assert.match(malformado.headers['cache-control'] || '', /no-store/, 'el error de JSON malformado también');
+});
+
 test('salud: responde ok con la BD disponible', async () => {
   for (const ruta of ['/health', '/api/health']) {
     const r = await pedir('GET', ruta, { sinSesion: true });

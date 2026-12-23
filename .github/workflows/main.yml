@@ -18,6 +18,14 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run lint
       - run: npm run build
+      # La configuración de nginx solo se puede probar aquí: un error tumbaría el frontend al desplegar.
+      # "backend" se resuelve a localhost porque fuera de docker compose ese nombre no existe.
+      - name: nginx -t
+        run: >-
+          docker run --rm --add-host backend:127.0.0.1
+          -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+          -v "$PWD/nginx-cabeceras.conf:/etc/nginx/cabeceras.conf:ro"
+          nginx:alpine nginx -t
 
   backend:
     runs-on: ubuntu-latest
@@ -38,6 +46,9 @@ jobs:
       PGDATABASE: db_clinica
       PGUSER: clinica
       PGPASSWORD: clinica_ci
+      # Las pruebas corren con el usuario limitado de la aplicación (db/usuarioApp.js), como en los servidores
+      PGAPP_USER: clinica_app
+      PGAPP_PASSWORD: clinica_app_ci
       JWT_SECRET: secreto_de_ci
     defaults:
       run:

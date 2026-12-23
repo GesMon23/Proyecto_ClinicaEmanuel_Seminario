@@ -13,6 +13,13 @@ function noCache(res) {
   res.setHeader('Expires', '0');
 }
 
+// Middleware: ninguna respuesta de la API se guarda en el navegador ni en un proxy (datos de pacientes y usuarios,
+// también los errores). Una ruta puede cambiarlo después si algún día sirve algo público.
+function sinCache(_req, res, next) {
+  noCache(res);
+  next();
+}
+
 // Envuelve un handler async: los HttpError se responden tal cual y el resto pasa por onError,
 // que devuelve [status, body] (cada endpoint conserva el formato de error que ya consume el frontend).
 function wrap(handler, onError) {
@@ -35,4 +42,4 @@ function parseBusinessError(err, codigos) {
   return { codigo, mensaje: msg.slice(codigo.length).replace(/^:\s*/, '') };
 }
 
-module.exports = { HttpError, noCache, wrap, parseBusinessError };
+module.exports = { HttpError, noCache, sinCache, wrap, parseBusinessError };

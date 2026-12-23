@@ -1,6 +1,6 @@
 // Autenticación: reglas en memoria, contraseñas, correos y contrato HTTP. No se crea ni modifica ningún usuario
 // ni se envían correos: la recuperación se prueba con el acceso a datos y el envío simulados.
-const { test, before, after } = require('node:test');
+const { test, before, after, beforeEach } = require('node:test');
 const crypto = require('node:crypto');
 const http = require('node:http');
 const express = require('express');
@@ -11,7 +11,7 @@ const { router } = require('../src/modules/auth');
 const service = require('../src/modules/auth/auth.service');
 const repo = require('../src/modules/auth/auth.repository');
 const mailer = require('../src/utils/mailer');
-const { IntentosFallidos, TokensUsados, Enfriamiento } = require('../src/modules/auth/memoria');
+const { IntentosFallidos, TokensUsados, Enfriamiento, LimiteVentana, limites } = require('../src/modules/auth/memoria');
 const { escapeHtml } = require('../src/modules/auth/auth.mail');
 
 let servidor;
@@ -25,6 +25,9 @@ before(async () => {
   servidor = await new Promise((ok) => { const s = app.listen(0, () => ok(s)); });
   puerto = servidor.address().port;
 });
+
+// Cada prueba empieza sin intentos acumulados por IP (todas las peticiones salen de localhost)
+beforeEach(() => Object.values(limites).forEach((l) => l.reiniciar()));
 
 after(async () => {
   await new Promise((ok) => servidor.close(ok));
@@ -97,6 +100,35 @@ test('enfriamiento: una solicitud por clave cada tantos segundos', () => {
   assert.equal(espera.ultimos.size, 0);
 });
 
+test('intentos fallidos: la purga quita usuarios sin bloqueo ni fallos recientes', () => {
+  let ahora = 1_000_000;
+  const intentos = new IntentosFallidos({ maximo: 2, minutosBloqueo: 15, ahora: () => ahora });
+  intentos.registrar('inventado1');
+  intentos.registrar('bloqueado');
+  intentos.registrar('bloqueado');
+  ahora += 10 * 60 * 1000;
+  intentos.purgar();
+  assert.equal(intentos.registros.size, 2, 'todavía son recientes');
+  ahora += 6 * 60 * 1000;
+  intentos.purgar();
+  assert.equal(intentos.registros.size, 0, 'sin bloqueo vigente ni fallos recientes se quitan');
+});
+
+test('límite por ventana: bloquea al llegar al máximo y se libera al terminar la ventana', () => {
+  let ahora = 1_000_000;
+  const limite = new LimiteVentana({ maximo: 2, minutos: 15, ahora: () => ahora });
+  assert.equal(limite.restante('1.1.1.1'), 0);
+  limite.sumar('1.1.1.1');
+  limite.sumar('1.1.1.1');
+  assert.equal(limite.restante('1.1.1.1'), 15 * 60 * 1000);
+  assert.equal(limite.restante('2.2.2.2'), 0, 'cada IP lleva su cuenta');
+  ahora += 15 * 60 * 1000;
+  assert.equal(limite.restante('1.1.1.1'), 0, 'la ventana terminó');
+  limite.sumar('3.3.3.3');
+  ahora += 16 * 60 * 1000;
+  limite.purgar();
+  assert.equal(limite.registros.size, 0);
+});
 test('coincidePassword solo acepta bcrypt: el texto plano guardado nunca coincide', async () => {
   const hash = await bcrypt.hash('Secreta1.', 4);
   assert.equal(await service.coincidePassword('Secreta1.', hash), true);
@@ -123,6 +155,21 @@ test('login: faltan datos -> 400; usuario inexistente -> 401 genérico', async (
   assert.equal(malo.body.error, 'Credenciales inválidas');
 });
 
+test('login: demasiados intentos fallidos desde la misma IP -> 429 con { error }', async () => {
+  const original = limites.login.maximo;
+  limites.login.maximo = 3;
+  try {
+    for (let i = 0; i < 3; i += 1) {
+      const r = await pedir('POST', '/auth/login', { cuerpo: { usuario: `noexiste${i}_${Date.now()}`, password: 'x' } });
+      assert.equal(r.status, 401);
+    }
+    const bloqueado = await pedir('POST', '/auth/login', { cuerpo: { usuario: 'otro', password: 'x' } });
+    assert.equal(bloqueado.status, 429);
+    assert.match(bloqueado.body.error, /Demasiados intentos desde este equipo/);
+  } finally {
+    limites.login.maximo = original;
+  }
+});
 test('rutas protegidas exigen token válido', async () => {
   for (const [metodo, ruta] of [['GET', '/auth/me'], ['POST', '/auth/confirm-password'], ['POST', '/auth/change-password'], ['POST', '/auth/admin/reset-user-password']]) {
     const r = await pedir(metodo, ruta);

@@ -78,6 +78,10 @@ nginx. Se despliega con `docker compose` (ver `docs/despliegue.md`).
 - **Fechas** en pantalla y reportes en formato dd/mm/aaaa.
 - **Secretos:** `.env` y `backend/.env` no se versionan ni se copian a otro lado. Las plantillas son
   `.env.example` y `backend/.env.example`.
+- **Base de datos:** la aplicación corre con el usuario limitado `PGAPP_USER` (sin superusuario; lo crea
+  `db/usuarioApp.js` al arrancar) y `PGUSER` solo migra. Nada de DDL fuera de las migraciones.
+- **CSP:** está en `nginx-cabeceras.conf` y solo permite el propio sitio. Un servicio externo nuevo (mapas, fuentes,
+  analítica) hay que agregarlo ahí o el navegador lo bloquea. Toda `location` con `add_header` debe incluir ese archivo.
 
 ## Estilos
 
