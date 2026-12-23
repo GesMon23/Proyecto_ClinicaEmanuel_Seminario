@@ -10,6 +10,8 @@ FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3001
+# Hora local de la clínica: las fechas que arma Node (hoy, carné, Excel) salen en la de Guatemala, no en UTC
+ENV TZ=America/Guatemala
 
 # Copia sólo node_modules primero (cachea mejor)
 COPY --from=deps /app/node_modules ./node_modules

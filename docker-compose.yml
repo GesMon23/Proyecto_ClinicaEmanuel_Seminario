@@ -18,6 +18,9 @@ services:
       POSTGRES_DB: ${PGDATABASE:?Defina PGDATABASE en .env}
       POSTGRES_USER: ${PGUSER:?Defina PGUSER en .env}
       POSTGRES_PASSWORD: ${PGPASSWORD:?Defina PGPASSWORD en .env}
+      # Hora de Guatemala en los logs y en bases nuevas (la migración 014 la fija también en la base existente)
+      TZ: America/Guatemala
+      PGTZ: America/Guatemala
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
@@ -34,6 +37,7 @@ services:
     env_file: .env
     environment:
       NODE_ENV: production
+      TZ: America/Guatemala
       PGHOST: db
       PGPORT: "5432"
     volumes:

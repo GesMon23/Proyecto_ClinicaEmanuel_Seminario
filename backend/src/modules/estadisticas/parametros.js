@@ -1,8 +1,10 @@
 // Normalización de los parámetros de las estadísticas.
 
-const DIA_MS = 24 * 3600 * 1000;
-const hoyISO = () => new Date().toISOString().slice(0, 10);
-const haceDiasISO = (dias) => new Date(Date.now() - dias * DIA_MS).toISOString().slice(0, 10);
+const { fechaLocal, haceDias } = require('../../shared/fechas');
+
+// Fechas locales de la clínica (toISOString daba el día siguiente desde las 18:00 de Guatemala)
+const hoyISO = () => fechaLocal();
+const haceDiasISO = (dias) => haceDias(dias);
 
 // Texto recortado o null
 const texto = (v) => (v ? String(v).trim() : null);

@@ -50,6 +50,8 @@ jobs:
       PGAPP_USER: clinica_app
       PGAPP_PASSWORD: clinica_app_ci
       JWT_SECRET: secreto_de_ci
+      # Misma hora que los servidores (la base la fija la migración 014)
+      TZ: America/Guatemala
     defaults:
       run:
         working-directory: backend
@@ -86,6 +88,8 @@ jobs:
       PGPASSWORD: clinica_ci
       E2E_PGDATABASE: db_clinica_e2e
       JWT_SECRET: secreto_de_ci
+      # El navegador y el backend con la hora de la clínica, como la base (migración 014)
+      TZ: America/Guatemala
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
