@@ -21,6 +21,7 @@ const GestionLaboratorios = lazy(() => import("@/views/GestionLaboratorios.jsx")
 const GestionUsuarios = lazy(() => import("@/views/GestionUsuarios.jsx"));
 const Nutricion = lazy(() => import("@/views/Nutricion.jsx"));
 const Psicologia = lazy(() => import("@/views/Psicologia.jsx"));
+const Inventario = lazy(() => import("@/views/Inventario.jsx"));
 const Estadisticas = lazy(() => import("@/views/estadisticas/Estadisticas.jsx"));
 const RestablecerPassword = lazy(() => import("@/pages/RestablecerPassword.jsx"));
 const TurnosTVPage = lazy(() => import("@/routes/turnos-tv/page"));
@@ -108,6 +109,14 @@ function App() {
                         </RequirePermiso>
                     ),
                 }, 
+                {
+                    path: "inventario",
+                    element: (
+                        <RequirePermiso modulo="inventario">
+                            <Inventario/>
+                        </RequirePermiso>
+                    ),
+                },
                 {
                     path: "gestion-usuarios",
                     element: (

@@ -1,5 +1,5 @@
 import { permisosDeModulo } from "./permisos";
-import { SquareUser , Home, User , Megaphone , ListTodo , Settings, ClipboardList , FileChartPie , Atom, BadgeAlert, Apple, Brain   } from "lucide-react";
+import { SquareUser , Home, User , Megaphone , ListTodo , Settings, ClipboardList , FileChartPie , Atom, BadgeAlert, Apple, Brain, Package } from "lucide-react";
 
 // import ProfileImage from "@/assets/profile-image.jpg";
 // import ProductImage from "@/assets/product-image.jpg";
@@ -56,6 +56,12 @@ export const navbarLinks = [
                 icon: ClipboardList    ,
                 path: "/gestion-referencias",
                 permisos: permisosDeModulo('referencias'),
+            },
+            {
+                label: "Inventario",
+                icon: Package,
+                path: "/inventario",
+                permisos: permisosDeModulo('inventario'),
             },
             {
                 label: "Reportes",

@@ -34,6 +34,14 @@ export const PESTANAS = {
     { clave: 'registro', etiqueta: 'Registro de Referencias', permiso: 'referencias.registro' },
     { clave: 'consulta', etiqueta: 'Consulta de Referencias', permiso: 'referencias.consulta' },
   ],
+  inventario: [
+    { clave: 'existencias', etiqueta: 'Existencias', permiso: 'inventario.existencias' },
+    { clave: 'entradas', etiqueta: 'Entradas', permiso: 'inventario.entradas' },
+    { clave: 'salidas', etiqueta: 'Salidas', permiso: 'inventario.salidas' },
+    { clave: 'movimientos', etiqueta: 'Movimientos', permiso: 'inventario.movimientos' },
+    { clave: 'articulos', etiqueta: 'Artículos', permiso: 'inventario.articulos' },
+    { clave: 'ajustes', etiqueta: 'Conteo físico', permiso: 'inventario.ajustes' },
+  ],
   reportes: [
     { clave: 'pacientesreporte', etiqueta: 'Reporte de Pacientes', permiso: 'reportes.pacientes' },
     { clave: 'nuevoingreso', etiqueta: 'Nuevo Ingreso Reportes', permiso: 'reportes.nuevo_ingreso' },

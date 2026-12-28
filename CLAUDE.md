@@ -49,6 +49,9 @@ nginx. Se despliega con `docker compose` (ver `docs/despliegue.md`).
   - **toda ruta nueva necesita su regla ahí**: sin regla responde 403, y `test/permisos.test.js` lo comprueba.
 - **Llamado de turnos (TV):** eventos por SSE en la memoria del proceso (`modules/llamados/llamados.store.js`), y
   la tarea que marca turnos faltantes también corre en el proceso. Por eso hay **una sola réplica del backend**.
+- **Inventario** (`modules/inventario`, migración 016): una sola bodega y registro manual; nada se descuenta solo. La
+  existencia está en `tbl_inv_lotes` y solo cambia por los procedimientos `sp_inv_registrar_*`, que guardan el usuario
+  de la sesión. Los movimientos no se editan ni se borran (trigger): un error se corrige con un ajuste.
 - **Archivos generados:** Excel con ExcelJS (`modules/reportes/excel.js` + `definiciones.js`) y el carné en PDF con
   PDFKit (`modules/pacientes/carnet.js`). Las fotos se guardan en `backend/fotos` (volumen en Docker).
 

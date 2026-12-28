@@ -41,6 +41,7 @@ Recorren en un navegador real los flujos principales:
 | `turnos.spec.js` | Crear un turno en el calendario; llamar un turno con la TV abierta en otro equipo (pantalla y voz). |
 | `laboratorios.spec.js` | Registrar resultados y encontrarlos en la consulta. |
 | `reportes.spec.js` | Reporte de egresos y exportación a Excel. |
+| `inventario.spec.js` | Crear un artículo, registrar entrada, salida y ajuste a mano, y ver quién hizo cada movimiento. |
 
 ### Correrlas en tu PC
 
