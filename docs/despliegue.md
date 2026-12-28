@@ -76,6 +76,17 @@ Tres copias: el respaldo diario en el servidor, el snapshot automático de Light
    ```
    Tienen datos reales de pacientes: nunca en el repositorio ni en carpetas compartidas.
 
+**Después de restaurar en una base nueva hay que volver a fijar la zona horaria.** `pg_dump` no guarda los ajustes de
+la base, y la migración 014 no se repite porque ya figura como aplicada. En UTC, los turnos del día se marcarían como
+faltantes desde las 18:00:
+
+```bash
+docker compose exec -T db psql -U "$PGUSER" -d "$PGDATABASE" \
+  -c "ALTER DATABASE \"$PGDATABASE\" SET timezone TO 'America/Guatemala'"
+docker compose restart backend                                   # si ya estaba corriendo: aplica a conexiones nuevas
+docker compose exec -T db psql -U "$PGUSER" -d "$PGDATABASE" -c 'SHOW timezone'   # debe decir America/Guatemala
+```
+
 ## Monitoreo
 
 - **Disponibilidad:** un monitor externo gratuito (UptimeRobot u otro) que pida `https://<dominio>/api/health` cada
@@ -134,4 +145,5 @@ docker compose --profile tls up -d                                # 4. el resto
 ```
 
 Como la base restaurada ya tiene tablas, la migración 001 se registra como línea base y solo se aplican
-las siguientes. Ensayarlo completo primero en preproducción.
+las siguientes. Si el respaldo ya traía la migración 014, fijar la zona horaria antes del paso 4 (ver Respaldos).
+Ensayarlo completo primero en preproducción.
