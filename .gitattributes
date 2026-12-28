@@ -1,0 +1,2 @@
+# Los scripts de shell corren en Linux: siempre con saltos de línea LF, también al sacarlos en Windows
+*.sh text eol=lf

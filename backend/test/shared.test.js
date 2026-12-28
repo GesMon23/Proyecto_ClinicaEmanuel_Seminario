@@ -10,7 +10,7 @@ process.env.PGUSER ??= 'prueba';
 process.env.PGPASSWORD ??= 'prueba';
 
 const auth = require('../src/shared/auth');
-const { HttpError, wrap, parseBusinessError } = require('../src/shared/http');
+const { HttpError, wrap, parseBusinessError, MENSAJE_CONSULTA_LARGA } = require('../src/shared/http');
 const database = require('../src/shared/database');
 
 const reqCon = (payload, secreto = 'secreto_de_prueba') => ({
@@ -94,4 +94,27 @@ test('database: fetchCursor pasa el nombre del cursor y lee sus filas', async ()
   assert.deepEqual(filas, [{ x: 1 }]);
   assert.deepEqual(llamadas[0], ['CALL sp_lista($1, $2)', ['clinica', 'mi_cursor']]);
   assert.equal(llamadas[1][0], 'FETCH ALL FROM "mi_cursor"');
+});
+
+test('wrap: una consulta cancelada por tiempo responde 503 con un mensaje claro', async () => {
+  let estado; let cuerpo;
+  const res = { status(s) { estado = s; return this; }, json(b) { cuerpo = b; return this; } };
+  const original = console.warn;
+  console.warn = () => {};
+  try {
+    await wrap(async () => { throw Object.assign(new Error('canceling statement due to statement timeout'), { code: '57014' }); },
+      () => [500, { error: 'genérico' }])({ method: 'GET', path: '/x' }, res);
+  } finally {
+    console.warn = original;
+  }
+  assert.equal(estado, 503);
+  assert.deepEqual(cuerpo, { error: MENSAJE_CONSULTA_LARGA });
+});
+
+test('pool: la aplicación tiene tiempo máximo por consulta; las migraciones no', () => {
+  const pool = require('../db/pool');
+  assert.equal(pool.options.statement_timeout, Number(process.env.PG_STATEMENT_TIMEOUT_MS) || 30000);
+  const dueno = pool.crearPoolDueno();
+  assert.equal(dueno.options.statement_timeout, undefined);
+  return dueno.end();
 });
