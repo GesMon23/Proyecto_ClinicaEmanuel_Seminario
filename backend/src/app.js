@@ -10,6 +10,7 @@ const { sinCache } = require('./shared/http');
 const auth = require('./modules/auth');
 const consultas = require('./modules/consultas');
 const estadisticas = require('./modules/estadisticas');
+const inventario = require('./modules/inventario');
 const llamados = require('./modules/llamados');
 const pacientes = require('./modules/pacientes');
 const qr = require('./modules/qr');
@@ -72,7 +73,7 @@ function crearApp(opciones = {}) {
   // Antes se montaba en '/api' a secas: el frontend pide /api/laboratorios/... y guardar laboratorios daba 404
   app.use('/laboratorios', registros.laboratorios);
   app.use('/api/laboratorios', registros.laboratorios);
-  enRaizYApi(reportes.faltistas, reportes.egreso);
+  enRaizYApi(reportes.faltistas, reportes.egreso, inventario.router);
 
   // Errores que no atendió ninguna ruta (p. ej. JSON malformado): respuesta JSON, sin la página HTML de Express
   // con la traza y las rutas del servidor

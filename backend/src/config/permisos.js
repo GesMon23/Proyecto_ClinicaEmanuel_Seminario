@@ -10,6 +10,8 @@ const SESION = 'sesion';
 const REPORTES = ['reportes.pacientes', 'reportes.nuevo_ingreso', 'reportes.egreso', 'reportes.fallecidos'];
 const ESTADISTICAS = ['estadisticas.pacientes', 'estadisticas.nutricion', 'estadisticas.psicologia'];
 const USUARIOS = ['usuarios.registro_empleados', 'usuarios.creacion', 'usuarios.empleados', 'usuarios.roles', 'usuarios.permisos'];
+const INVENTARIO = ['inventario.existencias', 'inventario.entradas', 'inventario.salidas', 'inventario.movimientos',
+  'inventario.articulos', 'inventario.ajustes'];
 // Pantallas que muestran la foto del paciente
 const FOTOS = ['consulta.pacientes', 'pacientes.reingreso', 'pacientes.egreso', 'pacientes.actualizacion', 'turnos.llamado'];
 // Pantallas que buscan al paciente por número de afiliación antes de registrar algo
@@ -117,6 +119,20 @@ const REGLAS = [
 
   // ---- Referencias
   ['POST', '/referencias', ['referencias.registro']],
+
+  // ---- Inventario
+  ['GET', '/inventario/catalogos', INVENTARIO],
+  ['GET', '/inventario/existencias', ['inventario.existencias']],
+  ['GET', '/inventario/lotes', ['inventario.salidas', 'inventario.ajustes']],
+  ['GET', '/inventario/movimientos', ['inventario.movimientos']],
+  ['GET', '/inventario/articulos', ['inventario.articulos', 'inventario.entradas']],
+  ['POST', '/inventario/articulos', ['inventario.articulos']],
+  ['PUT', '/inventario/articulos/:id', ['inventario.articulos']],
+  ['POST', '/inventario/categorias', ['inventario.articulos']],
+  ['PUT', '/inventario/categorias/:id', ['inventario.articulos']],
+  ['POST', '/inventario/entradas', ['inventario.entradas']],
+  ['POST', '/inventario/salidas', ['inventario.salidas']],
+  ['POST', '/inventario/ajustes', ['inventario.ajustes']],
 
   // ---- Turnos
   ['GET', '/Gturno-actual-usuario', ['turnos.llamado']],
